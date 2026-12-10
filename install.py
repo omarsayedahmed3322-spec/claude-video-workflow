@@ -28,8 +28,10 @@ HOOKS = [
     # that way). The ids themselves are per account: they are added by hand as " --id <id>=higgsfield" on the hook's
     # command (NEW-PC-SETUP.md), and merge_settings keeps them when it updates the hook.
     ("PreToolUse", "^mcp__(.*([Ee]leven[Ll]abs|[Mm]agnific|[Hh]iggsfield)|[0-9a-f]{8}-[0-9a-f]{4}-)", "credit_guard_hook.py", "", "-I -X utf8 ", 10),
-    ("Stop", None, "kit_review_hook.py", "", "", 20),
+    ("Stop", None, "kit_review_hook.py", "", "-I -X utf8 ", 20),
     ("SessionStart", "startup", "kit_review_hook.py", " --session-start", "-I -X utf8 ", 10),
+    # Executor sessions for any video run on Opus 5.5 high: reminder after every start_session (Omar, 4 Dec 2026)
+    ("PostToolUse", "^mcp__ccd_session__start_session$", "executor_effort_hook.py", "", "-I -X utf8 ", 10),
 ]
 
 
@@ -111,8 +113,17 @@ def main():
 
     line = "@%s/TALK-TO-ME.md" % FWD.replace(" ", "\\ ")   # CLAUDE.md imports: a space is written as "\ " (memory docs)
     text = open(claude_md, encoding="utf-8").read() if os.path.exists(claude_md) else ""
-    if any(l.strip().startswith("@") and l.strip().endswith("TALK-TO-ME.md") for l in text.splitlines()):
-        say("CLAUDE.md: an @...TALK-TO-ME.md line is already there")
+    lines_md = text.splitlines()
+    idx_talk = next((i for i, l in enumerate(lines_md) if l.strip().startswith("@") and l.strip().endswith("TALK-TO-ME.md")), None)
+    if idx_talk is not None:
+        if lines_md[idx_talk].strip() == line:
+            say("CLAUDE.md: already points to " + line)
+        else:
+            say("CLAUDE.md: update %s -> %s" % (lines_md[idx_talk].strip(), line))
+            if not dry:
+                lines_md[idx_talk] = line
+                with open(claude_md, "w", encoding="utf-8", newline="\n") as f:
+                    f.write("\n".join(lines_md) + "\n")
     else:
         say("CLAUDE.md: add " + line)
         if not dry:

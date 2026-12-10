@@ -38,10 +38,12 @@ description: Put a client logo on a real-looking object in an AI shot (van, car,
 ## إصلاح كليب خلصان (details in `references/tools.md`)
 - **Remove** a logo or Veo's invented text: clean frame 0 with ChatGPT image, then `tools/patch_track.py` (or `self` when the text appears mid-clip).
 - **Move** a logo to the right panel: `patch_track.py` to remove, then `tools/logo_place.py` to place it tracked.
+- **Add** a name or UI onto a blank sign, sticker or screen in a clip (no regeneration): 4-corner perspective warp fitted over time, and a matte that keeps hands on top `[ذوق عمر]` (AG1 R3, 2026-12-06). Details: `references/tools.md` § Tracked inserts.
 - **Big close-up where the logo already sits right:** don't swap it for the flat one. A flat, upright, evenly lit disc filling half the frame read as «مش واقعي خالص» next to the original's shine and light, worse than its −1.4° tilt (CLC R3 L01, reverted). Fix a small tilt only by turning the existing logo, or leave it.
 - **Never freeze part of an AI clip on frame 0** (logo or background) to hide a problem `[ذوق عمر]` (CLC R4 S04, 2026-11-14): the Kling take wobbles (van ±2 px, ground warping), the frozen part doesn't, and the shot read as «كل حاجة بترقص». Omar took the untouched take, even with a tiny man far back. Fix with a tracked patch, a still, or a new take.
 - **Flat UI only** (chat avatar): `tools/logo_replace.py ... rigid`.
 - **Text added onto a phone screen** reads as pasted unless it follows the screen with an affine track (move + zoom, not translation only), is softened like the footage (~1 px blur at 720p), lit by the screen around it and given grain (`CLC R1 scripts\chat_edit.py`). Check a crop of each clip after.
+- **Words on a card or paper held in the shot** are never a motion-graphics text layer on top (CLC R8, 2026-11-25: «الكلام على الورقة مش واقعي»): a handwritten marker PNG from Codex, baked into the source frames with `Multiply` and tracked from the first frame (`Clients\AG1\CLC\ريل 8\scripts\bake_names.py`, `track_cards.py`).
 
 ## قريب منها (stays in `01_workflow.md` §D)
 - Typing / text on a phone screen (first + last frame, `Frames to Video`).

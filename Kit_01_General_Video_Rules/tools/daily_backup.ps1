@@ -36,3 +36,13 @@ function Backup($repo, $tag) {
 Backup $root '[system]'
 $clients = Join-Path $root 'Kit_04_Clients'
 if (Test-Path (Join-Path $clients '.git')) { Backup $clients '[clients]' }
+
+$cleanup = Join-Path $PSScriptRoot 'cleanup_disk.ps1'
+if (Test-Path -LiteralPath $cleanup) {
+    try {
+        $summary = & $cleanup 2>&1 | Out-String
+        if ($summary) { Log $summary.Trim() }
+    } catch {
+        Log "[cleanup] error: $_"
+    }
+}

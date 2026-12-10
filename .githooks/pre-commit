@@ -1,15 +1,13 @@
 #!/bin/sh
-# Refuse a commit whose .md / .txt files contain hidden control characters (a Windows path
-# written from a script as a plain string turns \a \f \v \r \01 into control bytes; 13 such
-# spots were found on 10 Nov 2026). Only the files in this commit are checked.
-# daily_backup.ps1 logs the reason and commits with --no-verify if this refuses, so no day is
-# left without a backup.
-# Installed per clone with: git config core.hooksPath .githooks
+# Pre-commit guard for Omar-Workflow-Unified:
+# 1) Reject hidden control characters in staged .md / .txt files.
+# 2) Run unified kit integrity check (links, indexes, sizes, frontmatter, leak guard, new-bullet length).
 python -I -X utf8 "Kit_01_General_Video_Rules/tools/check_text.py" --staged
-status=$?
-if [ $status -ne 0 ]; then
-    echo "pre-commit: control characters found (list above). Fix them, then commit again."
-    echo "Tool: python -I -X utf8 Kit_01_General_Video_Rules/tools/check_text.py <file>"
+s1=$?
+python -I -X utf8 "Kit_01_General_Video_Rules/tools/check_kit.py" --staged
+s2=$?
+if [ $s1 -ne 0 ] || [ $s2 -ne 0 ]; then
+    echo "pre-commit: fix the reported issues above before committing."
     exit 1
 fi
 exit 0

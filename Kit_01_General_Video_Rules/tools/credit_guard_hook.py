@@ -86,6 +86,18 @@ def main():
                 }
             }, ensure_ascii=False))
         return 0
+    if server == "elevenlabs" and name in ELEVENLABS_SPEND and name != "text_to_speech":
+        # Omar, 30 Nov 2026 (MYP R2): ElevenLabs is for text_to_speech ONLY. Deny the rest outright, no question
+        # («اليفن لابس يستخدم تكست تو سبيتش فقط. ممنوع اي شئ غير ده. ولا تبعتلي ريكويست اصلا»).
+        # Transcription = agy/Gemini (skill free-llm-delegate) + whisper for timing.
+        print(json.dumps({
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "deny",
+                "permissionDecisionReason": f"ممنوع: ElevenLabs لـ text_to_speech بس (عمر، 30 نوفمبر 2026). `{name}` مرفوضة. التفريغ بـ agy/جيميناي (free-llm-delegate) والتوقيت بـ whisper.",
+            }
+        }, ensure_ascii=False))
+        return 0
     if server == "elevenlabs":
         spend = name in ELEVENLABS_SPEND
     else:

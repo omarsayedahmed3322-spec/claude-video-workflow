@@ -1,5 +1,8 @@
 # ElevenLabs: free-tier facts, API, cost, prompting (reel-sound-design)
 
+> **BANNED (Omar, 30 Nov 2026): ElevenLabs is for `text_to_speech` only.** Every other ElevenLabs tool (`speech_to_text`, `text_to_sound_effects`, `compose_music`, `isolate_audio`...) is denied by the credit hook with no question. Transcription = `agy`/Gemini (skill `free-llm-delegate`) + `whisper` for timing; SFX = library + earshot `sfx_render`. Any line below that says otherwise is void.
+
+
 > Moved out of `SKILL.md` on 2026-11-11 (plan phase 2) so the skill stays under 150 lines. Text unchanged.
 
 ### MCP / free-tier facts (tested on real reels, Nov 2026 — these override the API facts below)

@@ -49,8 +49,10 @@ ORDER = {
     "long": ["gemini", "agy", "mistral", "nvidia", "groq", "zai", "gonka", "openrouter", "kilo", "llm7", "ovh"],
 }
 MEDIA_PREFIX = ("video/", "audio/", "image/")
-# Video on agy starts with neon-high (Omar 2026-11-19). Audio-only jobs keep PROVIDERS["agy"] (hydrogen: Arabic dialect text).
-AGY_VIDEO_MODELS = "gemini-4-neon-high,gemini-4-hydrogen-high"
+# Video on agy starts with hydrogen-high (footage logs, quick checks); neon-high is the fallback here and is asked for
+# explicitly with --model gemini-4-neon-high for a deep pass (Omar 2026-12-08: «هيدروجين هاي للفوتيدج والحاجات السريعه»; before that neon-high first, 2026-11-19).
+# Audio-only jobs keep PROVIDERS["agy"] (hydrogen: Arabic dialect text).
+AGY_VIDEO_MODELS = "gemini-4-hydrogen-high,gemini-4-neon-high"
 # Sheets on agy: hydrogen-high first. Same reel, same prompt, 13 sheets: hydrogen 192 s; neon ran into the 7-minute stop (AG1 R7, 2026-11-22).
 AGY_SHEETS_MODELS = "gemini-4-hydrogen-high,gemini-4-neon-high"
 AGY_SHEETS_TIMEOUT = 600   # s. The 7-minute stop is our own --print-timeout (agy itself has none)

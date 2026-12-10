@@ -1,13 +1,16 @@
 ---
 name: "reel-sound-design"
-description: Sound-design a promo/ad reel end to end - analyze the video, build a layered SFX cue sheet, source or generate sounds (library first, ElevenLabs second), QC them, and deliver per-layer stems aligned to 00:00 for Premiere.
+description: Sound-design a promo/ad reel end to end - analyze the video, build a layered SFX cue sheet, source or generate sounds (library first, earshot second), QC them, and deliver per-layer stems aligned to 00:00 for Premiere.
 ---
+
+> **BANNED (Omar, 30 Nov 2026): ElevenLabs is for `text_to_speech` only.** Every other ElevenLabs tool (`speech_to_text`, `text_to_sound_effects`, `compose_music`, `isolate_audio`...) is denied by `credit_guard_hook.py` with no question. Transcription = `agy`/Gemini (skill `free-llm-delegate`) + `whisper` for timing; SFX = `SFX_Library` + `Epidemic Sound`/`Artlist Business` + earshot `sfx_render`. Any line below that says otherwise is void.
 
 # Reel Sound Design (Omar's workflow)
 
 Talk to the user in Egyptian Arabic. Every paragraph, bullet and heading starts with an Arabic word; English terms, file names and numbers-with-units go in `backticks` mid-line or at the end, never first on a line (the chat flips a line to LTR when it starts in English). Keep English to the minimum. Prompts to ElevenLabs are always English.
 
 Shared rules for any video (workflow, VO-measured cuts, AE execution) live in `<Claude-Workflow>\Kit_01_General_Video_Rules\` — read `05_audio_sfx.md` there before starting.
+For pro commercial sound-design density, Drop mechanics, frequency band-limiting, SFX-only beds (`-54 dBFS`), and mono-compatibility checks (`< 6 dB` loss), also consult `Creative_Library\Premiere\sound-design\s12.md` (keeping Omar's approved mix levels in `05_audio_sfx.md §6` as the primary targets). Commercial licensed music/SFX: `Epidemic Sound` / `Artlist Business` + Omar's `SFX_Library` + licensed `ElevenLabs Paid` MCP.
 
 Purpose: given a finished picture edit of a short vertical promo/ad reel (usually with VO, often no music yet), produce professional, layered sound effects that follow the picture and the style of the video, and deliver them as stems Omar drops straight into Premiere Pro.
 

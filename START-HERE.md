@@ -31,12 +31,19 @@
 
 ## 2. إزاي تتكلم وتشتغل معايا (القسم ده بيمشي على كل مشاريعي)
 
-- **قواعد الكلام والتعامل معايا في `TALK-TO-ME.md`** في نفس الفولدر (بيتسحب لوحده في كل جلسة من `~\.claude\CLAUDE.md`). أي قاعدة كلام جديدة مكانها هناك.
-- **شغل التصميم (كاروسيل، ستوري) من شغلي برضه ومعاه نفس الكيتس:** جلسته تقرا `START-HERE.md` كمان، مش ملف العميل بس `[ذوق عمر]` (CLA كاروسيل، 17 نوفمبر 2026: «انت عارف الورك فلو بتاعي وقريت الملفات صح؟»، وClaude كان قرا 36 سطر من ملف العميل بس).
+- **قواعد الكلام العام في `TALK-TO-ME.md`** (خفيف `~4.5 KB` بيتسحب لوحده في كل جلسة من `~\.claude\CLAUDE.md`).
+- **قواعد جلسات الفيديو والمنتور والمنفّذ في `VIDEO-SESSIONS.md`** (بيتقري في شغل الفيديو والتصميم بس مع الملف ده).
+- **شغل التصميم (كاروسيل، ستوري) من شغلي برضه ومعاه نفس الكيتس:** جلسته تقرا `START-HERE.md` و`VIDEO-SESSIONS.md` كمان، مش ملف العميل بس `[ذوق عمر]`.
 
 ---
 
-## 3. رسالة الكيك أوف (أول رسالة في أي فيديو)
+## 3. حجم الطلب ورسالة الكيك أوف (أول رسالة في أي فيديو)
+
+**أول قرار — حدّد حجم الطلب (قبل أي خطة):**
+- **طلب صغير** (تعديل واحد، قص سكوت، كابشن، صوت، تصدير، لون): نفّذه فورًا بأقل خطوات، من غير بريف ولا كيك أوف طويل.
+- **عنصر واحد** (لوجو موشن، تايتل، لوور ثيرد، موجرت واحد): بريف 3 سطور وروح للتنفيذ (`after-effects-recipes` أو `mogrt-builder`).
+- **وصف منشور وEDITORات بس:** روح لسكيل `social-captions-ar`.
+- **شغل كامل** (ريل جديد، إعلان شركة، فيديو براند): امشي على رسالة الكيك أوف والكلاسات تحت.
 
 اسأل في رسالة واحدة عن اللي مش مكتوب بس.
 
@@ -66,16 +73,24 @@
 
 | الشغل | اقرا |
 |---|---|
-| أي فيديو أو مونتاج | `Kit_01_General_Video_Rules\00_quick_rules.md` بس. باقي ملفات `01`–`05` تتفتح في المرحلة اللي محتاجاها، والقسم المطلوب بس (الجدول في آخر `00`) |
+| أي فيديو أو مونتاج | `VIDEO-SESSIONS.md` + `Kit_01_General_Video_Rules\00_quick_rules.md` بس. باقي ملفات `01`–`05` تتفتح في المرحلة اللي محتاجاها بس (الجدول في آخر `00`) |
 | ريل لعميل | `Kit_04_Clients\README.md` (نظام الفولدرات والأكواد) + ملف العميل نفسه |
+| **ريل جديد من غير ريفرنس، كلاس `A+`، اختيار اتجاه إبداعي أو ستايل من الـ 36 ستايل، قاموس جملة-لتكنيك، نقد بصري، محتوى طبي** | سكيل `creative-direction` (`Kit_01_General_Video_Rules\skills\creative-direction\SKILL.md`) ← بوابة `Creative_Library\INDEX.md` الكسولة |
+| **موشن `After Effects` متقدم (20+ وصفة 3D UI / جلاس / ورق / Apple / مورف) أو استخدام البلاجنز المرخّصة (`Deep Glow 2`، `Boris FX`، `Foldspace`، `Shadow Studio 3`، `Highlighter`، `Overlord`)** | سكيل `after-effects-recipes` (`Kit_01_General_Video_Rules\skills\after-effects-recipes\SKILL.md`) |
+| **ريل فيلم `AI` بفويس أوفر (`Magnific` / `Higgsfield` / `Flow` / `Firefly` / `MiniMax` / `Topaz` / تنزيل خامات `Dropbox` و`Drive`)** | سكيل `reel-ai-film-vo` (`Kit_01_General_Video_Rules\skills\reel-ai-film-vo\SKILL.md`) |
 | ستايل وثائقي / تراثي / إعلان وطني (فريم بحواف، جرين، مونتاج سريع) | سكيل `style-documentary-heritage` (`Kit_01_General_Video_Rules\skills\style-documentary-heritage\SKILL.md`) |
 | لوجو على عربية أو منتج أو يافطة، أو شيل/نقل لوجو في كليب | سكيل `logo-on-object` (`Kit_01_General_Video_Rules\skills\logo-on-object\SKILL.md`) |
 | ريل لحد بيتكلم للكاميرا (متكلم قاعد، مقدم، دكتور، بودكاست): قص السكوت، الكادر، البي رول، الكابشن، صوت المتكلم | سكيل `reel-talking-head` (`Kit_01_General_Video_Rules\skills\reel-talking-head\SKILL.md`) |
 | ريل مونتاج على مزيكا من غير فويس (استعراض محل أو منتج، قطع على البيت): شبكة الضربات، الراف كات، الاتجاه، الهوك السريع، اللون | سكيل `reel-music-montage` (`Kit_01_General_Video_Rules\skills\reel-music-montage\SKILL.md`) |
-| ريل موشن جرافيك كامل في HyperFrames من غير فوتيج (شرح خدمة، تطبيق، عرض): الشكل الفلات الفاتح، المناطق، الأحجام، توقيت الكلمات، الفحص | سكيل `reel-motion-graphics-hf` (`Kit_01_General_Video_Rules\skills\reel-motion-graphics-hf\SKILL.md`) |
-| ساوند ديزاين | سكيل `reel-sound-design` (`Kit_01_General_Video_Rules\skills\reel-sound-design\SKILL.md`) + `Kit_01\05_audio_sfx.md` |
+| ريل موشن جرافيك فلات وفاتح في `HyperFrames` من غير فوتيج | سكيل `reel-motion-graphics-hf` (`Kit_01_General_Video_Rules\skills\reel-motion-graphics-hf\SKILL.md`) |
+| **موشن جرافيك أو أوفرلاي شفاف أو عربي حرف-بحرف (`ZWJ`) أو قوالب حملات متعددة الفروع في `Remotion`** | سكيل `reel-motion-remotion` (`Kit_01_General_Video_Rules\skills\reel-motion-remotion\SKILL.md`) |
+| **بناء قالب `MOGRT` قابل للتعديل في `Premiere Pro`** | سكيل `mogrt-builder` (`Kit_01_General_Video_Rules\skills\mogrt-builder\SKILL.md`) |
+| **وصف منشور السوشيال ميديا والEDITORات (إنستجرام / تيك توك / يوتيوب شورتس)** | سكيل `social-captions-ar` (`Kit_01_General_Video_Rules\skills\social-captions-ar\SKILL.md`) |
+| ساوند ديزاين (بما فيه أرقام المحترفين `s12.md`) | سكيل `reel-sound-design` (`Kit_01_General_Video_Rules\skills\reel-sound-design\SKILL.md`) + `Kit_01\05_audio_sfx.md` |
+| مراجعة الفيديو والصوت (`Gemini Paid API` الافتراضي) | سكيل `free-llm-delegate` (`Kit_01_General_Video_Rules\skills\free-llm-delegate\SKILL.md`) |
+| قايمة كل البلاجنز والتراخيص الرسمية المفعّلة عبر الشركة | `PLUGINS-AND-LICENSES.md` + `Creative_Library\Tools-and-Presets\LOCATIONS.md` |
 | مكان أي حاجة على الجهاز | `THIS-PC.md` |
-| مكتبة الساوند | `SFX_Library\` |
+| مكتبة الساوند (مربوطة بـ `Junction`) | `SFX_Library\` |
 | أي شغل، لو الملف موجود (قواعدك إنت لو مش عمر، قسم 7) | `MY-RULES.md` |
 
 - **اختيار الستايل (عشان التوكنز):** كل ستايل أو نوع ريل سكيل لوحدها، واللي بيتقري منها قبل ما تتطلب هو وصفها بس. لو الطلب واضح، افتح سكيل واحدة. لو ينفع لأكتر من ستايل أو مش واضح، اسألني سؤال واحد بأسامي الستايلات قبل ما تفتح أي سكيل. متفتحش سكيلين عشان تقارن بينهم. `[ذوق عمر]` (15 نوفمبر 2026)
@@ -93,14 +108,20 @@
 ## 6. الفولدر ده فيه إيه
 
 ```
-Claude-Workflow\
-  START-HERE.md                        ← الملف ده
+Omar-Workflow-Unified\
+  START-HERE.md                        ← الملف ده (نقطة البداية)
+  TALK-TO-ME.md                        ← قواعد الكلام العام (خفيف ~4.5 KB لكل شات)
+  VIDEO-SESSIONS.md                    ← قواعد جلسات الفيديو والمنتور والمنفّذ
+  PLUGINS-AND-LICENSES.md              ← قايمة البلاجنز والتراخيص الرسمية المفعّلة للشركة
+  WHAT-CHANGED.md                      ← دليل التوحيد والتغييرات وطريقة التفعيل
   THIS-PC.md                           ← مسارات جهازي الأساسي بس
   NEW-PC-SETUP.md                      ← مقترحات لأي جهاز جديد
   CHANGELOG.md                         ← كل تطوير في الورك فلو بتاريخه
-  Kit_01_General_Video_Rules\          ← القواعد العامة لأي فيديو + tools + skills
-  Kit_04_Clients\                      ← نظام فولدرات العملاء + ملف لكل عميل
-  SFX_Library\                         ← مكتبة الساوند (نسخة واحدة)
+  METRICS.csv                          ← أرقام كل ريل (يتحدث بـ update_metrics.py)
+  Creative_Library\                    ← مكتبة الإخراج والوصفات الـ 36 ستايل + 20+ وصفة + Remotion (كسولة، افتح INDEX.md عند الطلب بس)
+  Kit_01_General_Video_Rules\          ← القواعد العامة + tools (بما فيها check_kit.py) + 15 سكيل نشطة + _optional_skills
+  Kit_04_Clients\                      ← نظام فولدرات العملاء + ملف لكل عميل (وملف CLA متقسم في CLA\)
+  SFX_Library\                         ← مكتبة الساوند (مربوطة بـ Junction من الفولدر الأصلي)
 ```
 
 ---

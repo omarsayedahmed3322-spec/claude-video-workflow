@@ -30,3 +30,9 @@ Scripts live in `<Claude-Workflow>\Kit_01_General_Video_Rules\tools\`. Source: `
 ## `logo_track.py` — our logo on a moving AI clip (CLC R4 S07)
 - `tools/logo_track.py clean.mp4 out.mp4 cx cy ang screen_w vertical_extent x0 y0 x1 y1` — same shear as `place_clean.py` on frame 0, then affine ECC on the van box (x0..y1) frame by frame; hidden where the frame differs from the tracked frame 0 (people, reflector passing in front).
 - The clean clip: `patch_track.py` with the Codex clean still, then inpaint whatever pink is left (`r-g>35, r-b>15`) — the AI logo drifted out of the patch box.
+
+## Tracked inserts in code, no regeneration (AG1 R3, 2026-12-06)
+Scripts in the reel: `<Clients>\AG1\شهر 12\AG1\ريل 3\scripts\`.
+- **A name on a sign seen at an angle** (`sign_quad.py` + `composite_brand.py`): per frame the largest white component → convex hull → 4 corners (TL = min x+y, BR = max x+y, TR = max x−y, BL = min x−y) → a 2nd-order fit over time per corner (the raw corners jitter ~2 px a frame) → the word drawn flat and warped with `getPerspectiveTransform`, times the white mask. A straight box refitted every frame read «مايل جدًا وبيتحرك» (Omar, v4).
+- **A sticker a hand touches:** one fixed box (the median) and a cool-white matte (S < 70, V > 150, R − B < 1): pale fingers are warm (R > B) and stay on top. A plain white matte printed the word on the fingers (Omar, v4: «فوق إيد الولد»).
+- **UI into a blank glowing screen** (`track_screens.py` + `composite_screens.py`): the brightest component is the screen bbox (smoothed on a push-in); the UI (a HyperFrames render at the screen's ratio) goes in through a luma matte ((V − 175) / 40), so a thumb over the screen stays on top. Ask Flow for «a flat evenly lit blank glow filling the whole display».

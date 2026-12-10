@@ -48,6 +48,8 @@ Keep them as separate layers (Arabic font + English font) placed side by side �
 ## What goes in a caption
 - **Key words only, never words already on screen** `[ذوق عمر]` (Omar, CLC R7, 2026-11-22, «قاعدة عامة لكل الريلز»): a phrase shown in a card, title or hook gets no caption (the eye would read it twice), and a word a striking visual already says can go too. Captions don't have to be the VO word for word.
 
+- **Word-by-word phrase captions: end the phrase 0.14 s before the next one and grow the next bar from `tin - 0.03`** — ending it 0.30 s early left the last word on screen for one stamped frame (5 HIGH notes) `[تقني]` (CLI R5 v6–v7, 2026-12-10).
+
 ## Captions as a HyperFrames overlay (option, since 2026-11-04)
 Word-by-word Arabic captions can be rendered outside AE: Chrome shapes Arabic itself (joined letters, RTL, no Times fallback, no Universal Type Engine tricks), and the result is a transparent ProRes 4444 `.mov` laid over the AE comp.
 1. Timing: `captions.json` (`[{"t": text, "w": [word starts], "in", "out"}]`, same format as CLF R1). From the VO **with an approved script**: `stable-ts VO.mp3 --align script.txt --language ar --model small -o VO.json` (`script.txt` = the approved text, UTF-8), then `tools/hf_captions/whisper_to_captions.py VO.json captions.json`. The words come out in the script's spelling and phrase starts after a pause land right [تقني] (CLF R2 test, 2026-11-14: phrase starts 64 ms off vs 288 ms for `whisper small`, inside a phrase both ≈150 ms; 8 s run). **No script:** `python -X utf8 tools/hf_captions/whisper_gpu.py VO.mp3 VO.json` (GPU, `large-v3-turbo`; never `whisper --model small` unless the GPU run fails), then the same tool; fix the words, keep the times. Check word timing as in `05_audio_sfx.md`.

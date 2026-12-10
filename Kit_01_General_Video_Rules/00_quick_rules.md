@@ -13,8 +13,10 @@
 - VO to be made → Claude writes it ready to paste in ElevenLabs v4 (never v3) with audio tags (`05` §3b).
 - Client footage (UGC/ready edits): check for burned-in titles before captioning and hide captions over them (`01` §D). **Spoken text (any language) = Gemini via `agy` (skill `free-llm-delegate`); whisper = word timecodes only** (Omar, CLA R7 2026-11-23: «قولنا مليون مره»). Whisper on Windows needs `PYTHONIOENCODING=utf-8` (`03`) and runs on the GPU through `tools/hf_captions/whisper_gpu.py` (`large-v3-turbo`, `03`); the `whisper` / `stable-ts` commands are CPU-only, so with them `small` only: `medium` isn't cached and silently starts a 1.4 GB download (CLE R3 edit, 2026-11-12: 6 min lost on a 33 s voice note); with `python -I` that variable is ignored, so call `sys.stdout.reconfigure(encoding='utf-8')`. Don't force `--language ar` before knowing the language: CLA's doctor spoke English and `ar` returned a garbled translation. ffmpeg `drawtext` needs `fontfile='C\:/Windows/Fonts/arial.ttf'` or it segfaults on Fontconfig `[تقني]`.
 - B-roll from event shoots / client sites: skip frames with crew, rigs or script notes in hand, and web banners with baked-in buttons («ORDER NOW») or callouts — agy flagged both as amateur (CLA R1). Use the clean product render or an AI shot made from it.
+- Any ffmpeg (prep, grade, sheets, final) runs on the GPU: `-hwaccel cuda` + `hevc_nvenc` / `h264_nvenc`, never `prores_ks` or numpy per frame (`04` §1).
 - Review = **MP4 with VO**. Never say "done/fixed" before seeing it in the MP4.
 - Every render → `tools\qc_reel.py` (`ae_render.ps1 -Type` runs it). **No version goes to Omar with a «سقط»** (`01` §E).
+- Disk hygiene: never leave intermediate `work`, `_work`, `raw_for_omar`, `for_omar`, `.mov` masters, or `.png` frame dumps after the final `.mp4` export is verified, and never render into `C:\ae_jx\out`; clean intermediate folders immediately after delivery and run `tools\cleanup_disk.ps1` (also runs automatically in `daily_backup.ps1`).
 - Omar's Desktop = `C:\Users\PC\OneDrive\Desktop\` (`[Environment]::GetFolderPath('Desktop')`), never `C:\Users\PC\Desktop`; check the copy is there before saying so `[تقني]` (CLH R8, CLE R6, 2026-11-22: «مش لاقياه عالدسكتوب»).
 
 ## Building in AE
@@ -27,17 +29,25 @@
 - Arabic in AE: PostScript font name, no stroke on Arabic, no RLM, kashida only between joined letters. Word-by-word captions can be a HyperFrames overlay (`03` last section).
 
 ## Sound
-- Library first (`SFX_Library`), ElevenLabs only for what's missing, via MCP. Levels per reel type (VO, seated talking head, client clip, music only): the table in `05` §6. Any recorded voice of a person: peaks −10…−6 dBFS, cleaned in Adobe Podcast by Omar first (`05` §5b).
+- Library first (`SFX_Library`, `Epidemic Sound`/`Artlist Business`, earshot `sfx_render`). **ElevenLabs is for `text_to_speech` (VO) ONLY** — every other ElevenLabs tool is denied by `credit_guard_hook.py` (Omar, 30 Nov 2026). Levels per reel type (VO, seated talking head, client clip, music only): the table in `05` §6. Any recorded voice of a person: peaks −10…−6 dBFS, cleaned in Adobe Podcast by Omar first (`05` §5b).
 
 ## Open the full file only when
 | When | Open |
 |---|---|
-| Planning phases, assets, AI clips, deliverable names | `01_workflow.md` (§A–E — only the section in play) |
+| Planning phases, state hygiene, Styleframe gate, deliverables | `01_workflow.md` (§A–E — slimmed under 15 KB) |
+| AI film + VO reels, Magnific / Higgsfield / Flow / Firefly / MiniMax / Topaz, Dropbox / Drive downloads | skill `reel-ai-film-vo` (open only the needed tool file in `references\`) |
+| New visual direction, no reference, class `A+` concept, 36 style cards, sentence-to-technique, medical guardrails, mobile critique | skill `creative-direction` (`Creative_Library\INDEX.md` on demand) |
+| Complex AE recipes (3D UI, glass, paper, Apple style, morphs) & licensed pro plugins (`Deep Glow 2`, `Boris FX`, `Foldspace`, `Shadow Studio 3`, `Highlighter`, `Overlord`) | skill `after-effects-recipes` |
 | Writing motion / camera / layout code | `02_motion_laws.md` (§0 = default per reel type) |
 | Logo on a van / product / sign, or removing / moving a logo in a clip | skill `logo-on-object` |
 | A reel of a real person talking (seated speaker, presenter, doctor, interview) | skill `reel-talking-head` |
 | A reel cut to music with no VO (showcase, cut on the beat, rough cut, colour, crash-zoom burst) | skill `reel-music-montage` |
-| A full motion-graphics reel in HyperFrames, no footage (flat light look, zones, sizes, word timing, QC) | skill `reel-motion-graphics-hf` |
+| A flat light motion-graphics reel in HyperFrames | skill `reel-motion-graphics-hf` |
+| Code-built motion, Arabic letter-by-letter (`ZWJ`), transparent ProRes 4444 overlays, or multi-branch templates in Remotion | skill `reel-motion-remotion` |
+| Building a Premiere-editable `.mogrt` template | skill `mogrt-builder` |
+| Writing social post captions & hashtags (IG / TikTok / Shorts) | skill `social-captions-ar` |
 | Arabic text in AE (kashida, alignment, typewriter) or HF captions | `03_arabic_typography.md` |
 | Running / rendering / debugging AE, a script error | `04_ae_mcp_playbook.md` (§5–7 gotchas) |
-| VO measuring, SFX, mix | `05_audio_sfx.md` + skill `reel-sound-design` |
+| VO measuring, SFX, mix, pro SFX numbers | `05_audio_sfx.md` + skill `reel-sound-design` |
+| Video/audio review (`Gemini Paid API` default, `10 fps`, commercial privacy) | skill `free-llm-delegate` |
+| Checking kit integrity before committing | `python -I -X utf8 tools/check_kit.py` |

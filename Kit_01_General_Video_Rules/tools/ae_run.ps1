@@ -8,7 +8,13 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false
 $q = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "claude-ae-queue"
 $hb = Join-Path $q "runner.heartbeat"
-$afx = "C:\Program Files\Adobe\Adobe After Effects 2027\Support Files\AfterFX.exe"
+$afx = $null
+if ($env:AE_SUPPORT_DIR -and (Test-Path (Join-Path $env:AE_SUPPORT_DIR "AfterFX.exe"))) {
+    $afx = Join-Path $env:AE_SUPPORT_DIR "AfterFX.exe"
+} else {
+    $found = Get-ChildItem "C:\Program Files\Adobe\Adobe After Effects *\Support Files\AfterFX.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+    if ($found) { $afx = $found.FullName } else { $afx = "C:\Program Files\Adobe\Adobe After Effects 2027\Support Files\AfterFX.exe" }
+}
 function Get-HeartbeatAge {
     if (-not (Test-Path $hb)) { return 1e9 }
     return ((Get-Date) - (Get-Item $hb).LastWriteTime).TotalSeconds
