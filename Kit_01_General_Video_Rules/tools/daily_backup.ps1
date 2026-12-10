@@ -35,7 +35,23 @@ function Backup($repo, $tag) {
 
 Backup $root '[system]'
 $clients = Join-Path $root 'Kit_04_Clients'
+
+$pub = Join-Path (Split-Path $root -Parent) 'claude-workflow-public'
+$exp = Join-Path $PSScriptRoot 'export_public.py'
+$pubReady = $false
+if ((Test-Path -LiteralPath $exp) -and (Test-Path (Join-Path $pub '.git'))) {
+    $env:CLAUDE_WORKFLOW = $root
+    $expOut = & python -I -X utf8 $exp 2>&1 | Out-String
+    if ($LASTEXITCODE -eq 0) {
+        $pubReady = $true
+    } else {
+        $reason = ($expOut -replace '\s+', ' ').Trim()
+        Log "[public] export_public blocked push (exit $LASTEXITCODE): $reason"
+    }
+}
+
 if (Test-Path (Join-Path $clients '.git')) { Backup $clients '[clients]' }
+if ($pubReady) { Backup $pub '[public]' }
 
 $cleanup = Join-Path $PSScriptRoot 'cleanup_disk.ps1'
 if (Test-Path -LiteralPath $cleanup) {

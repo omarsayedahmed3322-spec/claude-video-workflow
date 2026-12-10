@@ -47,6 +47,42 @@ def term_regex(term):
     return term if re.search(r"[\\(\[]", term) else re.escape(term)
 
 
+def sync_clients_to_settings(path, check_only=False):
+    """Auto-register any <CODE> - <NAME>.md file in Kit_04_Clients not yet listed in _public_export.json."""
+    if not os.path.exists(path):
+        return
+    cfg = json.load(open(path, encoding="utf-8"))
+    aliases = cfg.setdefault("aliases", {})
+    existing_terms = {t for terms in aliases.values() for t in terms}
+    clients_dir = os.path.dirname(path)
+    added = []
+    for fname in sorted(os.listdir(clients_dir)):
+        m = re.match(r"^([A-Z0-9]{2,5})\s*-\s*(.+)\.md$", fname)
+        if not m:
+            continue
+        code, name = m.group(1).strip(), m.group(2).strip()
+        if code in existing_terms or name in existing_terms:
+            continue
+        alias = next(
+            ("CL" + chr(c) for c in range(ord("A"), ord("Z") + 1) if ("CL" + chr(c)) not in aliases),
+            None,
+        ) or next("CL%d" % i for i in range(1, 200) if ("CL%d" % i) not in aliases)
+        terms = [name]
+        norm = re.sub(r"[أإآ]", "ا", name).replace("ة", "ه")
+        if norm != name and norm not in existing_terms:
+            terms.append(norm)
+        terms.append(code)
+        aliases[alias] = terms
+        existing_terms.update(terms)
+        added.append("%s=%s(%s)" % (alias, code, name))
+    if added:
+        if not check_only:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(cfg, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+        print("export_public: auto-registered %d client(s): %s" % (len(added), ", ".join(added)))
+
+
 def load_settings(path):
     if not os.path.exists(path):
         sys.exit("export_public: settings file not found: %s\n(it lives in the private clients repo; without it "
@@ -154,6 +190,7 @@ def main():
     ap.add_argument("--settings", default=os.path.join(ROOT, "Kit_04_Clients", "_public_export.json"))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
+    sync_clients_to_settings(a.settings, check_only=a.check)
     cfg = load_settings(a.settings)
     out_patterns = ALWAYS_OUT + cfg.get("exclude", [])
 

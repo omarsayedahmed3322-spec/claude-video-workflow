@@ -1,11 +1,11 @@
 ---
 name: reel-motion-graphics-hf
-description: Omar's current look and checks for a full motion-graphics reel built in HyperFrames with no footage (business explainers, app or service ads, offers) - flat light design, fixed zones for title / stage / caption, minimum text sizes, words entering just before they are spoken, solid colours instead of transparency, and the frame-by-frame QC. Use when Omar says «موشن جرافيك», «ريل موشن», «موشن احترافي», «ستايل ماي بارت», «فلات وفاتح», motion graphics reel, HyperFrames explainer.
+description: Omar's current look and checks for a full motion-graphics reel built in HyperFrames with no footage (business explainers, app or service ads, offers) - flat light design, fixed zones for title / stage / caption, minimum text sizes, words entering just before they are spoken, solid colours instead of transparency, and the frame-by-frame QC. Use when Omar says «موشن جرافيك», «ريل موشن», «موشن احترافي», «ستايل CLU», «فلات وفاتح», motion graphics reel, HyperFrames explainer.
 ---
 
 # Motion-graphics reel in HyperFrames (flat and light)
 
-> Settled across 3 clients in 24–25 Nov 2026: `MYP` R1 (the reference Omar points to), `CLJ` R12, `AG1` R8–R10.
+> Settled across 3 clients in 24–25 Nov 2026: `CLU` R1 (the reference Omar points to), `CLJ` R12, `AG1` R8–R10.
 > Omar on the old navy / grid / glass look: «مش شغل موشن جرافيكس احترافي… ستايل قديم» `[ذوق عمر]`.
 > Build with the HyperFrames skills (`hyperframes`, `hyperframes-cli`); Arabic text rules stay in `03_arabic_typography.md`.
 
@@ -35,5 +35,5 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 5. Mentor review in class `A+`: big mistakes only; ≤ 4 frames off the plan is accepted and written down (`TALK-TO-ME`).
 
 ## References
-- `MYP` R1: `<Clients>\AG1\ماي بارت - عميل جديد\reel-01\` (`PROJECT_STATE.md` + the HyperFrames project).
+- `CLU` R1: `<Clients>\AG1\CLU - عميل جديد\reel-01\` (`PROJECT_STATE.md` + the HyperFrames project).
 - `CLJ` R12 and `AG1` R8–R10 `PROJECT_STATE.md` files for the same numbers in other palettes.

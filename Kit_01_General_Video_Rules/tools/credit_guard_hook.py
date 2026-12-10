@@ -87,7 +87,7 @@ def main():
             }, ensure_ascii=False))
         return 0
     if server == "elevenlabs" and name in ELEVENLABS_SPEND and name != "text_to_speech":
-        # Omar, 30 Nov 2026 (MYP R2): ElevenLabs is for text_to_speech ONLY. Deny the rest outright, no question
+        # Omar, 30 Nov 2026 (CLU R2): ElevenLabs is for text_to_speech ONLY. Deny the rest outright, no question
         # («اليفن لابس يستخدم تكست تو سبيتش فقط. ممنوع اي شئ غير ده. ولا تبعتلي ريكويست اصلا»).
         # Transcription = agy/Gemini (skill free-llm-delegate) + whisper for timing.
         print(json.dumps({
