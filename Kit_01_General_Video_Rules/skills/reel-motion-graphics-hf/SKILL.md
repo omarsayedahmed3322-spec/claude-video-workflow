@@ -35,5 +35,5 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 5. Mentor review in class `A+`: big mistakes only; ≤ 4 frames off the plan is accepted and written down (`TALK-TO-ME`).
 
 ## References
-- `CLU` R1: `<Clients>\AG1\CLU - عميل جديد\reel-01\` (`PROJECT_STATE.md` + the HyperFrames project).
-- `CLJ` R12 and `AG1` R8–R10 `PROJECT_STATE.md` files for the same numbers in other palettes.
+- The November folders (`CLU` R1, `CLJ` R12, `AG1` R8–R10) were deleted with `AG1\شهر 11` on 8 Dec 2026; the numbers above are what's left of them.
+- Closest live HyperFrames project in the same look: `CLU` R6 `<Clients>\AG1\شهر 12\CLU\reel-06\` (`PROJECT_STATE.md` + `hf\`).

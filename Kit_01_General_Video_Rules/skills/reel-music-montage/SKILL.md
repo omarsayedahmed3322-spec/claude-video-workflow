@@ -61,6 +61,8 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   the 3-row split in CLB R1 («سئ جدا»). Clean cuts on the beat.
 - Every shot carries a small scale move (`s0`→`s1`, R1 beats: 1.00→1.06 at speed 1.2); a second beat on the same clip = a static
   punch-in 1.22→1.25 (R1 C0390, C0401).
+- **الزوم لينير بسرعة واحدة من أول فريم في اللقطة لآخر فريم** `[ذوق عمر]` (CLR R1 v6، 7 ديسمبر 2026: «اول ما كل مشهد فيه زوم يبدأ الزوم يكون شغال من اول فريم»): الكيفريمات على in وout بالظبط من غير فريمات ثابتة قبله أو بعده، واللقطة اللي مش محتاجة زوم تفضل ثابتة (خاص بالمونتاج؛ `02_motion_laws` للتايبوجرافي).
+- **الموضوع في نص الكادر** `[ذوق عمر]` (CLR R2، 7 ديسمبر 2026: «العنصر الاساسي لكل كادر مش متسنتر»): راس الزبون أو الإيد والأداة في نص الكادر (أو نص الدايرة) في كل لقطة، واللي ميتسنترش من غير ما الصورة تقصّر تتبدّل؛ شيت فريم من نص كل لقطة قبل الرندر.
 
 ## الهوك السريع (rapid crash-zoom burst)
 - **What** (Omar, CLB R1, was `02` §3): 4–6 shots of 1–1.5 beats (v14: 8 shots of half a beat), all pushing forward (scale
@@ -69,6 +71,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   comp shutter **360**, phase **−180**; 240 read as no blur.
 - **When** `[ذوق عمر]` (Omar, 2026-11-13): not mandatory, but one of the nice techniques: use it in every reel where it fits,
   not necessarily at the start (R1 v14: b0–4 and again on the strongest hit b27–29).
+- **مرة واحدة في الريل (غالبًا الهوك)، والتانية بس لو العميل اعتمدها زي CLB R1؛ والإيقاع على قد اللقطة** `[ذوق عمر]` (CLR R1 v4، 7 ديسمبر 2026: «متكترش منه... خليه ف مقطع واحد»): السريع للطاقة وخطف العين، والقص والنتيجة واللوجو يهدوا عشان المشاهد يشوف («وقت مالفيديو يحتاج بطئ بطئ الإيقاع»).
 - A whoosh on every burst cut (`base_whoosh_fast` −14…−13 dB, the one on the landing −9), as in the R1 SFX list.
 
 ## اللون (`01` §D before 2026-11-13)
@@ -88,12 +91,15 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
 - Outro: the client's (CLB: the filmed L'UOMO sign pulling back, ivory veil 88 % + gold logo 700 px riding the sign, R1 v13–v14).
   Add 2 beats of logo hold so the music fades out instead of stopping (R1 v15).
 - Levels: `05` §6 row «مزيكا بس» (no decision yet) and the music rule in `05` §6 (CLB R2). SFX library first (`05` §2).
+- **أغنية ترند (تيك توك/إنستجرام): المونتاج والقطع عليها، والتسليم نسختين بنفس الصورة** `[ذوق عمر]` (CLR R2، 7 ديسمبر 2026: «اوك اتفقنا»): بالأغنية للمراجعة، و`_nomusic` للنشر والعميل يختار نفس الصوت من التطبيق (ريل 0 = صوت 0).
+- **الصوت الأصلي الكامل من تيك توك** `[تقني]` (CLR R2 v2): بيتنزّل من `playUrl` في صفحة الفيديو من غير تسجيل دخول، وده أطول من الأغنية اللي في الريفرنس فمفيش لوب.
 
 ## الفحص
 - `tools\qc_reel.py <mp4> --type montage --edl <cuts>` (or `ae_render.ps1 -Type montage`).
 - **Check the render against the music** `[تقني]` (was `05` §1): measure the first kick in the MP4 and compare with the cut frame,
   and list every cut frame of the MP4 (ffmpeg `select='gt(scene,0.2)',showinfo`) against the expected beat frames from the
   EDL; they should match exactly (CLB R1 v14: 31/31).
+- **فريمات سودا بتعدّي من `qc_reel`** `[تقني]` (CLR R1 v4/v5: 3 فريمات، الملف المتلوّن أقصر من مكانه في الكومب): قبل الرندر كل فريم لحد الإند كارد عليه لير فوتيج شغال ومغطي الكادر، وبعده أي فريم `YAVG` أقل من 50 أو فريمين ورا بعض `YDIF` أقل من 0.15 = سقط. السكريبتات: `<Clients>\AG1\شهر 12\CLR\ريل 1\scripts\` (`check_coverage_CLR.jsx`، `check_frames_CLR.py`).
 
 ## اللي اترفض (متعملوش)
 - Split screens / 3 rows / stacked frames (CLB R1 «سئ جدا»); the 3-shots-together transition (R1 v10).
