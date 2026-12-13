@@ -23,7 +23,9 @@
 
 ## 2. Source order: the user's library first
 - **Library first:** `..\SFX_Library\` (12 bases + `more-sfx-added-by-omar\`: highlighter, gears, low drum hit, whooshes, UI…). The user said plainly not to generate from ElevenLabs when the library has it.
-- **`more-sfx-added-by-omar\Flex UI SFX\*.wav` are corrupted** (header bytes replaced, «Format not recognised»). Their headers hold UTF-8 replacement bytes (`EF BF BD`): the files went through a text conversion. Use the Epidemic files in `textures\clicks` / `textures\UI` (`soft-click-0x`, `tick-0x`) or the 12 bases until they're replaced from the original download.
+- **`more-sfx-added-by-omar\Flex UI SFX\*.wav` are corrupted** (header bytes replaced, «Format not recognised»). Their headers hold UTF-8 replacement bytes (`EF BF BD`): the files went through a text conversion. Use the Epidemic files in `textures\clicks` / `textures\UI` (`soft-click-0x` بس) or the 12 bases until they're replaced from the original download.
+  - `tick-01` طلع ضربة kick مش تكتكة ساعة، و63 ملف في `Flex UI SFX` بايظين؛ التكتكة والكليك والإشعار من بنك `earshot` (`sfx_list`: `fit/tick/domino`، `ui_pop`، `pro_click`، `pro_notify`) `[تقني]` (CLO R1، 12 ديسمبر 2026).
+- **القمة بتتقاس على الـ `mp4` بعد الـ `AAC` مش على الـ `wav`** `[تقني]` (CLA R20 v7، 11 ديسمبر 2026): قمة الهوك −6.6 في الـ wav طلعت −5.7 dBTP بعد الترميز فاتنزّلت الخبطات 1.5 dB. ملفات `Epidemic` للكليك packs متعددة الضربات: اسحب ضربة نضيفة بـ `earshot find`.
 - Then derive from a sound already picked (pitch, reverse, EQ, trim). Generate only what is still missing.
 - **`SFX_Library` has no fabric or curtain sounds, and on-set phone audio was unusable (hands, phone, steps):** download real recordings (Freesound CC0, no credit needed) and pick by earshot; the set is in `THIS-PC.md` `[تقني]` (CLE `reel-03`, 2026-12-05: «الصوت زفت خالص في الساوند افيكت. لازم ننزل طبعا»).
 - **شاتر الكاميرا الحقيقي مش في `SFX_Library`:** الموجود `D:\Montage-02\Clients\AG2\Hydrinq\master assets\Copied_Untitled\Camera Flash.mp3` (`earshot`: camera shutter click، z 3.0) `[تقني، CLA R15، 4 ديسمبر 2026]`.

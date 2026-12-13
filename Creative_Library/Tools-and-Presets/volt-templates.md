@@ -1,7 +1,7 @@
 # تمبليتات VOLT (للتعلم منها)
 
 - **الاستخدام:** دراسة كروت وتيتلز فخمة بإيقاع أبطأ.
-- **المكان:** كاش Motion Graphics Template Media
+- **المكان:** مكتبة `AE-Mogrts` الجاهزة (`114` ملف `.mogrt` مفهرسين بالكامل في `LOCAL-ASSETS-INDEX.md` قسم «مسار 2» و`THIS-PC.md` §3) + كاش `Motion Graphics Template Media`
 - **المتطلبات:** Premiere
 - **البديل Native:** إيقاع 20–26 فريم Out 33/In 100 يدوي
 - **الفهرس:** [INDEX](../INDEX.md)

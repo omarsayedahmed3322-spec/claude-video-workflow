@@ -31,7 +31,7 @@
 | **Highlighter 2.0** | بوكس تحديد وكيرسر وموجرتات تظليل | `<AE>\Scripts\ScriptUI Panels` | Shape `sourceRectAtTime()` + Trim Paths |
 | **Overlord 2** | نقل مباشر بين `Figma` / `Illustrator` و`After Effects` | `<AE>\Scripts\ScriptUI Panels` | AEUX / Copy as PNG |
 | **ProximityPro / Morph Studio / Num** | تفاعل بالقرب، مورفينج، عدادات أرقام متقدمة | `<AE>\Plug-ins` و`ScriptUI Panels` | Shape Path + Slider + `Math.round()` |
-| **Polite After Pro (+ مكتبة `Wife`)** | أدوات مونتاج وجلاس وأصول جاهزة | `<ASSETS>\Polite-After-Pro` | Whisper + Native Glass |
+| **Polite After Pro (+ مكتبة `Wife`)** | أدوات مونتاج وجلاس وأصول جاهزة (`213` `.aep` + `160` أيقونة) | مفهرس وموجود في `LOCAL-ASSETS-INDEX.md` (`THIS-PC.md` §3) | Whisper + Native Glass |
 | **Captioneer** | كابشن `MOGRT` في `Premiere` من `SRT` | `<ASSETS>\Captioneer` | HyperFrames / Remotion / Premiere Captions |
 | **Un-PreCompose / Presetify / `Morpho.jsx`** | فك بري-كومب، Text Animator سريع، تجميع عناصر | `<AE>\Plug-ins` و`Creative_Library\Tools-and-Presets\scripts\Morpho.jsx` | يدوي |
 
@@ -41,7 +41,7 @@
 | المرجع | المكان المقترح على جهاز عمر | البديل |
 |---|---|---|
 | نظام ترتيب المشاريع `boim studio` (مرخّص) | `<ASSETS>\Templates\boim-studio` | فولدرات `Kit_04_Clients` |
-| مكتبات `SaveObjects` و`vahid_graph` و`Apple PF Pack V2` و`Trend 2026` و`VOLT` و`Finzar` | `<ASSETS>\Packs\` (وبريستات `.ffx` في `<AE>\Presets\`) | القيم المكتوبة في ملفات `Tools-and-Presets/` |
+| مكتبات `SaveObjects` (`Motions Essences` + `Wife` + `Text Presets` + `Transition_fit` + `Color & Skin` + `Shake` + `Music`) و`AE-Mogrts` (`114` موجرت) | مفهرس كامل في `LOCAL-ASSETS-INDEX.md` والمسارات الفعلية في `THIS-PC.md` §3 (باقي الباكات مثل `vahid_graph` و`Apple PF` في `<ASSETS>\Packs\`) | القيم المكتوبة في ملفات `Tools-and-Presets/` |
 | ستارتر `Remotion` بالعربي | `<Claude-Workflow>\Creative_Library\Code-Built-Motion\remotion-starter` | `HyperFrames` |
 | فولدر مشاريع `Remotion` | `D:\AI\remotion-projects` | — |
 | موجرتات بريمير المتسطبة | `%AppData%\Adobe\Common\Motion Graphics Templates` | — |
