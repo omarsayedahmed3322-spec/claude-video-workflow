@@ -15,13 +15,29 @@ Edits land in <Claude-Workflow> itself (the PC copy); .githooks\\post-commit the
 - Plan phase 2 (2026-11-11): closing words count only in a short message (< SHORT_MSG chars), so «شكرا، دلوقتي اعمل كذا»
   doesn't trigger it. Omar chose: the 5-line Arabic summary is shown BEFORE the commit and waits for his OK.
 - Never loops: skips when stop_hook_active is true. The per-session marker stores the tool counts at the last review.
+
+Three agents (Omar, 14 Dec 2026: the same hooks in Claude Code, Codex and Antigravity): `--agent claude|codex|agy`
+(default claude). Each agent's stdin and output shapes are mapped here, the rules stay one:
+- codex (~\\.codex\\hooks.json, learn.chatgpt.com/docs/hooks): same snake_case input as Claude; the Stop hook has no
+  user text, so `--prompt` (UserPromptSubmit) keeps Omar's last message in STATE\\last_prompt\\<session>.txt.
+  Transcript = rollout JSONL (tool calls = custom_tool_call / function_call items).
+- agy (~\\.gemini\\config\\hooks.json, antigravity.google/docs/hooks.md): camelCase input (conversationId,
+  transcriptPath, lastUserInput, continuationActive); Stop continues with {"decision":"continue"}, SessionStart speaks
+  through injectSteps. Transcript = brain\\<id>\\.system_generated\\logs\\transcript.jsonl.
+- Every SessionStart registers (agent, session, cwd, transcript) in STATE\\sessions.jsonl, so the "previous session was
+  never reviewed" line looks at the last session in the same folder whatever tool ran it.
 """
-import glob, json, os, re, sys
+import glob, json, os, re, sys, time
 
 ROOT = os.environ.get("CLAUDE_WORKFLOW") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MIN_EDITS, MIN_BASH = 3, 12
 SHORT_MSG = 40
-MARKS = os.path.join(os.path.expanduser("~"), ".claude", "state", "kit_review")
+STATE = os.path.join(os.path.expanduser("~"), ".claude", "state")
+MARKS = os.path.join(STATE, "kit_review")
+REGISTRY = os.path.join(MARKS, "sessions.jsonl")
+PROMPTS = os.path.join(STATE, "last_prompt")
+AGENT = sys.argv[sys.argv.index("--agent") + 1] if "--agent" in sys.argv[:-1] else "claude"
+AGENT_NAME = {"claude": "Claude Code", "codex": "Codex", "agy": "Antigravity"}
 # closing phrases (Egyptian Arabic + English): only in a short last message
 CLOSE_WORDS = re.compile(
     r"(خلصنا|خلاص كده|كده تمام|تمام كده|كفاية كده|هنقفل|اقفل الجلسة|نقفل|سلام|شكرا|شكراً|تسلم|يعطيك العافية|"
@@ -61,16 +77,62 @@ def wants_review(txt):
     return len(txt) < SHORT_MSG and bool(CLOSE_WORDS.search(txt))
 
 
-def count_tools(path):
-    """Counts only (never loads the transcript into context): (edits, shells)."""
+AGY_EDIT = re.compile(r'"(?:name|toolName)"\s*:\s*"(?:write_to_file|replace_file_content|multi_replace_file_content|edit_file)"')
+AGY_TOOL = re.compile(r'"(?:name|toolName)"\s*:\s*"[a-z_]+"')
+CODEX_EDIT = re.compile(r"apply_patch|Set-Content|Out-File|WriteAllText|writeFile")
+
+
+def count_tools(path, agent="claude"):
+    """Counts only (never loads the transcript into context): (edits, shells).
+    codex / agy: shells = every tool call (their shells and file tools are not told apart the same way)."""
     edits = shells = 0
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
-            if '"tool_use"' not in line:
-                continue
-            edits += line.count('"name":"Write"') + line.count('"name":"Edit"')
-            shells += line.count('"name":"Bash"') + line.count('"name":"PowerShell"')
+            if agent == "codex":
+                if '"type":"custom_tool_call"' in line or '"type":"function_call"' in line:
+                    shells += 1
+                    edits += 1 if CODEX_EDIT.search(line) else 0
+            elif agent == "agy":
+                if '"PLANNER_RESPONSE"' in line:
+                    edits += len(AGY_EDIT.findall(line))
+                    shells += len(AGY_TOOL.findall(line))
+            else:
+                if '"tool_use"' not in line:
+                    continue
+                edits += line.count('"name":"Write"') + line.count('"name":"Edit"')
+                shells += line.count('"name":"Bash"') + line.count('"name":"PowerShell"')
     return edits, shells
+
+
+def norm(d):
+    """One shape for the three agents: session id, transcript, cwd, last user text (when the input carries it)."""
+    if AGENT == "agy":
+        txt = re.sub(r"</?USER_REQUEST>", "", d.get("lastUserInput") or "").strip()
+        return d.get("conversationId") or "unknown", d.get("transcriptPath") or "", d.get("cwd") or "", txt
+    return d.get("session_id") or "", d.get("transcript_path") or "", d.get("cwd") or "", None
+
+
+def register(sid, path, cwd):
+    if not sid or not path:
+        return
+    os.makedirs(MARKS, exist_ok=True)
+    with open(REGISTRY, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"agent": AGENT, "sid": sid, "cwd": cwd, "transcript": path, "t": int(time.time())},
+                           ensure_ascii=False) + "\n")
+
+
+def same_folder(a, b):
+    return a and b and os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
+
+
+def say(text, event):
+    """Context line for SessionStart in each agent's own shape."""
+    if AGENT == "agy":
+        print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": text}}]}, ensure_ascii=True))
+    elif AGENT == "codex":
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}}, ensure_ascii=True))
+    else:
+        print(text)
 
 
 def read_mark(sid):
@@ -89,41 +151,78 @@ def unreviewed(edits, shells, last_e, last_s):
 
 
 def session_start(d):
-    if d.get("source", "startup") != "startup":
+    source = d.get("source", "startup")
+    if source not in ("startup", "clear") and AGENT != "agy":
         return
-    cur = d.get("transcript_path", "")
-    folder = os.path.dirname(cur) if cur else ""
-    if not folder or not os.path.isdir(folder):
+    sid, cur, cwd, _ = norm(d)
+    register(sid, cur, cwd)
+    # Candidates: (mtime, agent, sid, transcript). Claude: the other transcripts of this project folder.
+    cands = []
+    folder = os.path.dirname(cur) if (AGENT == "claude" and cur) else ""
+    if folder and os.path.isdir(folder):
+        cur_id = sid or os.path.splitext(os.path.basename(cur))[0]
+        for p in glob.glob(os.path.join(folder, "*.jsonl")):
+            s = os.path.splitext(os.path.basename(p))[0]
+            if s != cur_id:
+                cands.append((os.path.getmtime(p), "claude", s, p))
+    # Every agent: the sessions the registry saw in the same working folder (any tool).
+    if cwd and os.path.exists(REGISTRY):
+        try:
+            for line in open(REGISTRY, encoding="utf-8"):
+                try:
+                    e = json.loads(line)
+                except Exception:
+                    continue
+                if e.get("sid") != sid and same_folder(e.get("cwd"), cwd) and os.path.exists(e.get("transcript", "")):
+                    cands.append((os.path.getmtime(e["transcript"]), e["agent"], e["sid"], e["transcript"]))
+        except Exception:
+            pass
+    if not cands:
         return
-    cur_id = d.get("session_id") or os.path.splitext(os.path.basename(cur))[0]
-    others = [p for p in glob.glob(os.path.join(folder, "*.jsonl"))
-              if os.path.splitext(os.path.basename(p))[0] != cur_id]
-    if not others:
-        return
-    prev = max(others, key=os.path.getmtime)
-    sid = os.path.splitext(os.path.basename(prev))[0]
+    _, agent, psid, prev = max(cands)
     try:
-        edits, shells = count_tools(prev)
+        edits, shells = count_tools(prev, agent)
     except Exception:
         return
-    if unreviewed(edits, shells, *read_mark(sid)):
-        print("مراجعة الكيتس: الجلسة اللي فاتت في نفس الفولدر اتقفلت من غير مراجعة (%d Edit/Write، %d Bash). "
-              "الترانسكريبت: %s . قول لعمر في سطر واسأله يراجعها ولا لأ، ومتقراش الترانسكريبت كله." % (edits, shells, prev))
+    if unreviewed(edits, shells, *read_mark(psid)):
+        say("مراجعة الكيتس: الجلسة اللي فاتت في نفس الفولدر (%s) اتقفلت من غير مراجعة (%d تعديل ملف، %d أمر). "
+            "الترانسكريبت: %s . قول لعمر في سطر واسأله يراجعها ولا لأ، ومتقراش الترانسكريبت كله."
+            % (AGENT_NAME.get(agent, agent), edits, shells, prev), "SessionStart")
+
+
+def save_prompt(d):
+    """codex UserPromptSubmit: keep Omar's last message for the Stop hook (Codex's Stop input has no user text)."""
+    sid, prompt = d.get("session_id") or "", d.get("prompt") or ""
+    if sid and prompt:
+        os.makedirs(PROMPTS, exist_ok=True)
+        with open(os.path.join(PROMPTS, sid + ".txt"), "w", encoding="utf-8") as f:
+            f.write(prompt)
+
+
+def last_text(d, path, txt):
+    if AGENT == "claude":
+        return last_user_text(path)
+    if AGENT == "agy":
+        return txt or ""
+    p = os.path.join(PROMPTS, (d.get("session_id") or "") + ".txt")
+    return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else ""
 
 
 def stop(d):
-    if d.get("stop_hook_active"):
+    if d.get("stop_hook_active") or d.get("continuationActive"):
         return
-    path = d.get("transcript_path", "")
+    if AGENT == "agy" and d.get("terminationReason") not in (None, "NO_TOOL_CALL"):
+        return
+    sid, path, _, txt = norm(d)
     try:
-        if not wants_review(last_user_text(path)):
+        if not wants_review(last_text(d, path, txt)):
             return
     except Exception:
         return
-    sid = d.get("session_id") or "unknown"
+    sid = sid or "unknown"
     last_e, last_s = read_mark(sid)
     try:
-        edits, shells = count_tools(path)
+        edits, shells = count_tools(path, AGENT)
     except Exception:
         return
     if not unreviewed(edits, shells, last_e, last_s):
@@ -153,10 +252,11 @@ def stop(d):
         "ومتكتبش نفس القاعدة في مكانين. عدّل في {R} نفسه على الجهاز (مش worktree ولا clone تاني)، على فرع master.\n"
         "قبل الحفظ (قرار عمر 11 نوفمبر 2026): اعرض على عمر ملخص عربي 5 سطور بالتعديلات (إيه اتغير وفين)، واستنى موافقته. "
         "متعملش commit قبل ما يوافق.\n"
-        "بعد موافقته: سطر واحد في CHANGELOG.md للجلسة كلها، وcommit واحد؛ هوك الـ commit بينسخ السكيلز لـ ~\\.claude\\skills لوحده "
-        "لو اتغيرت، وبيرفع على GitHub. لو بند مالوش جديد عدّيه، ولو مفيش جديد خالص قول كده في سطر واحد بس."
-    ).replace("{R}", ROOT)
-    print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=True))
+        "بعد موافقته: سطر واحد في CHANGELOG.md للجلسة كلها (واكتب فيه الأداة: {A})، وcommit واحد؛ هوك الـ commit بينسخ السكيلز "
+        "وملفات القواعد للتلات أدوات لوحده لو اتغيرت، وبيرفع على GitHub. لو بند مالوش جديد عدّيه، ولو مفيش جديد خالص قول كده في سطر واحد بس."
+    ).replace("{R}", ROOT).replace("{A}", AGENT_NAME.get(AGENT, AGENT))
+    decision = "continue" if AGENT == "agy" else "block"
+    print(json.dumps({"decision": decision, "reason": reason}, ensure_ascii=True))
 
 
 def main():
@@ -166,6 +266,8 @@ def main():
         return
     if "--session-start" in sys.argv:
         session_start(d)
+    elif "--prompt" in sys.argv:
+        save_prompt(d)
     else:
         stop(d)
 

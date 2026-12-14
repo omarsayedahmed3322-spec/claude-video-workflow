@@ -29,6 +29,7 @@
 - Then derive from a sound already picked (pitch, reverse, EQ, trim). Generate only what is still missing.
 - **`SFX_Library` has no fabric or curtain sounds, and on-set phone audio was unusable (hands, phone, steps):** download real recordings (Freesound CC0, no credit needed) and pick by earshot; the set is in `THIS-PC.md` `[تقني]` (CLE `reel-03`, 2026-12-05: «الصوت زفت خالص في الساوند افيكت. لازم ننزل طبعا»).
 - **شاتر الكاميرا الحقيقي مش في `SFX_Library`:** الموجود `D:\Montage-02\Clients\AG2\Hydrinq\master assets\Copied_Untitled\Camera Flash.mp3` (`earshot`: camera shutter click، z 3.0) `[تقني، CLA R15، 4 ديسمبر 2026]`.
+- **تراك المزيكا أقصر من الريل:** متسيبش سكوت في الآخر؛ كرر جملتين (~4 ث) على نفس الضربة في نص الريل تحت الفويس، والخفوت آخر 1.5 ث بس. لو AE قافل `mix.wav` احفظ الميكس الجديد باسم جديد (`mix_v3.wav`) `[تقني]` (CLE ديسمبر R07، 14 ديسمبر 2026).
 
 
 ## 3. ElevenLabs (via MCP) — account limits (`Starter` from Dec 2026; free tier in Nov 2026)

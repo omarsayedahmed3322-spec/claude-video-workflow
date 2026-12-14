@@ -32,7 +32,73 @@ HOOKS = [
     ("SessionStart", "startup", "kit_review_hook.py", " --session-start", "-I -X utf8 ", 10),
     # Executor sessions for any video run on Opus 5.5 high: reminder after every start_session (Omar, 4 Dec 2026)
     ("PostToolUse", "^mcp__ccd_session__start_session$", "executor_effort_hook.py", "", "-I -X utf8 ", 10),
+    # Every agent's rules file is generated from ALL-AGENTS.md + TALK-TO-ME.md + client CLAUDE.md (14 Dec 2026)
+    ("SessionStart", "startup", "sync_agent_rules.py", " --quiet", "-I -X utf8 ", 20),
 ]
+CREDIT_MATCHER = HOOKS[0][1]
+
+# Codex and Antigravity get the same hooks (Omar, 14 Dec 2026: one track for Claude Code, Codex and Antigravity).
+# (event, script, args) - the scripts map each agent's input/output shapes themselves (--agent codex|agy).
+# Codex: learn.chatgpt.com/docs/hooks (no "ask" in PreToolUse: the credit hook asks through the chat + UserPromptSubmit).
+# Antigravity: antigravity.google/docs/hooks.md (user hooks in ~\.gemini\config\hooks.json, MCP = call_mcp_tool).
+AGENT_HOOKS = {
+    "codex": [("SessionStart", "sync_agent_rules.py", " --quiet"),
+              ("SessionStart", "kit_review_hook.py", " --agent codex --session-start"),
+              ("UserPromptSubmit", "kit_review_hook.py", " --agent codex --prompt"),
+              ("UserPromptSubmit", "credit_guard_hook.py", " --agent codex --prompt"),
+              ("PreToolUse", "credit_guard_hook.py", " --agent codex{IDS}"),
+              ("Stop", "kit_review_hook.py", " --agent codex")],
+    "agy": [("SessionStart", "sync_agent_rules.py", " --inject-agy"),   # also hands agy the client file above its folder
+            ("SessionStart", "kit_review_hook.py", " --agent agy --session-start"),
+            ("Stop", "kit_review_hook.py", " --agent agy"),
+            ("PreToolUse", "credit_guard_hook.py", " --agent agy{IDS}")],
+}
+
+
+def agent_hook_files(settings):
+    """{path: json} for Codex and Antigravity, from AGENT_HOOKS. Connector ids come from the Claude credit hook."""
+    ids = ""
+    for g in settings.get("hooks", {}).get("PreToolUse", []):
+        for h in g.get("hooks", []):
+            if "credit_guard_hook.py" in h.get("command", ""):
+                ids = "".join(" --id " + x for x in re.findall(r"--id\s+(\S+)", h["command"]))
+    cmd = lambda script, args: 'python -I -X utf8 "%s/Kit_01_General_Video_Rules/tools/%s"%s' % (FWD, script, args.replace("{IDS}", ids))
+    home, out = os.path.expanduser("~"), {}
+    if os.path.isdir(os.path.join(home, ".codex")):
+        ev = {}
+        for event, script, args in AGENT_HOOKS["codex"]:
+            matcher = {"SessionStart": "startup|clear", "PreToolUse": CREDIT_MATCHER}.get(event)
+            timeout = 10 if event in ("UserPromptSubmit", "PreToolUse") else 20
+            groups = ev.setdefault(event, [{"matcher": matcher, "hooks": []} if matcher else {"hooks": []}])
+            groups[0]["hooks"].append({"type": "command", "command": cmd(script, args), "timeout": timeout})
+        out[os.path.join(home, ".codex", "hooks.json")] = {
+            "description": "Omar workflow hooks, same as Claude Code's (install.py AGENT_HOOKS; START-HERE.md section 7)", "hooks": ev}
+    if os.path.isdir(os.path.join(home, ".gemini")):
+        ev = {}
+        for event, script, args in AGENT_HOOKS["agy"]:
+            h = {"type": "command", "command": cmd(script, args), "timeout": 10 if event == "PreToolUse" else 20}
+            if event in ("PreToolUse", "PostToolUse"):     # tool events: matcher groups
+                ev.setdefault(event, [{"matcher": "call_mcp_tool|mcp_.*", "hooks": []}])[0]["hooks"].append(h)
+            else:                                          # SessionStart / Stop: a flat list of handlers (agy refuses groups,
+                ev.setdefault(event, []).append(h)         # cli.log 14 Dec 2026: "command hook must specify 'command'")
+        out[os.path.join(home, ".gemini", "config", "hooks.json")] = {"omar-workflow": ev}
+    return out
+
+
+def codex_root_marker(dry):
+    p = os.path.join(os.path.expanduser("~"), ".codex", "config.toml")
+    if not os.path.exists(p):
+        return
+    s = open(p, encoding="utf-8").read()
+    if "project_root_markers" in s:
+        say("codex config.toml: project_root_markers already there")
+        return
+    say("codex config.toml: add project_root_markers = [\".git\", \".workflow-root\"]")
+    if not dry:
+        line = 'project_root_markers = [".git", ".workflow-root"]   # client folders have no .git (14 Dec 2026)\n'
+        i = s.find("\n[")                    # a top-level key has to come before the first [table]
+        s = line + s if i < 0 else s[:i + 1] + line + s[i + 1:]
+        open(p, "w", encoding="utf-8", newline="\n").write(s)
 
 
 def say(msg):
@@ -65,7 +131,7 @@ def merge_settings(s):
             # Found by its script, not by its matcher: a matcher that changed here is updated in place
             # instead of leaving the old hook next to a new one.
             for h in g.get("hooks", []):
-                if script in h.get("command", "") and (("--session-start" in h["command"]) == bool(args)):
+                if script in h.get("command", "") and (("--session-start" in h["command"]) == ("--session-start" in args)):
                     ids = "".join(re.findall(r' --id \S+', h["command"]))   # this account's connector ids
                     h.update(dict(want, command=cmd + ids)); done = True
                     if matcher is not None:
@@ -129,6 +195,23 @@ def main():
         if not dry:
             with open(claude_md, "a", encoding="utf-8", newline="\n") as f:
                 f.write(("\n" if text and not text.endswith("\n") else "") + "\n" + line + "\n")
+
+    if a.claude_dir == ap.get_default("claude_dir"):       # real home only: a test --claude-dir must not touch the real agents
+        for p, d in agent_hook_files(s).items():
+            old = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+            if old == d:
+                say("hooks: already up to date in " + p)
+                continue
+            backup([p], a.archive, dry)
+            say("hooks: write " + p)
+            if not dry:
+                with open(p, "w", encoding="utf-8", newline="\n") as f:
+                    json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
+        codex_root_marker(dry)
+        say("rules: sync_agent_rules.py")
+        if not dry:
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(TOOLS, "sync_agent_rules.py")], capture_output=True, text=True)
+            say("  " + ((r.stdout + r.stderr).strip() or "already up to date"))
 
     if not a.no_env:
         say("user env var: CLAUDE_WORKFLOW=" + ROOT)
