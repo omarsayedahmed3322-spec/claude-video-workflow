@@ -87,6 +87,7 @@
 | **بناء قالب `MOGRT` قابل للتعديل في `Premiere Pro`** | سكيل `mogrt-builder` (`Kit_01_General_Video_Rules\skills\mogrt-builder\SKILL.md`) |
 | **وصف منشور السوشيال ميديا والEDITORات (إنستجرام / تيك توك / يوتيوب شورتس)** | سكيل `social-captions-ar` (`Kit_01_General_Video_Rules\skills\social-captions-ar\SKILL.md`) |
 | ساوند ديزاين (بما فيه أرقام المحترفين `s12.md`) | سكيل `reel-sound-design` (`Kit_01_General_Video_Rules\skills\reel-sound-design\SKILL.md`) + `Kit_01\05_audio_sfx.md` |
+| طلب تشغيل صريح لـ `Hill Climbing` بس | سكيل `hill-climbing` في `Kit_01_General_Video_Rules\skills\hill-climbing\SKILL.md`، بأدوار مرنة ومن غير مراجعة مدفوعة |
 | مراجعة الفيديو والصوت (`Gemini Paid API` الافتراضي) | سكيل `free-llm-delegate` (`Kit_01_General_Video_Rules\skills\free-llm-delegate\SKILL.md`) |
 | قايمة كل البلاجنز والتراخيص الرسمية المفعّلة عبر الشركة | `PLUGINS-AND-LICENSES.md` + `Creative_Library\Tools-and-Presets\LOCATIONS.md` |
 | مكان أي حاجة على الجهاز | `THIS-PC.md` |
@@ -121,7 +122,7 @@ Omar-Workflow-Unified\
   CHANGELOG.md                         ← كل تطوير في الورك فلو بتاريخه
   METRICS.csv                          ← أرقام كل ريل (يتحدث بـ update_metrics.py)
   Creative_Library\                    ← مكتبة الإخراج والوصفات الـ 36 ستايل + 20+ وصفة + Remotion (كسولة، افتح INDEX.md عند الطلب بس)
-  Kit_01_General_Video_Rules\          ← القواعد العامة + tools (بما فيها check_kit.py) + 15 سكيل نشطة + _optional_skills
+  Kit_01_General_Video_Rules\          ← القواعد العامة + tools (بما فيها check_kit.py) + 16 سكيل نشطة + _optional_skills
   Kit_04_Clients\                      ← نظام فولدرات العملاء + ملف لكل عميل (وملف CLA متقسم في CLA\)
   SFX_Library\                         ← مكتبة الساوند (مربوطة بـ Junction من الفولدر الأصلي)
 ```
