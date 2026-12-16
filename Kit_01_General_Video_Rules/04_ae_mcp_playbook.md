@@ -35,6 +35,7 @@
 - Exit 2 "heartbeat stale": AE has a dialog open (error, save prompt, Home screen) or is rendering. If no one can click it, the dialog can be closed from PowerShell with `PostMessage(hwnd, WM_CLOSE)` on the `#32770` window of the AfterFX process. If the runner still says busy: Escape in AE (closes a hidden dialog), then `AfterFX.exe -r` a one-liner `$.global.CLAUDE_RUNNER.busy=false` `[تقني]` (CLA R4).
 - **Computer Use on `After Effects` returns `user_denied` at once, with no window shown to Omar** → AE is marked «denied» in the Computer Use settings of the Claude app. Don't retry 3 times: tell Omar to remove the denial, or to close the AE window himself `[تقني]` (CLC R5, 2026-11-18: refused 3 times, Omar fixed it on his side).
 - **Before closing or restarting AE, ask Omar whether another session is working on it** (CLI, CLJ…), so its work isn't lost `[تقني]` (CLC R5, 2026-11-18). If the running AfterFX's parent is `dynamiclinkmanager.exe`, it is Premiere's Dynamic Link instance (Omar's MOGRTs): the runner heartbeat lives inside it and `ae_run.ps1` won't start a new AE while it runs, so jobs would land in Omar's Premiere; don't kill it, don't queue jobs, wait for Omar to close Premiere `[تقني]` (CLV R2, 2026-12-09).
+- **One AE job at a time across sessions, and quit AE after every render** `[تقني]` (CLV R2, 2026-12-09): the runner queue is shared, so check `Get-Process AfterFX` before `ae_run.ps1` and wait if one is running (two instances ran out of memory twice). After your render `app.quit()` at once: an AE left open «idle» held 13.3 GB and left 3.9 of 30.9 GB free.
 - **AE started with `-r` closes itself when the script finishes,** and the review frames the script writes in the background never get saved `[تقني]` (CLF R5, 2026-11-18). `aerender` isn't affected. Not tested yet: `app.exitAfterLaunchAndEval = false` at the top of the template.
 
 ## 3. Running a JSX from PowerShell (copy-paste)
@@ -68,12 +69,12 @@ powershell -ExecutionPolicy Bypass -File "<Claude-Workflow>\Kit_01_General_Video
 - When only the audio changes, don't re-render the picture: remux the new mix onto the same video with ffmpeg (seconds instead of a full render). Do the same remux on every final: AE's AAC sat 29 ms late against the picture, the ffmpeg remux (`-c:v copy`, AAC from the mix WAV) 2 ms; measure the lag on the MP4 `[تقني]` (CLA R15, AE 2027).
 
 ## 6. Verify (what actually catches bugs)
-1. `comp.saveFrameToPng(t, file)` for quick checks + contact sheet.
-2. **Render-Queue TIFFs** of key frames — `saveFrameToPng` can look fine while the final render drops 3D layers.
-3. **The MP4 itself**: open it in the built-in browser, seek `<video>` to the exact seconds (words, cuts) and grab frames to a canvas. The user reviews the MP4, so this is the ground truth.
-4. Overlay the safe-zone map on the check frames for 9:16.
-5. Pull frames from the final MP4 with `ffmpeg -ss <t>` at the words and cuts that matter — not only project frames.
-6. A **22-frame contact sheet** per review catches text off screen, fallback fonts and shifted highlights fast.
+1. Check individual key frames when diagnosing a specific issue.
+2. Verify the delivery file itself because previews can miss 3D layer problems.
+3. Follow VIDEO-SESSIONS.md for synchronized MP4 review.
+4. Check safe zones at mobile size.
+5. Seek to suspicious intervals and inspect closely.
+6. Check text edges, fallback fonts and shifted highlights. No automatic contact sheets.
 7. Don't say "fixed" until the log, timing and actual values confirm it: several times the frames came out unchanged because of a cache, not the fix.
 8. **Check the MP4 has sound before sending it** (`volumedetect`, max must not be −91 dB). CLA R1 v12 came out of aerender silent although the comp had the MIX layer; Omar couldn't review it. Safe path: remux the mix onto the render (`-map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k`).
 9. Any texture or overlay the user supplies is meant to be seen: never a Guide layer (even if a brief says "Guide"), and check it shows in the render (AG1 R1 paper: Multiply 25%; 15% was invisible).

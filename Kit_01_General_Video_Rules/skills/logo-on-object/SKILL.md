@@ -28,7 +28,7 @@ description: Put a client logo on a real-looking object in an AI shot (van, car,
    - **Kling slid the logo along the van** (CLC R4 S07: 116 px over 5 s while the camera drifted) → `patch_track.py` + inpaint the pink leftovers, then `tools/logo_track.py` (our logo, affine ECC on the van body, hidden behind anything passing in front).
 
 ## الفحص (every take)
-- **Before any animation:** the scene image without the logo, then the version with it; Claude and `agy` each review them alone (the full image + a zoomed crop of the door): logo size against the door, tilt against the grey line, light and reflection, colours against the original, letters intact, no men. No animation until both say «واقعية». After the animation, the same check at 0, 2 and 4 s with the logo position measured `[ذوق عمر]` (Omar, CLC R5, 2026-11-18).
+- **Before any animation:** the scene image without the logo, then the version with it; review both versions per VIDEO-SESSIONS.md (the full image + a zoomed crop of the door): logo size against the door, tilt against the grey line, light and reflection, colours against the original, letters intact, no men. No animation until both views look «واقعية». After the animation, the same check at 0, 2 and 4 s with the logo position measured `[ذوق عمر]` (Omar, CLC R5, 2026-11-18).
 - **A clip from Gemini that brings its own sound** is muted if the reel is «من غير موسيقى». **A clip with a model mistake** (CLC R4 v3) is never sent to the client and doesn't stay on the Desktop after Omar rejects it `[تقني]` (CLC R4, 2026-11-14).
 - Letters on a native-resolution crop at **0, 2, 4 s**; worst in close-ups.
 - Logo width/height should follow the door's angle (CLC: side view 0.99, three-quarter 0.6–0.84, steep close-up 0.45).

@@ -7,7 +7,7 @@ description: Clean up Omar's Claude-Workflow kits - broken characters, rules lon
 
 > المرحلة 9 من خطة تطوير الورك فلو (20 نوفمبر 2026). بتتفتح لما عمر يقول «نضّف الكيتس».
 > الأداة: `references\kit_scan.py` (بتقرا بس، عمرها ما بتعدّل). الحدود (طول البند، نسبة التشابه، عمر السطر المؤقت) في `SETTINGS` أول الملف.
-> `<Claude-Workflow>` = `D:\AI\Claude-Workflow` على جهاز عمر (`THIS-PC.md`).
+> `<Claude-Workflow>` = `D:\AI\Omar-Workflow-Unified` على جهاز عمر (`THIS-PC.md`).
 
 ## قبل ما تبدأ
 - **في جلسة جديدة فاضية بس.** لو الجلسة فيها شغل تاني، قول لعمر في سطر يفتح جلسة جديدة ويقول «نضّف الكيتس» تاني. التنضيف بيقرا ملفات كتير وهيملا الكونتكست.

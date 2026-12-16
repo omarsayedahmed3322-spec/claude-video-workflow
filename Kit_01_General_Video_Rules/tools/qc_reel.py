@@ -4,7 +4,7 @@ usage:
   python -I -X utf8 qc_reel.py <video.mp4> [--type talking|montage|mg|ai-film|ugc]
          [--edl edl.json|cuts.txt] [--expect-dur SECONDS] [--max-dur SECONDS] [--out-dir DIR]
 
-Prints a table (نجح / تحذير / سقط), writes <video>.qc.json and <video>.qc_sheet.png
+Prints a table (نجح / تحذير / سقط), writes <video>.qc.json and, only with --sheet, <video>.qc_sheet.png
 (one frame from the middle of every shot, with the safe zone drawn) next to the video,
 or into --out-dir. Exit 1 if anything is «سقط».
 
@@ -207,6 +207,7 @@ def main():
     ap.add_argument("--edl")
     ap.add_argument("--expect-dur", type=float)
     ap.add_argument("--max-dur", type=float)
+    ap.add_argument("--sheet", action="store_true", help="opt in to a contact sheet")
     ap.add_argument("--out-dir")
     a = ap.parse_args()
     vid = os.path.abspath(a.video)
@@ -340,10 +341,10 @@ def main():
                 if hashes[i] is not None and hashes[j] is not None and bin(hashes[i] ^ hashes[j]).count("1") <= 5:
                     sim.append("%d≈%d" % (i + 1, j + 1))
         R.add("صورة", "look-alike shots", WARN if sim else PASS,
-              (", ".join(sim) + " (اتفرّج عليهم في الشيت)") if sim else "مفيش")
+              (", ".join(sim) + " (راجع التوقيتات في الفيديو)") if sim else "مفيش")
 
     sheet = os.path.join(out_dir, base + ".qc_sheet.png")
-    if shots:
+    if a.sheet and shots:
         with tempfile.TemporaryDirectory() as tmp:
             ok = make_sheet(vid, shots, vw, sheet, tmp)
         R.add("للعين", "contact sheet + safe zone", PASS if ok else WARN,

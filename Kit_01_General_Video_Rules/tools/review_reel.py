@@ -1,6 +1,6 @@
 """One command for the eyes-and-ears pass on a render: local QC -> Gemini -> a small sheet for Claude to verify.
 
-  python -I review_reel.py reel.mp4 --type mg [--class A] [--final] [--start 12 --end 18] [--context ctx.txt]
+  python -I review_reel.py --agent claude reel.mp4 --type mg [--class A] [--final] [--start 12 --end 18] [--context ctx.txt]
 
 1. <video>.qc.json (made by qc_reel.py; run here if missing). «سقط» stops everything: exit 2, nothing is sent.
 2. free_llm.py reviews the reel: the paid Gemini key if it is set (real video + sound), else agy with JPEG sheets.
@@ -11,6 +11,7 @@
 import argparse, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 import free_llm
 
@@ -83,6 +84,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("video")
+    ap.add_argument("--agent", choices=["claude","codex","agy","explicit"], help="Claude fallback or explicit Omar request")
     ap.add_argument("--type", choices=sorted(PRESETS), required=True)
     ap.add_argument("--class", dest="cls", choices=["A+", "A", "B", "C", "D"], default="B")
     ap.add_argument("--final", action="store_true", help="the version that will be delivered (thinking high on class A / A+)")
@@ -92,19 +94,30 @@ def main():
     ap.add_argument("--sheets", action="store_true", help="force the agy JPEG-sheets route even when the paid key is set")
     ap.add_argument("--no-send", action="store_true", help="stop after QC and print the prompt (dry run, no model is called)")
     a = ap.parse_args()
+    if not a.no_send:
+        free_llm.check_review_route(a.agent)
     video = os.path.abspath(a.video)
     if not os.path.exists(video):
         sys.exit("not found: " + video)
     stem = os.path.splitext(video)[0]
 
     qcp = stem + ".qc.json"
-    if not os.path.exists(qcp):
-        subprocess.run([sys.executable, "-I", os.path.join(HERE, "qc_reel.py"), video, "--type", a.type],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    qc = {}
-    if os.path.exists(qcp):
-        with open(qcp, encoding="utf-8") as f:
-            qc = json.load(f)
+    def fresh_report():
+        if os.path.isfile(qcp) and os.path.getmtime(qcp) >= os.path.getmtime(video):
+            try:
+                with open(qcp, encoding="utf-8") as f:
+                    q = json.load(f)
+                if isinstance(q,dict) and q.get("video")==video and q.get("type")==a.type and q.get("verdict") in ("نجح","تحذير","سقط"):
+                    return q
+            except (ValueError, OSError):
+                pass
+    qc = fresh_report()
+    if not qc:
+        result = subprocess.run([sys.executable, "-B", "-I", "-X", "utf8", os.path.join(HERE, "qc_reel.py"), video, "--type", a.type],
+                                stdout=subprocess.DEVNULL)
+        qc = fresh_report()
+        if not qc or (result.returncode and qc["verdict"]!="سقط"):
+            sys.exit("QC unavailable. No media sent.")
     if qc.get("verdict") == "سقط":
         bad = ["%s: %s" % (r.get("check"), r.get("detail")) for r in qc.get("checks", []) if r.get("status") == "سقط"]
         print("QC سقط، مفيش حاجة اتبعتت: " + " | ".join(bad))
@@ -139,7 +152,7 @@ def main():
         pf = os.path.join(tmp, "prompt.txt")
         with open(pf, "w", encoding="utf-8") as f:
             f.write(prompt)
-        cmd = [sys.executable, "-I", os.path.join(HERE, "free_llm.py"), "ask", "--prompt-file", pf, "--file", video,
+        cmd = [sys.executable, "-I", os.path.join(HERE, "free_llm.py"), "ask", "--agent", a.agent, "--prompt-file", pf, "--file", video,
                "--out", out_md, "--fps", "%g" % fps]
         if paid:
             cmd += ["--thinking", thinking, "--media-res", res]

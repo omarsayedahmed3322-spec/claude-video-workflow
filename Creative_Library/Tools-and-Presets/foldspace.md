@@ -22,7 +22,7 @@
 1. كومب «Texture-1» بمقاس **1400×200** (شيبات ونص). «Texture-2» نفس الشكل بلون واحد (ضهر اللافتة).
 2. Solid «Foldspace» في الكومب الرئيسي + الإفكت، وامسح السطح الافتراضي (Surfaces > Delete Selected).
 3. Surfaces > Create Surface > **Size 1400 × 200** (نفس التكستشر بالظبط وإلا اتمط) > Add. Material > Source Type Layer > Select > Texture-1.
-4. كاميرا **20 mm** (عدسة واسعة تبالغ في الانحناء). لف حواليه: الضهر نفس التكستشر.
+4. كاميرا **20 mm** (عدسة واCLW تبالغ في الانحناء). لف حواليه: الضهر نفس التكستشر.
 5. Material > Plane(s) = **Back** > Texture-2.
 6. **تجهيز الـ Rig (4 نلز تمسك 16 نقطة):**
    - Points Mode، حدد 4 نقط أفقية في صف > Control Points > Attach to Layer(s) > **Create Parent** (بيعمل 4 نلز).

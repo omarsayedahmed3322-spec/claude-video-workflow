@@ -42,6 +42,18 @@ function Get-AsciiPath([string]$path) {
 }
 
 $projFull = (Resolve-Path -LiteralPath $Project).Path
+# Resolve the owning reel even if the chat or the .aep is in a subdirectory.
+$projectRoot = [System.IO.FileInfo]::new($projFull).Directory
+while ($projectRoot -and -not ((Test-Path -LiteralPath (Join-Path $projectRoot.FullName 'PROJECT_STATE.md') -PathType Leaf) -or (Test-Path -LiteralPath (Join-Path $projectRoot.FullName 'work\PROJECT_STATE.md') -PathType Leaf))) {
+    $projectRoot = $projectRoot.Parent
+}
+if ($projectRoot) {
+    $destPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)
+    $destPath = [System.IO.Path]::GetFullPath($destPath)
+    if (-not $destPath.StartsWith($projectRoot.FullName.TrimEnd('\') + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Render to the reel folder and link that file: $($projectRoot.FullName)"
+    }
+}
 $outDir = Split-Path $Out -Parent
 New-Item -ItemType Directory -Force $outDir | Out-Null
 $outFull = Join-Path (Resolve-Path -LiteralPath $outDir).Path (Split-Path $Out -Leaf)
@@ -58,7 +70,7 @@ $t0 = Get-Date
 $secs = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
 if (-not (Test-Path -LiteralPath $outFull)) { "RENDER FAILED after ${secs}s - no output file"; exit 1 }
 "rendered in ${secs}s -> $outFull"
-# automatic QC (qc_reel.py): table pass/warn/FAIL + .qc.json + .qc_sheet.png next to the render.
+# automatic QC (qc_reel.py): table pass/warn/FAIL + .qc.json next to the render.
 # -Type talking|montage|mg|ai-film|ugc picks the loudness row of 05 s6 (loudness table); without it loudness is printed with no verdict.
 # A FAIL (no audio, silent, clipping, not 9:16...) = this version is not sent to Omar.
 $qc = Join-Path $PSScriptRoot "qc_reel.py"

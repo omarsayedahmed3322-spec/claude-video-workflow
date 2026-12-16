@@ -4,7 +4,7 @@ whisper_to_captions.py and timing_score.py read it as is.
 
   python -X utf8 whisper_gpu.py VO.mp3 VO.json [--language ar] [--model large-v3-turbo]
 
-Timecodes only: the spoken text comes from Gemini/agy (free-llm-delegate), fix the words by hand.
+Timecodes only: check spoken words by listening per VIDEO-SESSIONS.md and correct them manually.
 Why this file exists (2026-11-24): torch here is the CPU build, so `whisper` and `stable-ts` never
 see the GPU, and faster-whisper on `cuda` died on "cublas64_12.dll is not found". The fix was
 `pip install nvidia-cublas-cu12 nvidia-cudnn-cu12`; their DLL folders are not on PATH, so this

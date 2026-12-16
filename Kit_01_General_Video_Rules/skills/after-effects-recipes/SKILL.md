@@ -49,4 +49,4 @@ description: Execute advanced After Effects motion graphics recipes and licensed
   - باونس ناعم: `85/15` (`02_motion_laws.md`).
   - بدون باونس: للشركات المالتي ناشيونال الهادية والطبي والوثائقي والكاميرا والزوم.
 - **العربي في `AE`:** `UNIVERSAL_TYPE_ENGINE` + `DIRECTION_RIGHT_TO_LEFT` + اسم الخط الـ `PostScript` + بدون `Stroke` + بدون `RLM` + كلمة كلمة (`Kit_01\03_arabic_typography.md`).
-- **الرندر والفحص:** رندر عبر `tools\ae_render.ps1 -Type <type>` (بيشغّل `qc_reel.py` ويخرج بكود `2` عند «سقط»)، وبعدها `tools\review_reel.py` (`Gemini Paid API` بـ `10 fps`) + فحص شيت الموبايل بنص الحجم.
+- **الرندر والفحص:** رندر عبر `tools\ae_render.ps1 -Type <type>` (بيشغّل `qc_reel.py` ويخرج بكود `2` عند «سقط»)، وبعدها راجع الصورة والصوت حسب VIDEO-SESSIONS.md.

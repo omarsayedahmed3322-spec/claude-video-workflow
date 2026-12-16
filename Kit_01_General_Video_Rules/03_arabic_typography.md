@@ -67,7 +67,7 @@ Word-by-word Arabic captions can be rendered outside AE: Chrome shapes Arabic it
      |---|---|---|---|---|---|
      | 2026-11-14, CLF R2 | ElevenLabs Saudi, 35 s, script | starts 111 ms / chunk starts 76 ms, 4 s | 167 / 245 ms (early after pauses), 12.5 s | 174 / 273 ms, best spelling, 9.7 s | not run (Pro off) |
      | CLE R2 (05 §1) | — | — | — | — | Gemini by ear: drifted up to 0.9 s |
-     Gemini/agy: ask through `free-llm-delegate` (`free_llm.py ask --file VO.mp3`) for word starts as JSON `[{"word","start","end"}]`, save it, score it like the rest; never use its times unscored.
+     Use the session audio review path in VIDEO-SESSIONS.md for wording. Score word starts against the recorded voice locally.
 2. Render: `python -I tools/hf_captions/make_caption_overlay.py captions.json "<reel>\assets - <CODE> R<N>\captions.mov" --from 0 --to <sec> [--font --size --y --maxw --color --hl]`. 8 s took 16 s. Output is `yuva444p12le` (alpha checked); frame 0 = reel time `--from`.
 3. In AE: import, put it on top of the master at `--from`, label it `CAPS_HF`. Checked in AE 26.5: `hasAlpha = true`, composites over footage, renders with aerender.
 - Use it when the captions are plain word-by-word lines (the CLF look) or a styled card per chunk. **The reel's flat graphics can ride in the same overlay** (chips struck through, list cards with ✕/✓, a stamp, a title card, a CTA pill, the end card with a base64 logo): one HTML, one render, Arabic shaped by Chrome (Dr. Saud reel `scripts\make_overlay.py`: 59.5 s in ~2 min). Captions that interact with the scene (kashida grow, typewriter strips, 3D) stay in AE.

@@ -1,13 +1,10 @@
-# Copies every skill in Kit_01\skills to the Claude Code skills folder on this PC (~\.claude\skills).
-# The Kit copy is the master: edit it there, then run:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File "<Claude-Workflow>\Kit_01_General_Video_Rules\tools\sync_skills.ps1"
-# -Dst: another skills folder (install.py passes <ClaudeDir>\skills, e.g. a temp folder for a dry test).
-# Default: $env:CLAUDE_CONFIG_DIR\skills if Claude Code is pointed at another config dir, else ~\.claude\skills.
+# Default: update all three hosts. With -Dst, update that single destination only.
 param([string]$Dst)
+$ErrorActionPreference = 'Stop'
 $src = Join-Path $PSScriptRoot '..\skills'
 if (-not $Dst) {
-    $cfg = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $env:USERPROFILE '.claude' }
-    $Dst = Join-Path $cfg 'skills'
+    & (Join-Path $PSScriptRoot 'sync_all_agents.ps1')
+    return
 }
 Get-ChildItem $src -Directory | Where-Object { $_.Name -notlike '_*' } | ForEach-Object {   # _TEMPLATE etc. are not skills
     $target = Join-Path $Dst $_.Name

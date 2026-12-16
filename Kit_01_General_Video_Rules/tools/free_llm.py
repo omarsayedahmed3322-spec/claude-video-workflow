@@ -3,9 +3,9 @@ Keys live OUTSIDE this repo: <parent of Claude-Workflow>\\keys\\free-llm.env (ov
 Used by the skill free-llm-delegate. Prints only the answer on stdout (one "[provider/model]" line on stderr).
 
   python free_llm.py ask "prompt" [--task fast|long] [--provider groq] [--model ID] [--file a.txt ...] [--out res.md]
-  python free_llm.py ask --prompt-file brief.md --file ref.mp4      # media: paid Gemini key if set, else agy
-  python free_llm.py ask --prompt-file p.txt --file reel.mp4 --fps 10 --thinking medium [--start 12 --end 18]   # paid key
-  python free_llm.py ask --prompt-file p.txt --file reel.mp4 --jpeg-sheets        # agy: frames as JPEG sheets + sound
+  python free_llm.py ask --agent claude --prompt-file brief.md --file ref.mp4      # media: paid Gemini key if set, else agy
+  python free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --fps 10 --thinking medium [--start 12 --end 18]   # paid key
+  python free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --jpeg-sheets        # agy: frames as JPEG sheets + sound
   python free_llm.py budget                                         # paid key: month spend vs cap
   python free_llm.py check                                          # which providers answer right now
   python free_llm.py models groq                                    # model ids a provider serves
@@ -780,8 +780,18 @@ def cmd_limits(a, env):
     print(codex_gate()[1] if codex_gate()[0] else "PAUSED: " + codex_gate()[1])
 
 
+def check_review_route(agent):
+    # An explicit route is required even outside known hosts. Never silently assume Claude.
+    if agent == "explicit":
+        return
+    if agent == "claude" and not any(os.environ.get(k) for k in (
+            "CODEX_THREAD_ID", "CODEX_SESSION_ID", "ANTIGRAVITY_AGENT", "GEMINI_CLI", "AGY_CONVERSATION_ID")):
+        return
+    raise SystemExit("No media sent. Use native audio/video in the active host. See VIDEO-SESSIONS.md.")
+
 def is_media(p):
-    return (mimetypes.guess_type(p)[0] or "").startswith(MEDIA_PREFIX)
+    return (mimetypes.guess_type(p)[0] or "").startswith(MEDIA_PREFIX) or os.path.splitext(p)[-1].lower() in (
+        ".mov",".m4a",".m4v",".ogg",".opus",".webm",".mkv",".wav",".aac",".mp4",".heic",".avif",".mxf",".3gp")
 
 
 def protected_workdir(path):
@@ -796,6 +806,8 @@ def protected_workdir(path):
 
 
 def cmd_ask(a, env):
+    if any(is_media(p) for p in a.file) or a.jpeg_sheets:
+        check_review_route(getattr(a,"agent",None))
     if a.workdir:
         hit = protected_workdir(a.workdir)
         if hit and not a.allow_protected_workdir:
@@ -814,10 +826,6 @@ def cmd_ask(a, env):
         if p not in media:
             with open(p, encoding="utf-8", errors="replace") as f:
                 prompt += "\n\n--- %s ---\n%s" % (os.path.basename(p), f.read())
-    # Omar, 2026-11-06: agy (Antigravity, gemini-3.8-flash-high on his Google AI Pro) is Claude's eyes and ears:
-    # the default for every video/audio review. Text jobs (thinking, writing, summaries) go to no model unless Omar
-    # asks (--provider <name> or --free). The Gemini API key runs out after a few requests. If agy fails, stop and
-    # say so; never fall through silently.
     if media:
         is_video = lambda p: (mimetypes.guess_type(p)[0] or "").startswith("video/")
         paid = bool(env.get("GEMINI_PAID_API_KEY"))
@@ -907,6 +915,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("ask")
+    s.add_argument("--agent", choices=["claude","codex","agy","explicit"], help="media only: Claude fallback or explicit Omar request")
     s.add_argument("prompt", nargs="?")
     s.add_argument("--prompt-file")
     s.add_argument("--file", action="append", default=[])
@@ -942,6 +951,8 @@ def main():
     s = sub.add_parser("models")
     s.add_argument("name", choices=PROVIDERS)
     a = ap.parse_args()
+    if a.cmd == "ask" and (any(is_media(p) for p in a.file) or a.jpeg_sheets):
+        check_review_route(a.agent)
     env = load_env()
     {"ask": cmd_ask, "check": cmd_check, "models": cmd_models, "image": cmd_image, "limits": cmd_limits, "budget": cmd_budget}[a.cmd](a, env)
 

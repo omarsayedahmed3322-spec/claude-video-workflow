@@ -1,11 +1,11 @@
 ---
 name: free-llm-delegate
-description: Claude's eyes and ears — every video or audio review (footage logs, reference reels, VO, recitation, checking a render) goes through tools/free_llm.py or tools/review_reel.py: the paid Gemini key when it is set, else agy (Antigravity on Omar's Google AI Pro). Text jobs (summaries, translation, captions, prompt variants) go to free LLMs (Groq, NVIDIA, Gemini key, ...) ONLY when Omar asks, e.g. «وفّر الليمت», «ابعتها لموديل مجاني», «خلي Gemini يحللها», «delegate».
+description: Claude Code media fallback when native review is unavailable and sharing is permitted. Other agents use VIDEO-SESSIONS.md. External delegation only when explicitly requested by Omar.
 ---
 
 # العين والودن، وتوزيع الشغل على الموديلات
 
-> **القاعدة (عمر، 6 نوفمبر 2026):** أي فيديو أو صوت يتراجع يروح للعين والودن على طول، من غير ما تسأل. أي شغل تاني (تفكير، كتابة، تلخيص، ترجمة) ميروحش لأي موديل غير لما عمر يطلب: السكريبت بيرفض شغل النص من غير `--provider` أو `--free`، و`check` ميتشغّلش لوحده.
+> الأولوية لقسم مراجعة الميديا في VIDEO-SESSIONS.md. كل أمثلة الميديا هنا لمسار Claude Code الاحتياطي فقط. في كوديكس وأنتيجرافيتي ممنوع التفويض التلقائي. طلب عمر الصريح لمراجعة خارجية يستعمل --agent explicit للمادة المحددة. النصوص بالطلب فقط.
 
 > الأدوات: `Kit_01_General_Video_Rules\tools\free_llm.py` و`review_reel.py`. المفاتيح والسقف في `<Claude-Workflow>\..\keys\free-llm.env` (برّه الريبو، متتعملهاش `commit` أبدًا). تاريخ التجارب في `references\history.md`.
 
@@ -26,10 +26,10 @@ description: Claude's eyes and ears — every video or audio review (footage log
 ## مراجعة رندر: أمر واحد
 
 ```
-python -I review_reel.py reel.mp4 --type mg --class B                 # الفحص المحلي ← Gemini ← شيت تحقق
-python -I review_reel.py reel.mp4 --type mg --class A --final         # النسخة اللي هتتسلّم (تفكير high)
-python -I review_reel.py reel.mp4 --type mg --start 12 --end 18       # بعد تعديل مشهد واحد (المدفوع بس)
-python -I review_reel.py reel.mp4 --type talking --context ctx.txt    # ctx: النص المتوقع، اللوجوهات الحقيقية، طلبات العميل
+python -I review_reel.py --agent claude reel.mp4 --type mg --class B                 # الفحص المحلي ← Gemini ← شيت تحقق
+python -I review_reel.py --agent claude reel.mp4 --type mg --class A --final         # النسخة اللي هتتسلّم (تفكير high)
+python -I review_reel.py --agent claude reel.mp4 --type mg --start 12 --end 18       # بعد تعديل مشهد واحد (المدفوع بس)
+python -I review_reel.py --agent claude reel.mp4 --type talking --context ctx.txt    # ctx: النص المتوقع، اللوجوهات الحقيقية، طلبات العميل
 ```
 
 - **الترتيب:** `qc_reel.py` الأول؛ لو «سقط» مفيش حاجة بتتبعت (`exit 2`). بعده المراجعة في `<video>.review.md`، وبعدها `<video>.verify_sheet.jpg`: فريمات الثواني اللي `PART 3` ذكرها (8 بالكتير).
@@ -55,10 +55,10 @@ python -I review_reel.py reel.mp4 --type talking --context ctx.txt    # ctx: ا�
 ## أوامر `free_llm.py`
 
 ```
-python -I free_llm.py ask "حلل الريل ده..." --file ref.mp4 --out ref_analysis.md      # ميديا: المدفوع لو موجود، وإلا agy
-python -I free_llm.py ask --prompt-file p.txt --file a.ogg --file b.ogg --file c.png --out t.md   # أكتر من ملف: كل ملف بـ --file لوحده (`--file a b` بيقف «unrecognized arguments») [تقني، CLA R14]
-python -I free_llm.py ask --prompt-file p.txt --file reel.mp4 --fps 10 --thinking medium --media-res high --out r.md   # المدفوع
-python -I free_llm.py ask --prompt-file p.txt --file reel.mp4 --jpeg-sheets --out r.md   # agy بكل الفريمات
+python -I free_llm.py ask --agent claude "حلل الريل ده..." --file ref.mp4 --out ref_analysis.md      # ميديا: المدفوع لو موجود، وإلا agy
+python -I free_llm.py ask --agent claude --prompt-file p.txt --file a.ogg --file b.ogg --file c.png --out t.md   # أكتر من ملف: كل ملف بـ --file لوحده (`--file a b` بيقف «unrecognized arguments») [تقني، CLA R14]
+python -I free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --fps 10 --thinking medium --media-res high --out r.md   # المدفوع
+python -I free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --jpeg-sheets --out r.md   # agy بكل الفريمات
 python -I free_llm.py ask "..." --free --task fast                                     # نص، لما عمر يطلب بس
 python -I free_llm.py ask --prompt-file brief.md --file transcript.txt --free --task long --out res.md
 python -I free_llm.py budget | check | models nvidia | limits

@@ -28,8 +28,8 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 - Don't: photoreal human faces in business reels (`AG1` R8–R10, «متطلعش وشوش حقيقية»).
 
 ## Checks before sending to Omar
-1. A contact sheet at 1 frame per second of the whole reel.
-2. 5 fps strips around every transition (no empty frame, no early element).
+1. Review the whole MP4 with audio per VIDEO-SESSIONS.md.
+2. Revisit each transition at high temporal resolution. Check for blanks and early elements.
 3. A table: word / spoken at / appears at (each appears 2–5 frames before).
 4. `tools\qc_reel.py --type mg` (via `ae_render.ps1 -Type mg` or directly on the MP4).
 5. Mentor review in class `A+`: big mistakes only; ≤ 4 frames off the plan is accepted and written down (`TALK-TO-ME`).

@@ -5,10 +5,10 @@ Show only:           python install.py --dry-run   (prints every step, writes no
 
 What it does (each step is idempotent: running it twice changes nothing the second time):
  1. Backs up <claude-dir>\settings.json and CLAUDE.md to <archive>\<date>\claude-config\ (never deletes anything).
- 2. settings.json: sets env.CLAUDE_WORKFLOW = the repo root and adds the 3 hooks (credit guard, kit review at Stop,
-    kit review at SessionStart). A hook whose command already runs the same script is updated in place, so an old
+ 2. settings.json: sets env.CLAUDE_WORKFLOW = the repo root and merges workflow hooks (including review at Stop,
+    SessionStart and SessionEnd). A hook whose command already runs the same script is updated in place, so an old
     path is replaced, not duplicated. Every other key in settings.json stays as it was.
- 3. Copies the Kit skills to <claude-dir>\skills (Kit_01_General_Video_Rules\tools\sync_skills.ps1).
+ 3. Syncs the Kit skills to all three hosts or a custom <claude-dir>\skills (Kit_01_General_Video_Rules\tools\sync_skills.ps1).
  4. CLAUDE.md: adds the line @<root>/TALK-TO-ME.md if no @...TALK-TO-ME.md line is there (creates the file if needed).
  5. Windows user env var CLAUDE_WORKFLOW (for After Effects and terminals outside Claude Code). --no-env skips it.
  6. git config core.hooksPath .githooks (auto-push + skill sync after each commit), if the root is a git clone.
@@ -28,12 +28,13 @@ HOOKS = [
     # that way). The ids themselves are per account: they are added by hand as " --id <id>=higgsfield" on the hook's
     # command (NEW-PC-SETUP.md), and merge_settings keeps them when it updates the hook.
     ("PreToolUse", "^mcp__(.*([Ee]leven[Ll]abs|[Mm]agnific|[Hh]iggsfield)|[0-9a-f]{8}-[0-9a-f]{4}-)", "credit_guard_hook.py", "", "-I -X utf8 ", 10),
+    ("SessionEnd", None, "kit_review_hook.py", " --session-end", "-I -X utf8 ", 3),
     ("Stop", None, "kit_review_hook.py", "", "-I -X utf8 ", 20),
-    ("SessionStart", "startup", "kit_review_hook.py", " --session-start", "-I -X utf8 ", 10),
+    ("SessionStart", "startup|resume|clear", "kit_review_hook.py", " --session-start", "-I -X utf8 ", 10),
     # Executor sessions for any video run on Opus 5.5 high: reminder after every start_session (Omar, 4 Dec 2026)
     ("PostToolUse", "^mcp__ccd_session__start_session$", "executor_effort_hook.py", "", "-I -X utf8 ", 10),
     # Every agent's rules file is generated from ALL-AGENTS.md + TALK-TO-ME.md + client CLAUDE.md (14 Dec 2026)
-    ("SessionStart", "startup", "sync_agent_rules.py", " --quiet", "-I -X utf8 ", 20),
+    ("SessionStart", "startup|resume|clear", "sync_agent_rules.py", " --quiet", "-I -X utf8 ", 20),
 ]
 CREDIT_MATCHER = HOOKS[0][1]
 
@@ -47,7 +48,8 @@ AGENT_HOOKS = {
               ("UserPromptSubmit", "kit_review_hook.py", " --agent codex --prompt"),
               ("UserPromptSubmit", "credit_guard_hook.py", " --agent codex --prompt"),
               ("PreToolUse", "credit_guard_hook.py", " --agent codex{IDS}"),
-              ("Stop", "kit_review_hook.py", " --agent codex")],
+              ("Stop", "kit_review_hook.py", " --agent codex"),
+              ("SessionEnd", "kit_review_hook.py", " --agent codex --session-end")],
     "agy": [("SessionStart", "sync_agent_rules.py", " --inject-agy"),   # also hands agy the client file above its folder
             ("SessionStart", "kit_review_hook.py", " --agent agy --session-start"),
             ("Stop", "kit_review_hook.py", " --agent agy"),
@@ -67,8 +69,8 @@ def agent_hook_files(settings):
     if os.path.isdir(os.path.join(home, ".codex")):
         ev = {}
         for event, script, args in AGENT_HOOKS["codex"]:
-            matcher = {"SessionStart": "startup|clear", "PreToolUse": CREDIT_MATCHER}.get(event)
-            timeout = 10 if event in ("UserPromptSubmit", "PreToolUse") else 20
+            matcher = {"SessionStart": "startup|resume|clear", "PreToolUse": CREDIT_MATCHER}.get(event)
+            timeout = 3 if event == "SessionEnd" else 10 if event in ("UserPromptSubmit", "PreToolUse") else 20
             groups = ev.setdefault(event, [{"matcher": matcher, "hooks": []} if matcher else {"hooks": []}])
             groups[0]["hooks"].append({"type": "command", "command": cmd(script, args), "timeout": timeout})
         out[os.path.join(home, ".codex", "hooks.json")] = {
@@ -117,6 +119,28 @@ def backup(paths, archive, dry):
             shutil.copy2(p, os.path.join(dst, name))
             with open(os.path.join(dst, "README.txt"), "a", encoding="utf-8") as f:
                 f.write("%s came from %s (install.py, %s)\n" % (name, p, datetime.datetime.now().isoformat(" ", "seconds")))
+
+
+def merge_agent_hooks(old, desired):
+    """Preserve hooks belonging to other workflows, including mixed Codex groups."""
+    from copy import deepcopy
+    result = deepcopy(old or {})
+    if "omar-workflow" in desired:
+        result.update(desired)
+        return result
+    result.setdefault("description", desired["description"])
+    events = result.setdefault("hooks", {})
+    for name, groups in desired["hooks"].items():
+        kept = []
+        for group in events.get(name, []):
+            handlers = [h for h in group.get("hooks", []) if not any(
+                "/tools/" + script in h.get("command", "").replace(chr(92), "/")
+                and "Kit_01_General_Video_Rules" in h.get("command", "")
+                for script in ("kit_review_hook.py", "sync_agent_rules.py", "credit_guard_hook.py"))]
+            if handlers:
+                kept.append(dict(group, hooks=handlers))
+        events[name] = kept + deepcopy(groups)
+    return result
 
 
 def merge_settings(s):
@@ -172,6 +196,8 @@ def main():
 
     sync = os.path.join(TOOLS, "sync_skills.ps1")
     ps = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", sync, "-Dst", os.path.join(cd, "skills")]
+    if a.claude_dir == ap.get_default("claude_dir"):
+        ps = ps[:5] + [os.path.join(TOOLS, "sync_all_agents.ps1")]
     say("skills: " + " ".join('"%s"' % x if " " in x else x for x in ps))
     if not dry:
         r = subprocess.run(ps, capture_output=True, text=True)
@@ -199,6 +225,7 @@ def main():
     if a.claude_dir == ap.get_default("claude_dir"):       # real home only: a test --claude-dir must not touch the real agents
         for p, d in agent_hook_files(s).items():
             old = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+            d = merge_agent_hooks(old, d)
             if old == d:
                 say("hooks: already up to date in " + p)
                 continue
@@ -241,7 +268,7 @@ def main():
 
     if not os.path.isdir(os.path.join(ROOT, "Kit_04_Clients")):
         say("note: no Kit_04_Clients here (client files are a separate private repo). The system works without it.")
-    say("done. Open a NEW Claude Code session so it reads the new settings.")
+    say("done. Start fresh sessions and review Codex Settings > Hooks.")
 
 
 if __name__ == "__main__":

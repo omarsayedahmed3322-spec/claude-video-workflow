@@ -1,9 +1,10 @@
-# Sync the 15 unified skills from Omar-Workflow-Unified to Claude Code, Antigravity, and Codex in one command.
+# Sync the unified skills from Omar-Workflow-Unified to Claude Code, Antigravity, and Codex in one command.
 param(
     [string]$Root = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 )
 
-$sync = Join-Path $PSScriptRoot "sync_skills.ps1"
+$ErrorActionPreference = "Stop"
+$sync = Join-Path $Root "Kit_01_General_Video_Rules/tools/sync_skills.ps1"
 $targets = @(
     @{ Name = "Claude Code"; Path = (Join-Path $env:USERPROFILE ".claude\skills") },
     @{ Name = "Antigravity"; Path = (Join-Path $env:USERPROFILE ".gemini\config\plugins\omar-workflow-unified\skills") },

@@ -5,7 +5,7 @@ description: Build code-driven motion graphics, transparent ProRes 4444 overlays
 
 # الموشن بالكود عبر `Remotion` بالعربي (`reel-motion-remotion`)
 
-> السكيل دي بتربط محرك **`Remotion`** (مرخّص رسميًا للشركة بـ `Remotion Company License`) وستارتر العربي المتجرّب في `Creative_Library\Code-Built-Motion\remotion-starter\` بنظام الفحص والمراجعة بتاع عمر (`qc_reel.py` + `review_reel.py`).
+> السكيل دي بتربط محرك **`Remotion`** (مرخّص رسميًا للشركة بـ `Remotion Company License`) وستارتر العربي المتجرّب في `Creative_Library\Code-Built-Motion\remotion-starter\` بنظام الفحص والمراجعة بتاع عمر (`qc_reel.py` + `VIDEO-SESSIONS.md`).
 
 ---
 
@@ -33,7 +33,7 @@ description: Build code-driven motion graphics, transparent ProRes 4444 overlays
 ---
 
 ## 3. خطوات البناء والتسليم في نظام عمر
-1. **الخطة والفويس المقاس الأول:** فرّغ الكلام بـ `Gemini` والتوقيت بـ `tools\hf_captions\whisper_gpu.py` (أو `stable-ts --align` مع سكريبت معتمد).
+1. **الخطة والفويس المقاس الأول:** فرّغ الكلام حسب VIDEO-SESSIONS.md والتوقيت بـ `tools\hf_captions\whisper_gpu.py` (أو `stable-ts --align` مع سكريبت معتمد).
 2. **ضبط `src/house/config.ts`:** ألوان البراند، الخطوط، منطقة الأمان (`Kit_01\02_motion_laws.md` §6: `y 250–1420`, `x 60–950`)، ومفتاح الباونس المختار في الخطة (`small` / `card` / `none`).
 3. **مشهد نموذج واحد (`Styleframe`) وبريفيو Studio:** افتح `npm run dev` وطلّع ستيلز عند الهوك وأول بيت للموافقة قبل بناء كامل الريل.
 4. **تجنّب الفخاخ الـ 4 في الرندر (`remotion-engine.md` §3):**
@@ -43,4 +43,4 @@ description: Build code-driven motion graphics, transparent ProRes 4444 overlays
    - `<HtmlInCanvasMotionBlur>` بدل `<CameraMotionBlur>` على الأوفرلاي الشفاف، وأزل `setProResProfile` لو الكومب بيترندر `h264 MP4`.
 5. **التسليم والفحص الإلزامي:**
    - كأوفرلاي فوق الفوتدج: رندر `ProRes 4444` شفاف (`yuva444p12le`) واركبه في `AE`/`Premiere` (أو استيراد `OTIO` عند الحاجة).
-   - كفيديو كامل: رندر `MP4` ← شغّل **`tools\qc_reel.py <mp4> --type mg`** (ممنوع التسليم مع «سقط») ← ثم **`tools\review_reel.py`** (`Gemini Paid API` `10 fps`) + شيت الموبايل بنص الحجم.
+   - كفيديو كامل: رندر `MP4` ← شغّل **`tools\qc_reel.py <mp4> --type mg`** (ممنوع التسليم مع «سقط») ← ثم مراجعة الصورة والصوت حسب VIDEO-SESSIONS.md.

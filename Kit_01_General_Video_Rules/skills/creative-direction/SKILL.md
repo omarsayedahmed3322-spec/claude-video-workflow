@@ -46,8 +46,8 @@ description: Creative director & visual direction router for new reels, class A+
 
 ---
 
-## 5. جولة النقد البصري قبل التسليم (مكمّلة لـ `qc_reel.py` و`review_reel.py`)
-بعد ما الـ `MP4` ينجح في `tools\qc_reel.py` ومراجعة `tools\review_reel.py` (`Gemini Paid API`):
-1. **شيت بنص الحجم للموبايل:** بص على شيت الفريمات بحجم شاشة موبايل — أي كلمة مش بتتقري بCLLة تكبر فورًا.
+## 5. جولة النقد البصري قبل التسليم
+بعد نجاح qc_reel.py والمراجعة السمعية والبصرية حسب VIDEO-SESSIONS.md
+1. افحص وضوح الكتابة بحجم الموبايل وكبّر أي كلمة صعب تتقري.
 2. **اختبار الأبيض وأسود والوقفة:** وقّف على 5 فريمات عشوائية — هل كل فريم ينفع بوستر متوازن؟ وهل التباين شغال حتى بالأبيض وأسود؟ (`Creative_Library\Visual-Direction\layout-principles.md`).
 3. **جولة الـ 6 محاور (لشغل `A` و`A+`):** قيّم الهوك، القراءة على الموبايل، الحركة، التنوع، الهوية، والصوت من 10 مع دليل بالثانية، وحدّد أسوأ 3 مشاكل بتصليح رقمي محدد (حد أقصى 3 جولات — `Creative_Library\Templates-and-Checklists\review-and-delivery-checklist.md` §6).

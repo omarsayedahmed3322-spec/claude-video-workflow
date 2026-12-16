@@ -3,7 +3,7 @@ name: "reel-sound-design"
 description: Sound-design a promo/ad reel end to end - analyze the video, build a layered SFX cue sheet, source or generate sounds (library first, earshot second), QC them, and deliver per-layer stems aligned to 00:00 for Premiere.
 ---
 
-> **BANNED (Omar, 30 Nov 2026): ElevenLabs is for `text_to_speech` only.** Every other ElevenLabs tool (`speech_to_text`, `text_to_sound_effects`, `compose_music`, `isolate_audio`...) is denied by `credit_guard_hook.py` with no question. Transcription = `agy`/Gemini (skill `free-llm-delegate`) + `whisper` for timing; SFX = `SFX_Library` + `Epidemic Sound`/`Artlist Business` + earshot `sfx_render`. Any line below that says otherwise is void.
+> **BANNED (Omar, 30 Nov 2026): ElevenLabs is for `text_to_speech` only.** Every other ElevenLabs tool (`speech_to_text`, `text_to_sound_effects`, `compose_music`, `isolate_audio`...) is denied by `credit_guard_hook.py` with no question. Transcription follows VIDEO-SESSIONS.md. Use Whisper for timing; SFX = `SFX_Library` + `Epidemic Sound`/`Artlist Business` + earshot `sfx_render`. Any line below that says otherwise is void.
 
 # Reel Sound Design (Omar's workflow)
 
@@ -15,7 +15,7 @@ For pro commercial sound-design density, Drop mechanics, frequency band-limiting
 Purpose: given a finished picture edit of a short vertical promo/ad reel (usually with VO, often no music yet), produce professional, layered sound effects that follow the picture and the style of the video, and deliver them as stems Omar drops straight into Premiere Pro.
 
 Core truths to keep in mind:
-- You cannot hear. You measure (timing, peaks, spectrum, loudness) and look (frames, spectrograms). Omar's ears are the final judge; build every step so he can approve or reject quickly.
+- Listen per VIDEO-SESSIONS.md, measure levels, timing and spectrum, and report any limitations.
 - Picture and style decide WHERE and WHAT. Music (when it exists) only adjusts HOW MUCH and HOW LOUD in a second pass.
 - Restraint beats quantity. An accent on every cut buries the one that matters.
 
@@ -30,7 +30,7 @@ Core truths to keep in mind:
 - Stem builder that already works end to end (peak alignment, ducking, gap, limiter, cue log): `<Claude-Workflow>\Kit_01_General_Video_Rules\tools\sfx_stem_builder_reference.py` — copy it and replace `cues()`, `VO`, `GAP`, `LENGTH`.
 - Omar's own SFX library: `<Claude-Workflow>\SFX_Library\more-sfx-added-by-omar\` (folders `whoosh`, `risers and hits`, `textures`, `Flex UI SFX`). On another PC, find it via `THIS-PC.md` / `NEW-PC-SETUP.md` in the Claude-Workflow folder. If another library is given, index it once (file name, duration, folder = category) into `library_index.json`.
 
-Working folder layout (create next to the video): `<reel>_sfx/` with `analysis/` (frames, contact sheets, cuts.json, motion.json, vo.json), `sources/` (raw library picks + raw ElevenLabs generations), `derived/` (processed variants: pitched, reversed, trimmed, EQ'd), `stems/` (final per-layer WAVs), and `cue_sheet.md`, `cue_sheet.csv`, `preview.mp4`, `feedback_log.md`.
+Working folder layout (create next to the video): `<reel>_sfx/` with `analysis/` (cuts.json, motion.json, vo.json), `sources/` (raw library picks + raw ElevenLabs generations), `derived/` (processed variants: pitched, reversed, trimmed, EQ'd), `stems/` (final per-layer WAVs), and `cue_sheet.md`, `cue_sheet.csv`, `preview.mp4`, `feedback_log.md`.
 
 
 ## 1. Intake (one short message, then work)
@@ -52,7 +52,7 @@ Get fps and duration with ffprobe. Work in frames, convert to ms with fps. Keep 
 1. **Cuts**: PySceneDetect (ContentDetector) or `ffmpeg -vf "select='gt(scene,0.3)',showinfo"`. Record frame + seconds. Cuts are reliable.
 2. **Motion**: optical flow (OpenCV Farneback on downscaled frames) -> per-frame motion magnitude + dominant horizontal direction. Find motion peaks (camera moves, zooms, whips, slides) and their start/peak/end. Direction feeds panning.
 3. **Graphics/text appearance**: frame difference inside regions with low motion elsewhere + edge-density jumps. Treat as CANDIDATES.
-4. **Visual confirmation**: build contact sheets (e.g. 4-6 fps around every candidate, labeled with timecode) and LOOK at them to confirm text pops, logo reveals, product reveals, CTA, impacts (object hits, camera shake). Mark anything unsure as `uncertain` in the cue sheet.
+4. **Visual confirmation** Revisit the action with its audio at each candidate time per VIDEO-SESSIONS.md. Confirm cuts, impacts and reveals.
 5. **VO**: extract audio; detect speech segments by energy (VAD). Gaps between phrases are where accents can live. If a transcript is available, note key/emphasis words.
 6. **Hook window**: 0-1.5 s. Identify the first visual reveal or headline.
 7. **Sections**: split the reel into 3-5 sections (hook / build / body / climax-reveal / CTA) from cuts, VO and visual content.

@@ -5,7 +5,7 @@ import subprocess, os
 REEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(REEL, "assets - AG1 R3")
 SFX = os.path.join(A, "sfx")
-LIB = os.path.join(os.environ.get("CLAUDE_WORKFLOW") or r"D:\AI\Claude-Workflow", "SFX_Library")   # <Claude-Workflow>: env CLAUDE_WORKFLOW (install.ps1); the default is where AG1 R3 ran (this script runs from the reel folder)
+LIB = os.path.join(os.environ.get("CLAUDE_WORKFLOW") or r"D:\AI\Omar-Workflow-Unified", "SFX_Library")   # <Claude-Workflow>: env CLAUDE_WORKFLOW (install.ps1); default to the unified workflow (this script runs from the reel folder)
 FT = os.path.join(REEL, "footage - AG1 R3")
 OUT = os.path.join(REEL, "R3_audio")
 os.makedirs(OUT, exist_ok=True)

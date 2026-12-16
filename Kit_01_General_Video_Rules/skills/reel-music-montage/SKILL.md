@@ -30,7 +30,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
 2. **Beat grid from the file, never from agy/Gemini** `[تقني]` (§شبكة الضربات): `beat_grid.py <track> --near <song sec>`. The kick onsets from `beat_grid.py` shift ~40 ms with the analysed length, so the grid drifts to the end: refit with `references/fit_grid_R9.py` (120 Hz envelope, onset at 20 % of the rise, residuals ±10 ms) and check every cut with `references/check_cut_frames_R9.py` `[تقني]` (CLD R9, 2026-11-20: 16/16 cuts on the beat).
 3. **Omar's rough cut, if he made one** = his shot selection (§الراف كات): `match_rough.py` → `motion_rough.py`.
 4. **Beats plan** (class A/B: stop for approval): which shot on which beats, the direction clusters, the burst(s), the break, the outro.
-5. **Colour:** `grade.py sheet` (before/after) → OK → `edl_montage.py grade` (graded intermediates, §اللون).
+5. **Colour:** compare the same shot before and after per VIDEO-SESSIONS.md → OK → `edl_montage.py grade` (graded intermediates, §اللون).
 6. **Build:** fill THE CUT in `edl_montage.py` → `edl_montage.py jsx` → `tools\ae_run.ps1 -Jsx <build>.jsx` → `ae_render.ps1 -Type montage`.
 7. **QC** (§الفحص) + the client checklist as a table, every «نعم» with a second or frame (`01` §E).
 
@@ -41,7 +41,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   → band-pass 40–110 Hz → `find_peaks`), lay the librosa beat grid over it and nudge the grid so the kicks sit on it (CLB R1
   v11: the grid was 0.07 s late → cuts 2 frames after the kick). librosa `beat_track` / onset peaks put the drop 1.3 beats late
   in CLB R1 (snare, not kick), and doubled the tempo (184.6 for 92.9 BPM). `beat_grid.py` does all of this.
-- **Music timing in seconds is never taken from agy/Gemini** (Omar, 2026-11-09: «بيجيبه بالتقريب»): agy may describe the
+- **Music timing in seconds is never taken from agy/Gemini** (Omar, 2026-11-09: «بيجيبه بالتقريب»): the active host can describe the
   structure (intro, build, drop) in words only; every cut time comes from measuring the file.
 - Read the kick list `beat_grid.py` prints: on CLB R1's track the kicks shift against one constant grid after the break
   (≈ +0.09 s at reel beats 24–32). Aligned on the opening kicks, R1 was approved like that.
@@ -77,7 +77,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
 ## اللون (`01` §D before 2026-11-13)
 - **Per-shot correction + one shared look, baked into one `.cube` per shot** (`grade.py`): neutral surfaces → 60 % of the way to
   grey so the room keeps its warmth, levels + gamma to a target mid, then the shared look; night shots are never darkened.
-- Check on a before/after sheet, then render graded intermediates with ffmpeg `lut3d` (1620×2880 for zoom headroom up to 1.5×;
+- Review the same shot before and after grading. Keep graded project inputs outside temporary storage. Render only used ranges with handles with ffmpeg `lut3d` (1620×2880 for zoom headroom up to 1.5×;
   **native 2160×3840 when punch-ins go past 1.5×**, CLB R2; 4 in parallel). Footage was 8-bit Rec.709 → gentle moves only.
 - If AE holds the old intermediates open, render the new ones into a new folder instead of deleting (ffmpeg fails with
   «Permission denied» on every file otherwise — CLB R2, again): name the folder per version from the start (`GR` in SETTINGS).

@@ -69,13 +69,22 @@ def write(path, text, log, force_foreign=True):
                 return
             archive(path, log)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
+    tmp = path + ".sync-" + str(os.getpid())
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    os.replace(tmp, path)
     log.append(("updated " if old is not None else "created ") + path)
 
 
-def entry():
-    return read(os.path.join(ROOT, "ALL-AGENTS.md")).replace("{ROOT}", ROOT).rstrip() + "\n"
+ROUTES = {
+    "claude": ("Claude Code", "استخدم قدرة الجلسة لو متاحة. عند غيابها مسار كلود المعتمد فقط حسب قواعد الميديا."),
+    "codex": ("Codex", "استخدم Video Understanding والصوت المباشر. ممنوع التفويض لجيميناي أو CLI أو جريد تلقائي."),
+    "agy": ("Antigravity", "راجع داخل جلسة Gemini نفسها. ممنوع استدعاء agy أو Gemini CLI أو API للمراجعة أو جريد تلقائي."),
+}
+
+def entry(agent):
+    host, route = ROUTES[agent]
+    return read(os.path.join(ROOT, "ALL-AGENTS.md")).replace("{ROOT}", ROOT).replace("{HOST}", host).replace("{ROUTE}", route).rstrip() + "\n"
 
 
 def global_files(log):
@@ -83,11 +92,11 @@ def global_files(log):
     src = "ALL-AGENTS.md + TALK-TO-ME.md"
     talk = read(talk_p).rstrip() + "\n"
     # Claude Code: keep TALK-TO-ME as an @ import (one place, expanded at load time).
-    claude = header(src) + entry() + "\n@" + talk_p.replace("\\", "/") + "\n"
+    claude = header(src) + entry("claude") + "\n@" + talk_p.replace("\\", "/") + "\n"
     write(os.path.join(HOME, ".claude", "CLAUDE.md"), claude, log)
-    inline = header(src) + entry() + "\n---\n\n" + talk
-    write(os.path.join(HOME, ".codex", "AGENTS.md"), inline, log)
-    write(os.path.join(HOME, ".gemini", "AGENTS.md"), inline, log)
+    inline = lambda agent: header(src) + entry(agent) + "\n---\n\n" + talk
+    write(os.path.join(HOME, ".codex", "AGENTS.md"), inline("codex"), log)
+    write(os.path.join(HOME, ".gemini", "AGENTS.md"), inline("agy"), log)
 
 
 def client_files(log):
@@ -124,7 +133,7 @@ def inject_agy():
         return
     root = os.path.normcase(os.path.abspath(CLIENTS))
     cur = os.path.abspath(cwd)
-    if not os.path.normcase(cur).startswith(root):
+    if not os.path.normcase(cur).startswith(root + os.sep):
         return
     while os.path.normcase(cur).startswith(root) and os.path.normcase(cur) != root:
         cur = os.path.dirname(cur)
