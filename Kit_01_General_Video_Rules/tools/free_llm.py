@@ -4,7 +4,7 @@ Used by the skill free-llm-delegate. Prints only the answer on stdout (one "[pro
 
   python free_llm.py ask "prompt" [--task fast|long] [--provider groq] [--model ID] [--file a.txt ...] [--out res.md]
   python free_llm.py ask --agent claude --prompt-file brief.md --file ref.mp4      # media: paid Gemini key if set, else agy
-  python free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --fps 10 --thinking medium [--start 12 --end 18]   # paid key
+  python free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --fps 10 [--start 12 --end 18]   # paid key, thinking high
   python free_llm.py ask --agent claude --prompt-file p.txt --file reel.mp4 --jpeg-sheets        # agy: frames as JPEG sheets + sound
   python free_llm.py budget                                         # paid key: month spend vs cap
   python free_llm.py check                                          # which providers answer right now
@@ -29,7 +29,7 @@ GEMINI = "https://generativelanguage.googleapis.com"
 # name: (base_url, key_env, default_models, works_without_key) — comma-separated models are tried in order (busy -> next)
 PROVIDERS = {
     "codex":      ("codex", "", "", True),  # friend's ChatGPT Plus: --provider codex only (debate / hard jobs), capped by codex_gate()
-    "agy":        ("antigravity", "", "gemini-4-hydrogen-high,gemini-4-hydrogen-xhigh,gemini-4-hydrogen-medium", True),  # Omar 2026-11-17: order high -> xhigh -> medium (last resort), never low; 2026-11-15: high is the default for every review; 2026-11-12: Gemini 4 Hydrogen replaced 3.8 Flash;  # Antigravity CLI, Omar's Google AI Pro login (Gemini CLI was closed to personal accounts 2026-11-06)
+    "agy":        ("antigravity", "", "gemini-helium-high,gemini-helium-xhigh,gemini-helium-medium", True),  # Omar 2026-12-18: Hydrogen cancelled, Helium high replaces Hydrogen and Neon; 2026-11-17: order high -> xhigh -> medium (last resort), never low; 2026-11-15: high is the default for every review; 2026-11-12: Gemini 4 Hydrogen replaced 3.8 Flash;  # Antigravity CLI, Omar's Google AI Pro login (Gemini CLI was closed to personal accounts 2026-11-06)
     "gemini":     (GEMINI + "/v1beta/openai", "GEMINI_API_KEY", "gemini-3.5-flash,gemini-flash-latest,gemini-flash-lite-latest", False),  # flash-latest hung 4/4 on 2026-11-06
     "groq":       ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-120b", False),
     "nvidia":     ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "nvidia/nemotron-3.5-lightning-30b-a3b,google/gemma-4-31b-it", False),
@@ -49,15 +49,13 @@ ORDER = {
     "long": ["gemini", "agy", "mistral", "nvidia", "groq", "zai", "gonka", "openrouter", "kilo", "llm7", "ovh"],
 }
 MEDIA_PREFIX = ("video/", "audio/", "image/")
-# Video on agy starts with hydrogen-high (footage logs, quick checks); neon-high is the fallback here and is asked for
-# explicitly with --model gemini-4-neon-high for a deep pass (Omar 2026-12-08: «هيدروجين هاي للفوتيدج والحاجات السريعه»; before that neon-high first, 2026-11-19).
-# Audio-only jobs keep PROVIDERS["agy"] (hydrogen: Arabic dialect text).
-AGY_VIDEO_MODELS = "gemini-4-hydrogen-high,gemini-4-neon-high"
-# Sheets on agy: hydrogen-high first. Same reel, same prompt, 13 sheets: hydrogen 192 s; neon ran into the 7-minute stop (AG1 R7, 2026-11-22).
-AGY_SHEETS_MODELS = "gemini-4-hydrogen-high,gemini-4-neon-high"
+# Video, sheets and audio on agy: helium-high, then xhigh, medium last, never low (Omar 2026-12-18: Hydrogen was cancelled,
+# Helium high replaces Hydrogen and Neon, «هيليوم كفايه واسرع»; before that hydrogen-high first + neon-high, 2026-12-08).
+AGY_VIDEO_MODELS = "gemini-helium-high,gemini-helium-xhigh,gemini-helium-medium"
+AGY_SHEETS_MODELS = "gemini-helium-high,gemini-helium-xhigh,gemini-helium-medium"
 AGY_SHEETS_TIMEOUT = 600   # s. The 7-minute stop is our own --print-timeout (agy itself has none)
-GEMINI_MEDIA_MODEL = "gemini-4-hydrogen"   # media on the Gemini API (the text list in PROVIDERS["gemini"] is separate)
-# USD per 1M tokens (input, output incl. thinking): Google's pricing page, read 2026-11-22. Unknown model -> hydrogen's price.
+GEMINI_MEDIA_MODEL = "gemini-4-helium"   # 2026-12-18 replaced gemini-4-hydrogen (cancelled). Media on the Gemini API (the text list in PROVIDERS["gemini"] is separate)
+# USD per 1M tokens (input, output incl. thinking): Google's pricing page, read 2026-11-22. Unknown model (helium included, price not read yet) -> hydrogen's price.
 GEMINI_PRICES = {"gemini-4-hydrogen": (1.50, 7.50), "gemini-4-neon": (3.00, 15.00), "gemini-4-argon": (2.00, 10.00),
                  "gemini-3.8-flash": (0.75, 3.75), "gemini-3.5-flash-lite": (0.30, 2.50)}
 BUDGET_FILE = os.path.join(AGY_STATE_DIR, "_gemini_api_budget.json")
@@ -484,11 +482,11 @@ def budget_add(model, files, in_tok, out_tok, secs):
     return cost, m["usd"]
 
 
-def gemini_media(env, prompt, paths, system=None, model=None, timeout=None, fps=None, thinking="medium", media_res=None,
+def gemini_media(env, prompt, paths, system=None, model=None, timeout=None, fps=None, thinking="high", media_res=None,
                  start=None, end=None, paid=False, over_budget=False):
     """Video/audio/image on the Gemini API: the model gets real video (videoMetadata.fps, up to 24) with its sound.
     paid=True uses GEMINI_PAID_API_KEY, counts every answer against the monthly cap and refuses once it is reached.
-    paid=False is the free key: 20 requests a day on hydrogen, busy answers included, and Google may train on it."""
+    paid=False is the free key: 20 requests a day (measured on hydrogen), busy answers included, and Google may train on it."""
     key = env.get("GEMINI_PAID_API_KEY" if paid else "GEMINI_API_KEY")
     if not key:
         sys.exit("Media files need %s in %s" % ("GEMINI_PAID_API_KEY" if paid else "GEMINI_API_KEY", ENV_PATH))
@@ -853,7 +851,7 @@ def cmd_ask(a, env):
             text, used = gemini_media(env, prompt, media, a.system, a.model, paid=True, over_budget=a.allow_over_budget, **api)
             route = "gemini/" + used
         else:
-            # the free key: 20 requests a day on hydrogen, busy answers included, and Google may train on what it gets
+            # the free key: 20 requests a day (measured on hydrogen), busy answers included, and Google may train on what it gets
             if not a.allow_free_media:
                 sys.exit("Refused: the free Gemini key is not for client media (Google may train on it). "
                          "Add --allow-free-media only for a non-secret test, or set GEMINI_PAID_API_KEY in " + ENV_PATH)
@@ -927,7 +925,7 @@ def main():
     s.add_argument("--max-tokens", type=int, default=4096)
     s.add_argument("--out")
     s.add_argument("--fps", type=float, help="Gemini API: frames per second the model gets (max 24). With --jpeg-sheets: frames per second on the sheets (default 5)")
-    s.add_argument("--thinking", choices=["low", "medium", "high"], default="medium", help="Gemini API thinking level (high = final gate of class A/A+ only)")
+    s.add_argument("--thinking", choices=["medium", "high"], default="high", help="Gemini API thinking level: high always on helium and on neon (Omar 2026-12-18), never low")
     s.add_argument("--media-res", choices=["low", "medium", "high"], help="Gemini API: resolution of each frame (high for small Arabic text)")
     s.add_argument("--start", type=float, help="Gemini API: review from this second")
     s.add_argument("--end", type=float, help="Gemini API: review up to this second")

@@ -4,7 +4,8 @@
 
 1. <video>.qc.json (made by qc_reel.py; run here if missing). «سقط» stops everything: exit 2, nothing is sent.
 2. free_llm.py reviews the reel: the paid Gemini key if it is set (real video + sound), else agy with JPEG sheets.
-   fps / frame resolution / thinking come from the reel type; thinking is high only with --final on class A / A+.
+   fps / frame resolution come from the reel type. Thinking on the paid key is always high, never low (Omar 2026-12-18:
+   «طالما بتستخدم هيليوم تحديدا يبقى هاي دايما»); --thinking medium exists only as a fallback.
 3. Writes <video>.review.md and <video>.verify_sheet.jpg (the frames at the times PART 3 names, 8 at most), and
    prints a 5-line summary. Claude looks at that one sheet, not at the whole reel.
 """
@@ -87,7 +88,8 @@ def main():
     ap.add_argument("--agent", choices=["claude","codex","agy","explicit"], help="Claude fallback or explicit Omar request")
     ap.add_argument("--type", choices=sorted(PRESETS), required=True)
     ap.add_argument("--class", dest="cls", choices=["A+", "A", "B", "C", "D"], default="B")
-    ap.add_argument("--final", action="store_true", help="the version that will be delivered (thinking high on class A / A+)")
+    ap.add_argument("--final", action="store_true", help="the version that will be delivered")
+    ap.add_argument("--thinking", choices=["medium", "high"], default="high", help="paid key: high always; medium only as a fallback")
     ap.add_argument("--start", type=float)
     ap.add_argument("--end", type=float)
     ap.add_argument("--context", help="text file: expected on-screen text, real logos or signs, the client's must-haves")
@@ -126,7 +128,7 @@ def main():
     env = free_llm.load_env()
     paid = bool(env.get("GEMINI_PAID_API_KEY")) and not a.sheets
     fps, res = PRESETS[a.type]
-    thinking = "high" if (a.final and a.cls in ("A", "A+")) else "medium"
+    thinking = a.thinking
     if paid:
         how = ("The video is the finished reel, sampled at %g frames per second, each frame with its own timestamp, and "
                "it carries its own soundtrack. Report every time from the frame timestamps." % fps)
