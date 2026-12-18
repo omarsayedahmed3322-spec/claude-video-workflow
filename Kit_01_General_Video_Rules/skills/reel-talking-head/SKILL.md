@@ -75,6 +75,7 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 ## إضاءة المتكلم لوحده
 - **The client asks to brighten the speaker → build the control, Omar sets the value** `[عميل + ذوق عمر]` (CLA R4: «عايز اتحكم انا»): adjustment layers right above the speaker layers and under all B-roll (`DOC_LIGHT` for every shot, `DOC_FACE_LIGHT` with a feathered ellipse mask per framing), Levels gamma 1.35, strength = layer Opacity ← a `CTRL` slider, left at 0. Same label colour on the speaker and light layers.
 - **When the element can't sit at the bottom of the stack** (motion graphics): precompose it and put the adjustment inside, or a track matte on the adjustment, or one effect per layer linked to one slider.
+- **ريتاتش البشرة:** كل معالجة على `Adjustment Layer` لوحدها في نفس السيكوانس، والمراجعة وهو شغال `[ذوق عمر]` (CLA R16، 17 ديسمبر 2026).
 
 ## عمر بيلوّن المتكلم بنفسه (رايح جاي مع Premiere)
 - **Send two raw files, not one plate** `[ذوق عمر]` (CLA R6, 19 Nov 2026): «الجزء الراو اللي من الماتيريال المتصور مش من البيرولز», and the used b-roll as a second file. Speaker = only the used source ranges, camera originals, full frame (no crop / zoom), native fps (50p, so slow outros keep real frames), ProRes 422 10-bit, camera sound; b-roll = only the used ranges at the clip's own fps. Give the range table with it. Scripts: `reel-06\scripts\make_docraw_CLA_R6.py`, `make_brollraw_CLA_R6.py`.

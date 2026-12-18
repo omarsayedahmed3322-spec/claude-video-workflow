@@ -99,7 +99,7 @@ Order for every cue:
 3. Generate with ElevenLabs only for what is still missing.
 
 Plan BASE sounds, not one sound per cue: e.g. 3 whoosh bases, 2 click bases, 1 riser, 1 hit set (transient + body + sub), 1-2 ambiences. Derive all cue variants locally.
-
+- **SFX copied from a reference:** isolate it from the reference if clean, else download a free Pixabay alternative yourself; compare both by ear on the same motion and take the cleaner; no speech residue tolerated `[ذوق عمر]` (AG1 Dec R7, 2026-12-17).
 
 ### ElevenLabs
 Read `references/elevenlabs_api.md` before the first generation: MCP / free-tier facts (they override the API facts), cost rule, prompting rules, settings table per use, generation workflow and `generations.json` log. Show Omar the planned number of calls and credits before generating.
