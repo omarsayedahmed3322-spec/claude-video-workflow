@@ -75,11 +75,11 @@ Emotion map: write ONE target feeling per section (e.g. trust -> curiosity -> ex
 
 ## 4. Build the cue sheet (then STOP for approval)
 
-Layers (one stem each):
+في الموشن السريع اجمع ٣ طبقات حسب اللقطة، كل طبقة على تراك مستقل، وسيب مساحة للفويس [ذوق عمر، AG1 ريل ٨، 19 ديسمبر 2026].
 1. **Ambience** - bed for place/feeling.
-2. **Motion** - whooshes/swishes on movement and visible transitions.
-3. **Texture** - clicks, pops, UI, mechanical ticks, glitches on text/graphics.
-4. **Emotional** - risers, hits, sub drops, reverse swells, braams.
+2. الحركة **Motion** — نوّع الووشات حسب سرعة واتجاه الكاميرا والعناصر والانتقالات، ومتكررش نفس الووش كتير.
+3. الخامات **Texture** — طابق الورق واللزق والختم والنقرات وأصوات الواجهة والجليتش مع لحظة ظهور العنصر أو ملامسته للسطح.
+4. المشاعر **Emotional** — حضّر للجملة المؤثرة بتصاعد واضبط الخبطة على الكلمة الصادمة أو كشف النتيجة حسب المعنى.
 5. **Foley** - "what does this shot sound like?": cloth, door, cup, footsteps, keys. Sparse.
 6. **Extras** - the bolder optional cues. Muting this stem = calm version A; on = bold version B. Two versions, zero extra cost.
 
