@@ -17,6 +17,7 @@
 > الافتراضي للموشن جرافيك السريع، مش لأي ريل (شوف §0). متتشالش.
 - **A. Speed never hits zero.** Nothing is 100% static inside a scene — a Master Drift null (expression, no keys) keeps a micro-drift. Use a **bounded** push, not an endless one:
   `value + [Math.sin(time*1.2)*8, Math.cos(time*0.9)*8, 35*0.6*(1-Math.cos(time*0.8))]` (≤3% zoom). The unbounded `time*35` zoomed +12% in 4.6s and pushed content out of the safe zone.
+  The same law in any engine (AE, Remotion, HyperFrames): no shot sits more than ≈0.5s after its entry without visible motion (zoom, drift, elements entering one after another), and the cut lands while the motion is still running; check it with frame differences `[ذوق عمر]` (AG1 R8, 2026-12-19: «مشهد يطول عن نص ثانية… من غير مايبقى فيه اي حركه»).
 - **B. Overlapping action.** Each animation starts at 60–75% of the previous one. Stagger 2–4 frames (0.06–0.12s @30fps) or `valueAtTime(time - delay)`.
 - **C. Every cut = peak camera velocity.** The shot opens with the camera already fast at 0.0s and decelerates; exits whip out past the cut.
 

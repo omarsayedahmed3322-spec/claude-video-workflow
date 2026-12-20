@@ -64,6 +64,7 @@
 3. الفورمات والـ fps والمدة، والفويس جاهز ولا هيتعمل (لو هيتعمل، المساعد بيكتبه جاهز لـ ElevenLabs: `Kit_01\05` §3b).
 4. **الريفرنس وكل الأسيتس الموجودة**، ومتبدأش أي تحليل ولا بناء من غيرهم (`Kit_01\01` §A، ومصادر كل أسيت في §D).
 5. «البريف ولا الكيت؟» لو في تعارض.
+6. **لو الريل فيه توليد مشاهد `AI` (فيلم، شخصيات، أماكن): «تشتغل بطريقتك يا عمر ولا بطريقة ورشة `Higgsfield`؟»** طريقة عمر = سكيل `reel-ai-film-vo`، وطريقة الورشة = سكيل `film-director` ومعاها باقي سكيلز `film-*`. متختارش بدالي، والاختيار يتكتب في `PROJECT_STATE.md` `[ذوق عمر]` (19 ديسمبر 2026).
 
 في كل الكلاسات: استخدم الموجود الأول (سكريبتات قديمة، مكتبة الساوند، أسيتس سابقة) قبل ما تولّد حاجة أو تدوس على حاجة.
 
@@ -77,7 +78,7 @@
 | ريل لعميل | `Kit_04_Clients\README.md` (نظام الفولدرات والأكواد) + ملف العميل نفسه |
 | **ريل جديد من غير ريفرنس، كلاس `A+`، اختيار اتجاه إبداعي أو ستايل من الـ 36 ستايل، قاموس جملة-لتكنيك، نقد بصري، محتوى طبي** | سكيل `creative-direction` (`Kit_01_General_Video_Rules\skills\creative-direction\SKILL.md`) ← بوابة `Creative_Library\INDEX.md` الكسولة |
 | **موشن `After Effects` متقدم (20+ وصفة 3D UI / جلاس / ورق / Apple / مورف) أو استخدام البلاجنز المرخّصة (`Deep Glow 2`، `Boris FX`، `Foldspace`، `Shadow Studio 3`، `Highlighter`، `Overlord`)** | سكيل `after-effects-recipes` (`Kit_01_General_Video_Rules\skills\after-effects-recipes\SKILL.md`) |
-| **ريل فيلم `AI` بفويس أوفر (`Magnific` / `Higgsfield` / `Flow` / `Firefly` / `MiniMax` / `Topaz` / تنزيل خامات `Dropbox` و`Drive`)** | سكيل `reel-ai-film-vo` (`Kit_01_General_Video_Rules\skills\reel-ai-film-vo\SKILL.md`) |
+| **ريل فيلم `AI` بفويس أوفر (`Magnific` / `Higgsfield` / `Flow` / `Firefly` / `MiniMax` / `Topaz` / تنزيل خامات `Dropbox` و`Drive`)** | سكيل `reel-ai-film-vo` (`Kit_01_General_Video_Rules\skills\reel-ai-film-vo\SKILL.md`)، أو مسار ورشة `Higgsfield` لو عمر اختاره (قسم 3 بند 6): سكيل `film-director` (`Kit_01_General_Video_Rules\skills\film-director\SKILL.md`) |
 | ستايل وثائقي / تراثي / إعلان وطني (فريم بحواف، جرين، مونتاج سريع) | سكيل `style-documentary-heritage` (`Kit_01_General_Video_Rules\skills\style-documentary-heritage\SKILL.md`) |
 | لوجو على عربية أو منتج أو يافطة، أو شيل/نقل لوجو في كليب | سكيل `logo-on-object` (`Kit_01_General_Video_Rules\skills\logo-on-object\SKILL.md`) |
 | ريل لحد بيتكلم للكاميرا (متكلم قاعد، مقدم، دكتور، بودكاست): قص السكوت، الكادر، البي رول، الكابشن، صوت المتكلم | سكيل `reel-talking-head` (`Kit_01_General_Video_Rules\skills\reel-talking-head\SKILL.md`) |
