@@ -14,6 +14,7 @@
 - Client footage (UGC/ready edits): check for burned-in titles before captioning and hide captions over them (`01` §D). **Spoken text: VIDEO-SESSIONS.md (مراجعة الميديا) for all agents. Whisper for timing.**
 - Whisper on Windows needs `PYTHONIOENCODING=utf-8` (`03`) and runs on the GPU through `tools/hf_captions/whisper_gpu.py` (`large-v3-turbo`, `03`); the `whisper` / `stable-ts` commands are CPU-only, so with them `small` only: `medium` isn't cached and silently starts a 1.4 GB download; with `python -I` that variable is ignored, so call `sys.stdout.reconfigure(encoding='utf-8')`.
 - Don't force `--language ar` before knowing the language: CLA's doctor spoke English and `ar` returned a garbled translation. ffmpeg `drawtext` needs `fontfile='C\:/Windows/Fonts/arial.ttf'` or it segfaults on Fontconfig `[تقني]`.
+- Editing `PROJECT_STATE`/`STATUS` through python: write Windows paths as `r'...'` or with `/`; otherwise `\t`, `\a`, `\v`, `\r` become control characters inside paths. After writing, grep the file for `[\x00-\x08\x0b-\x1f]` `[تقني]` (CLO R3, 19 Dec 2026).
 - B-roll from event shoots / client sites: skip frames with crew, rigs or script notes in hand, and web banners with baked-in buttons («ORDER NOW») or callouts — agy flagged both as amateur (CLA R1). Use the clean product render or an AI shot made from it.
 - Any ffmpeg (prep, grade, sheets, final) runs on the GPU: `-hwaccel cuda` + `hevc_nvenc` / `h264_nvenc`, never `prores_ks` or numpy per frame (`04` §1).
 - Review = **MP4 with VO**. Never say "done/fixed" before seeing it in the MP4.

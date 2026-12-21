@@ -37,10 +37,10 @@ description: Build code-driven motion graphics, transparent ProRes 4444 overlays
 - لو الحركة معتمدة وحاسسها تقيلة، خفّف البلور المتراكم بين الكاميرا والعناصر وخليه يختفي بدري، مع تثبيت الكيرف وتوقيت التسارع والتباطؤ. في الستوب موشن نعّم الكاميرا بس وسيب العناصر على فريمين [ذوق عمر، AG1 ريل ٨، 19 ديسمبر 2026]. والبلور نفسه بيتحسب من سرعة العنصر الفعلية بين الفريمات (الإزاحة والمقاس والدوران)، صفر والعنصر ثابت، ومفيش قيمة بالإيد (`poseBlur` و`Mover` في `ريل 8\motion\src\lib.tsx`) [ذوق عمر، AG1 R8، 19 ديسمبر 2026: «يظهر وقت الحركه بس وتزيد حدته مع زياده قوة الحركه»].
 1. **الخطة والفويس المقاس الأول:** فرّغ الكلام حسب VIDEO-SESSIONS.md والتوقيت بـ `tools\hf_captions\whisper_gpu.py` (أو `stable-ts --align` مع سكريبت معتمد).
 2. **ضبط `src/house/config.ts`:** ألوان البراند، الخطوط، منطقة الأمان (`Kit_01\02_motion_laws.md` §6: `y 250–1420`, `x 60–950`)، ومفتاح الباونس المختار في الخطة (`small` / `card` / `none`).
-3. **مشهد نموذج واحد (`Styleframe`) وبريفيو Studio:** افتح `npm run dev` وطلّع ستيلز عند الهوك وأول بيت للموافقة قبل بناء كامل الريل.
+3. **مشهد نموذج واحد (`Styleframe`) وبريفيو Studio:** افتح `npm run dev` وطلّع ستيلز عند الهوك وأول بيت للموافقة قبل بناء كامل الريل. ريل عرض موقع: متسجّلش شاشة؛ `Playwright` + `page.clock` مزيّفة، وإيقاف `document.getAnimations()` وضبط `currentTime` على وقت كل فريم، والضغطات بالماوس الحقيقي على دقات `timing.json`، ومسار الماوس يتسجّل في `meta.json` ويترسم في الكومب `[تقني]` (AG1 R10، 21 ديسمبر 2026؛ النموذج `ريل 10\motion\record_site.cjs`).
 4. **تجنّب الفخاخ الـ 4 في الرندر (`remotion-engine.md` §3):**
    - كل حركة دالة في `useCurrentFrame()`، وممنوع `CSS transition/animation`.
-   - كل `interpolate` بـ `extrapolateLeft/Right: 'clamp'`.
+   - كل `interpolate` بـ `extrapolateLeft/Right: 'clamp'`. ولو مدى الدخل صفر الطول (قطع صريح من غير ديزولف) الـ `interpolate` بيرمي Error ← ضبّط القيمة مباشرة (`opacity = 1`) `[تقني]` (AG1 R9، 20 ديسمبر 2026).
    - الصور والماسكات بتدخل بـ `<Img>` مش `CSS mask-image url()`، والأرقام داخل العربي بـ `direction:ltr; unicode-bidi:isolate`.
    - `<HtmlInCanvasMotionBlur>` بدل `<CameraMotionBlur>` على الأوفرلاي الشفاف، وأزل `setProResProfile` لو الكومب بيترندر `h264 MP4`.
 5. **التسليم والفحص الإلزامي:**

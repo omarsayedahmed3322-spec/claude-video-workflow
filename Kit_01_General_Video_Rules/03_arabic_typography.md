@@ -19,6 +19,7 @@ Fit after creation: `fit(layer, maxW, maxH)` with `sourceRectAtTime` (scale down
 - **No RLM (`‏`) at the start of the text** — it makes AE fall back to Times. `DIRECTION_RIGHT_TO_LEFT` is enough.
 - Symbols like ✓ are missing from the fonts and stop the script with «invalid character» → icons are Shape Layers.
 - **No shadda on dotted letters in on-screen text** (`ب ت ث ن ي`): in Cairo at caption/card size the shadda reads as an extra dot — «تيبّس» was read as «تينس» (Dr. Saud reel, 2026-11-07). Keep tashkeel for the VO text only.
+- **Never fit each Arabic word's width and height separately** to match an English reference template `[تقني]`: the letters get squashed («كأن حد ماسكه من فوق وتحت»). Use the font at natural proportions and size the background box to the measured text (CLV R6 Sedate, 2026-12-21).
 
 ## Alignment with RTL (learned on AG1 R2)
 - Right/left alignment on **Point Text** doesn't work properly with RTL (text ran off screen).
@@ -51,6 +52,7 @@ Keep them as separate layers (Arabic font + English font) placed side by side �
 - **Key words only, never words already on screen** `[ذوق عمر]` (Omar, CLC R7, 2026-11-22, «قاعدة عامة لكل الريلز»): a phrase shown in a card, title or hook gets no caption (the eye would read it twice), and a word a striking visual already says can go too. Captions don't have to be the VO word for word.
 
 - **Word-by-word phrase captions: end the phrase 0.14 s before the next one and grow the next bar from `tin - 0.03`** — ending it 0.30 s early left the last word on screen for one stamped frame (5 HIGH notes) `[تقني]` (CLI R5 v6–v7, 2026-12-10).
+- **Read every text styleframe shrunk to 360×640 before any render** `[تقني]` (CLV R6, 2026-12-20): v1 passed the styleframe gate at full size, then thin 66 px lines and gold words vanished on a checked suit at phone size and Omar rejected the reel. A line that isn't easy to read at 360×640 gets a heavier weight, a bigger size or a stronger halo first. The fix can overshoot: key words at 140–156 px read «كبره بزياده», 105–120 was accepted.
 
 ## Captions as a HyperFrames overlay (option, since 2026-11-04)
 - **Arabic burned in by `ffmpeg drawtext` or `PIL` (no `raqm` on this PC) comes out as boxes / unjoined letters with Cairo** `[تقني]` (CLP R5 v1, 2026-12-06): render each card as a transparent PNG with Edge headless (`msedge.exe --headless --screenshot`, path in `THIS-PC.md`) and overlay it; shared builder `Quality Service\_lib\qs_reel.py`.
