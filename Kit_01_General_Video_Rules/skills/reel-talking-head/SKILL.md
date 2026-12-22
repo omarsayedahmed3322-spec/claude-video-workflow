@@ -55,6 +55,9 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 - **Lip sync: take each speaker shot's source time from the frame-rounded cut times** `[تقني]` (CLA R4, v1–v6 all wrong): the build rounded cuts to frames but `srcAt()` used the raw joins, so a shot starting on a rounded cut (22.24 vs 22.25) read the previous segment: 0.4 s late, or the wrong take. Print every speaker shot's source in the build log and check it against the speech timing.
 - **The last shot under the blurred outro never freezes:** slow it (from the 50p) or start it earlier so it plays to the end `[ذوق عمر]` (CLA R4 v5).
 - **The last word's end comes from a 10 ms RMS profile, not whisper** `[تقني]` (CLA R15: whisper ended «progressively» at 23.08, the «-ly» ran to 23.48; the voice fade cut it and agy heard it). Fade the voice and start the outro blur after the RMS end.
+- **Dead air ends at the voiced onset; breath (voicing ≤0.4, zcr ~0.3) goes, keep 0.09 s** `[تقني]` (dentist).
+
+- **كلمة مقصوصة في الخام نفسه:** افحص قطعات ملف العميل من الأول وقول لعمر؛ اختار ووش ناعم `−12 dBFS` `[ذوق عمر]` (dentist v6).
 
 ## الكاميرا والكادر
 - **A punch-in (static framing change on the same take) only where a new sentence starts after a real pause, on its first word; otherwise none** `[ذوق عمر]` (CLA R3 v3: cuts in 0.14 / 0.2 s gaps inside running speech read as «PUNCH IN في نص الكلمة»). The frame can still change with a transition back from b-roll.
@@ -70,12 +73,15 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 - **A big title over a b-roll clip never sits on a face** `[ذوق عمر]` (CLA R3): crop the clip from the bottom (scale + anchor at y 1920) so the face leaves the title zone, and add a soft dark band at the top (black ≈ 38 %, feather 420) if the title sits on white.
 - Skip frames with crew, rigs or script notes in hand, and web banners with baked-in buttons («ORDER NOW») (`00_quick_rules`, CLA R1).
 - **AI b-roll shot in the speaker's own room: never the patient in his seat from his camera angle next to his shot** `[ذوق عمر]` (CLA R15: «كأننا شيلنا المريضه وحطينا الدكتور مكانها»). Generate it from the opposite or side angle; already made → mirror it (scale −100) + ~120 % on the face so it reads as the reverse angle.
+- **B-roll cards: radius 52 px + 6 px white frame + shadow** `[ذوق عمر]` (dentist 2026-12-21: «كيرف كبير… الترندي»).
 - **Stock B-roll prep:** `setsar=1` in the ffmpeg prep, and a 9:16 crop of a 3840-wide clip keeps only 1215 px (~32 %), so pick stock whose subject sits in the middle `[تقني]` (CLA R4).
 
 ## إضاءة المتكلم لوحده
 - **The client asks to brighten the speaker → build the control, Omar sets the value** `[عميل + ذوق عمر]` (CLA R4: «عايز اتحكم انا»): adjustment layers right above the speaker layers and under all B-roll (`DOC_LIGHT` for every shot, `DOC_FACE_LIGHT` with a feathered ellipse mask per framing), Levels gamma 1.35, strength = layer Opacity ← a `CTRL` slider, left at 0. Same label colour on the speaker and light layers.
 - **When the element can't sit at the bottom of the stack** (motion graphics): precompose it and put the adjustment inside, or a track matte on the adjustment, or one effect per layer linked to one slider.
 - **ريتاتش البشرة:** كل معالجة على `Adjustment Layer` لوحدها في نفس السيكوانس، والمراجعة وهو شغال `[ذوق عمر]` (CLA R16، 17 ديسمبر 2026).
+
+- **تلوين المتكلم: LUT واحد خفيف من الخام، والاعتماد بالعين على الوش جنب الخام** `[ذوق عمر]` (dentist v8): `references/speaker_grade.md`.
 
 ## عمر بيلوّن المتكلم بنفسه (رايح جاي مع Premiere)
 - **Send two raw files, not one plate** `[ذوق عمر]` (CLA R6, 19 Nov 2026): «الجزء الراو اللي من الماتيريال المتصور مش من البيرولز», and the used b-roll as a second file. Speaker = only the used source ranges, camera originals, full frame (no crop / zoom), native fps (50p, so slow outros keep real frames), ProRes 422 10-bit, camera sound; b-roll = only the used ranges at the clip's own fps. Give the range table with it. Scripts: `reel-06\scripts\make_docraw_CLA_R6.py`, `make_brollraw_CLA_R6.py`.
@@ -93,6 +99,7 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 
 ## الكابشن
 - At 1080 wide: **40 px for speech, 54 for big intro lines** (46/62 were «مكبره اوي»), with a quick blur pop in and out (24→0 in 5 frames, 0→24 in 4). Font and colour: the client file.
+- **كابشن فوق كارت: مسافة ~`35px`، والعربي `Cairo Black` `64/82`** `[ذوق عمر]` (dentist v5). العرض يتقاس من فريم مرندر، مش `DOM` `[تقني]`.
 - A line leaves 0.12 s after its last word (`05` §1).
 - **Key phrases as big type (small white line + big italic accent word, rising with blur on the spoken word):** the numbers are in `02_motion_laws.md` §4b `[ذوق عمر]` (CLA R8, 2026-11-23). Use it on class `A` / `A+` talking heads; the caption hides while it is up.
 - **Translated captions (speech in Arabic, text in English) are timed on the Arabic words they translate** `[ذوق عمر]` (CLA R3 v2: «مش متزامنة»): each line 1 f before its words' onset (10 ms RMS). Word order differs → one line for the sentence, or split in the Arabic order with the client's same words. **No caption tap sound by default** (§الصوت).
@@ -100,11 +107,8 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 ## الصوت
 - **Levels: `05` §6, row «متكلم قاعد»** (phrase peaks −10…−6 dBFS, music ≈ 20 dB under, no LUFS target for the whole reel — CLA measured ≈ −19).
 - **Adobe Podcast «Enhance Speech» before anything else** `[ذوق عمر]` (CLB R2; Omar, 11 Nov 2026). Join all the takes in one 48k WAV (note each offset) so it's one upload, then split it back.
-  - The Adobe connector's `media_enhance_speech` doesn't work from Claude Code: it starts the job but the result only comes through a widget that never reaches this app, and nothing is saved to Creative Cloud.
-  - **The built-in browser can't upload a local file** `[تقني]` (CLA R6): it has no `file_upload`, and a `fetch` from the page to a localhost server is blocked (CSP / private network). If Claude in Chrome isn't connected, open the page in the built-in browser for Omar's login, give him the WAV's full path, and take the `-esv2-` file from `~\Downloads` (check length + cross-correlation lag 0).
-  - Use `podcast.adobe.com/en/enhance` in Claude in Chrome instead (Omar's Adobe login, he picks the profile): `file_upload` on the «Choose files» input, ~1 min for 38 s, then «Download» saves `<name>-esv2-100p-bg-5p-music-m.wav` to `~\Downloads` (same length as the input, so the split offsets stay exact — check with a cross-correlation).
-  - **Omar can enhance it himself to save tokens (CLA R1):** send him the clip's audio **full length, before any cut** (`ffmpeg -vn -ac 1 -ar 48000 pcm_s16le`), he drops `<name>-esv2-...wav` into `assets\audio\`. Cut the dead air afterwards from the same source times, so the sync can't drift. His `-esv2-` **mp3** came 21 ms early against his video in CLA R14 and R15, but 0 ms in CLO R1 (mp3 made from his export's own audio): measure every time, never assume. Cross-correlate with the video's own audio and delay it `[تقني]`.
-- **Voice level** (Omar, CLA R1; 11 Nov 2026: any recorded voice of a person, all reels): light 2-stage compression, median 400 ms peak at −8.5, limiter at −6 (`mix_talking.py`). Say the reel measures ≈ −19 LUFS rather than pushing the voice past −6. Music ≈ 20 dB under the voice (he said it was louder than the man at ≈ −15 relative).
+  - How to send it (connector and built-in browser limits, Claude in Chrome steps, Omar doing it himself): `references/adobe_podcast.md`.
+- **Voice level** (Omar, CLA R1; 11 Nov 2026: any recorded voice of a person, all reels): light 2-stage compression, median 400 ms peak at −8.5, limiter at −6 (`mix_talking.py`). Say the reel measures ≈ −19 LUFS rather than pushing the voice past −6. Music ≈ 20 dB under the voice (he said it was louder than the man at ≈ −15 relative). Limiter 0.46 if pops sit on speech (0.5 → −5.5 dBTP after AAC) `[تقني]` (dentist).
 - **Raw phone clips cut into one reel: level each clip before joining** (`loudnorm=I=-20` per segment, 2-frame audio fades at every cut). CLD R5: talking-head takes measured −21…−24 LUFS against −18 for the close-up VO takes, so the voice dropped at every switch and agy heard «two different girls». After per-clip leveling they sat within 2 LU.
 - **Multi-clip reel: speech leveling per clip and cutting the music to a new length** `[تقني]` (CLA R17): see `references/multi_clip_audio.md`.
 - **Caption taps: none by default.** Both CLA tries read wrong: `soft-click` (≈560 Hz) twice as «مكتوم… كأن فيه عيب تصوير» (v4 and v17, also `soft-switch` on a transition), and the version that used `select` was rejected as a whole. Ask before adding one. Add SFX after any loudness gain so their peaks stay where you set them. `glass-tap-*.wav` and `click-*.wav` in Flex UI don't decode in ffmpeg.
@@ -112,6 +116,7 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 - **Brand moments (Omar asked for them, CLA R1 v16):** a signature sound the first time the product/brand name is said, and one other sound repeated on every product name in a list. Peak on the word start (from the silence ends, not whisper). CLA: `ES_Bass, Sharp Detail Riser` + `hit.mp3` sub under it on «CLA»; the first 1.4 s of `ES_Select, Soft Round Pluck, Short, Reverb` on Clarity / Performance / Beauty (SETTINGS of `mix_talking.py`).
 
 ## كروما عمر طلّعها متفرّغة (CLO R1)
+- لو المتكلم هيتركّب على خلفية جديدة: ظبّط العزل لوحده على لون سادة فاقع (أخضر) الأول، وبعدها ركّبه. الشعر الأسود فوق كرسي أسود خبّى خصلة باقية في معاينة التركيب `[ذوق عمر، CLA R25، 22 ديسمبر 2026]`.
 - لو المتكلم جاي متفرّغ (`qtrle` ARGB) ومحتاج خلفية AI: اقرا `references/chroma_cutout.md` (التكبير والـ alpha والـ despill، والخلفية وحركتها) `[تقني]`.
 
 ## سلسلة ريلز من نفس التصوير

@@ -100,6 +100,8 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   and list every cut frame of the MP4 (ffmpeg `select='gt(scene,0.2)',showinfo`) against the expected beat frames from the
   EDL; they should match exactly (CLB R1 v14: 31/31).
 - **فريمات سودا بتعدّي من `qc_reel`** `[تقني]` (CLR R1 v4/v5: 3 فريمات، الملف المتلوّن أقصر من مكانه في الكومب): قبل الرندر كل فريم لحد الإند كارد عليه لير فوتيج شغال ومغطي الكادر، وبعده أي فريم `YAVG` أقل من 50 أو فريمين ورا بعض `YDIF` أقل من 0.15 = سقط. السكريبتات: `<Clients>\AG1\شهر 12\CLR\ريل 1\scripts\` (`check_coverage_CLR.jsx`، `check_frames_CLR.py`).
+- **وصلة مخفية جوه لقطة موبايل واحدة** `[تقني]` (CLR R14، 22 ديسمبر 2026): الموبايل بيغيّر إضاءته لوحده، فقيس وسيط `RGB` على سطح ثابت قبل وبعد الوصلة. كانت نطة 40% في 4 فريمات، واتصلّحت بجاما لكل قناة متدرّجة على ثانية، ومورف 3 فريمات. السكريبتات: `<Clients>\AG1\شهر 12\CLR\ريل 14\scripts\` (`door_splice_R14.py`، `expo_R14.py`).
+- **خط مرسوم على حافة ماسك بيفتح** `[تقني]` (CLR R14): نفس دالة الإيز ونفس الفريمات للاتنين، وإلا الخط يسبق الحافة. راجع 3 فريمات من نص الفتحة.
 
 ## اللي اترفض (متعملوش)
 - Split screens / 3 rows / stacked frames (CLB R1 «سئ جدا»); the 3-shots-together transition (R1 v10).

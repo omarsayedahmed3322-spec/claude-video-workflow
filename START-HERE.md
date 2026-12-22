@@ -87,6 +87,7 @@
 | **موشن جرافيك أو أوفرلاي شفاف أو عربي حرف-بحرف (`ZWJ`) أو قوالب حملات متعددة الفروع في `Remotion`** | سكيل `reel-motion-remotion` (`Kit_01_General_Video_Rules\skills\reel-motion-remotion\SKILL.md`) |
 | **بناء قالب `MOGRT` قابل للتعديل في `Premiere Pro`** | سكيل `mogrt-builder` (`Kit_01_General_Video_Rules\skills\mogrt-builder\SKILL.md`) |
 | **وصف منشور السوشيال ميديا والEDITORات (إنستجرام / تيك توك / يوتيوب شورتس)** | سكيل `social-captions-ar` (`Kit_01_General_Video_Rules\skills\social-captions-ar\SKILL.md`) |
+| ريل متكلم بستايل الجلو تكست (كابشن مستويين بكلمة منوّرة، عربي أو إنجليزي) | سكيل `style-glow-text` (`Kit_01_General_Video_Rules\skills\style-glow-text\SKILL.md`) |
 | ساوند ديزاين (بما فيه أرقام المحترفين `s12.md`) | سكيل `reel-sound-design` (`Kit_01_General_Video_Rules\skills\reel-sound-design\SKILL.md`) + `Kit_01\05_audio_sfx.md` |
 | طلب تشغيل صريح لـ `Hill Climbing` بس | سكيل `hill-climbing` في `Kit_01_General_Video_Rules\skills\hill-climbing\SKILL.md`، بأدوار مرنة ومن غير مراجعة مدفوعة |
 | مراجعة الفيديو والصوت والفويسات | قسم «مراجعة الميديا» في VIDEO-SESSIONS.md حسب الأداة الحالية. سكيل free-llm-delegate لمسار كلود الاحتياطي والتفويض المطلوب صراحة فقط |
