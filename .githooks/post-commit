@@ -10,7 +10,7 @@ if git diff-tree --no-commit-id --name-only -r HEAD | grep -q '^Kit_01_General_V
 fi
 # 3) If the commit touched the general rules, regenerate every agent's rules file (Claude Code, Codex, Antigravity,
 #    client AGENTS.md) from ALL-AGENTS.md + TALK-TO-ME.md + client CLAUDE.md (14 Dec 2026).
-if git diff-tree --no-commit-id --name-only -r HEAD | grep -q -E '^(ALL-AGENTS|TALK-TO-ME)\.md$|sync_agent_rules\.py$'; then
+if git diff-tree --no-commit-id --name-only -r HEAD | grep -q -E '^(ALL-AGENTS|TALK-TO-ME)\.md$|^agents/|sync_agent_rules\.py$'; then
     python -I -X utf8 "Kit_01_General_Video_Rules/tools/sync_agent_rules.py" \
         || echo "post-commit: sync_agent_rules failed - run Kit_01_General_Video_Rules/tools/sync_agent_rules.py by hand."
 fi

@@ -12,6 +12,12 @@ REGISTRY = STATE/"sessions.jsonl"
 NAMES = {"claude":"Claude Code", "codex":"Codex", "agy":"Antigravity"}
 END = re.compile(r"(?:خلصنا|خلاص كده|كده تمام|تمام كده|كفاي[هة] كده|هنقفل|اقفل الجلس[هة]|نقفل|سلام|شكرا|تسلم|يعطيك العافي[هة]|متشكر|الله ينور|سلمت|سلمته|اتسلم|تم التسليم|\bdone\b|\bthanks\b|\bbye\b|wrap ?up)",re.I)
 REQUEST = re.compile(r"حد[ّ]?ث الكيتس|راجع الكيتس|مراجع[هة] الكيتس|حدث الورك ?فلو|اعمل المراجع[هة]|راجع الجلس[هة]|update the kits",re.I)
+# In a long message only a request said to the agent counts ("راجع الجلسة"), not one inside a longer word while Omar
+# explains the rule ("معناه اني عايزك تراجع الجلسه", 23 Dec 2026).
+DIRECT = re.compile(r"(?<!\w)[وف]?(?:"+REQUEST.pattern+")",re.I)
+LONG = 80
+# Claude Code writes its compaction summary as a user message, after Omar's own last one.
+COMPACT = "This session is being continued from a previous conversation"
 MORE = re.compile(r"(?:بس|لكن|دلوقتي|بعدها|عايز|محتاج|ممكن|كمل|اعمل|عد[ّ]?ل|شوف|لسه|افتح|ابعت|نفذ|متراجعش|بلاش|ماتعملش|مش|وبعدين|وبعد|ارفع|هات|استنى|then|but|please)\b|[?؟]",re.I)
 SUMMARY = re.compile(r"(?m)^[\s#*✓\-]*مراجعة الجلسة[ \t*：:\-]*\r?\n\s*\S")
 WRITE = re.compile(r"\b(?:apply_patch|Set-Content|Add-Content|Out-File|WriteAllText|writeFile|write_text|write_bytes|Copy-Item|Move-Item|ae_render\.ps1|aerender)\b",re.I)
@@ -27,7 +33,7 @@ def user_text(text):
 def intent(text):
     text=re.sub("[\u064b-\u065f\u0640]","",user_text(text))
     if re.search(r"متراجعش|بلاش مراجعة|من غير مراجعة|متحدثش|ماتراجعش",text): return ""
-    if REQUEST.search(text): return "explicit"
+    if (REQUEST if len(text)<LONG else DIRECT).search(text): return "explicit"
     if len(text)<40 and END.search(text) and not MORE.search(text): return "close"
     return ""
 
@@ -72,7 +78,8 @@ def inspect(path,agent):
                     if content(d):reply=content(d)
             else:
                 m=d.get("message") or {}
-                if kind=="user" and not d.get("isMeta"):u=content(m)
+                if kind=="user" and not d.get("isMeta") and not d.get("isCompactSummary"):u=content(m)
+                if u.startswith(COMPACT):u=""
                 if kind=="assistant":
                     if content(m):reply=content(m)
                     if isinstance(m.get("content"),list):
@@ -202,7 +209,7 @@ def run(args,d):
         state.update(status="requested")
         write(file,state)
         output(ag, "راجع الجلسة دلوقتي مرة واحدة حسب قسم 7 من "+str(ROOT/"START-HERE.md")+
-          ". ابدأ بسطر «مراجعة الجلسة» لوحده وتحته نتيجة فعلية لحد ٥ سطور. راجع تصحيحات عمر والأخطاء وحالة المشروع والعميل والسكيلز والقياسات. راجع مساحة الريل ومؤقتاته حسب 01 قسم E بعد التسليم. نفّذ التنضيف التلقائي للريل، واحفظ التعديلات في مكانها واعمل commit ورفع للريبو الخاص من غير سؤال (النسخة العامة بموافقة). لو مفيش جديد وضح ده. متعدش الجلسة مرتين. المعرّف "+sid,True)
+          ". ابدأ بسطر «مراجعة الجلسة» لوحده وتحته نتيجة فعلية لحد ٥ سطور. راجع تصحيحات عمر والأخطاء وحالة المشروع والعميل والسكيلز والقياسات. راجع مساحة الريل ومؤقتاته حسب 01 قسم E بعد التسليم. نفّذ التنضيف التلقائي للريل، واحفظ التعديلات في مكانها واعمل commit ورفع للريبو الخاص من غير سؤال (النسخة العامة بتترفع لوحدها كل يوم 8 بالليل). لو مفيش جديد وضح ده. متعدش الجلسة مرتين. المعرّف "+sid,True)
         return
     write(file,state)
 

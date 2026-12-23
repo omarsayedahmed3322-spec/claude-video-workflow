@@ -31,7 +31,7 @@ HOOKS = [
     ("SessionEnd", None, "kit_review_hook.py", " --session-end", "-I -X utf8 ", 3),
     ("Stop", None, "kit_review_hook.py", "", "-I -X utf8 ", 20),
     ("SessionStart", "startup|resume|clear", "kit_review_hook.py", " --session-start", "-I -X utf8 ", 10),
-    # Executor sessions for any video run on Opus 5.5 high: reminder after every start_session (Omar, 4 Dec 2026)
+    # Executor sessions for any video run at effort high, no fixed model: reminder after every start_session (Omar, 4 and 23 Dec 2026)
     ("PostToolUse", "^mcp__ccd_session__start_session$", "executor_effort_hook.py", "", "-I -X utf8 ", 10),
     # Every agent's rules file is generated from ALL-AGENTS.md + TALK-TO-ME.md + client CLAUDE.md (14 Dec 2026)
     ("SessionStart", "startup|resume|clear", "sync_agent_rules.py", " --quiet", "-I -X utf8 ", 20),

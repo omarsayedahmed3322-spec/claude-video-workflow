@@ -13,6 +13,7 @@ import csv
 import glob
 import os
 import re
+import statistics
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -21,6 +22,41 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 CLIENTS_ROOT = r"D:\Montage-02\Clients"
 VER_RE = re.compile(r"[_\-\s]v(\d+)", re.I)
+# agents\claude-code.md (23 Dec 2026): reels run from a card of success criteria carry this tag in notes.
+METHOD_TAG = "method:criteria"
+METHOD_TARGET = 8
+FAMILIES = (("talking", "متكلم"), ("montage", "مونتاج"), ("motion", "موشن"), ("ai-film", "فيلم AI"))
+
+
+def versions(row):
+    try:
+        return float(row.get("versions_to_approval") or "")
+    except ValueError:
+        return None
+
+
+def family(row):
+    kind = (row.get("type") or "").lower()
+    return next((name for key, name in FAMILIES if key in kind), kind or "من غير نوع")
+
+
+def method_report(rows):
+    """Versions to approval per reel family, criteria-card reels against all the others. Says when Omar should see it."""
+    done = [r for r in rows if (r.get("status") or "").strip() in ("approved", "delivered")]
+    new = [r for r in done if METHOD_TAG in (r.get("notes") or "")]
+    counted = [r for r in new if versions(r) is not None]
+    print(f"طريقة المعايير: {len(counted)} من {METHOD_TARGET} ريلز متسجّلة بعدد النسخ")
+    for r in new:
+        if versions(r) is None:
+            print(f"  ناقص عدد النسخ: {r['client']} {r['reel']} ({r['date']})")
+    if len(counted) < METHOD_TARGET:
+        return
+    print("وصلنا للعدد: اعرض المقارنة دي على عمر واسأله يكمّل بالطريقة ولا لأ (الوسيط لعدد النسخ لحد الاعتماد)")
+    for name in sorted({family(r) for r in counted}):
+        after = [versions(r) for r in counted if family(r) == name]
+        before = [versions(r) for r in done if r not in new and family(r) == name and versions(r) is not None]
+        old = f"{statistics.median(before):g} ({len(before)} ريل)" if before else "مفيش أرقام"
+        print(f"  {name}: قبل {old} · بعد {statistics.median(after):g} ({len(after)} ريل)")
 
 
 def infer_versions(source_rel):
@@ -69,6 +105,8 @@ def main():
     print(f"خانات فاضية: type={missing_type} · class={missing_class} · versions_to_approval={missing_vers}")
     print(f"ريلز لسه حالتها in-progress: {len(stale_inprog)}")
     print(f"ريلز ينفع يتملالها عدد النسخ تلقائيًا من فولدرات الجهاز: {len(updates)}")
+
+    method_report(rows)
 
     if args.write and updates:
         for r, v in updates:

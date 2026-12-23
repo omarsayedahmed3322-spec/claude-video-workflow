@@ -4,6 +4,9 @@ Sources (the only files anyone edits):
   <Claude-Workflow>\\ALL-AGENTS.md   entry pointers for every session (where the workflow is, what to read, where state lives)
   <Claude-Workflow>\\TALK-TO-ME.md   how to talk and work with Omar
   <clients>\\...\\CLAUDE.md           one per client folder (client file, generation account, status file)
+  <Claude-Workflow>\\agents\\<tool>.md   optional, one tool only (claude-code, codex, antigravity; 23 Dec 2026): that tool's global
+                                 file gets a pointer to it. Never name it claude.md: Windows ignores case, so Claude Code
+                                 loads it as a folder CLAUDE.md on top of the read.
 
 Generated (never edit by hand; each starts with GENERATED_MARK):
   ~\\.claude\\CLAUDE.md     ALL-AGENTS + an @ import of TALK-TO-ME (Claude Code expands @ imports)
@@ -82,9 +85,19 @@ ROUTES = {
     "agy": ("Antigravity", "راجع داخل جلسة Gemini نفسها. ممنوع استدعاء agy أو Gemini CLI أو API للمراجعة أو جريد تلقائي."),
 }
 
+def own_layer(agent):
+    """One pointer line to agents\\<tool>.md when it exists. A pointer, not the text: it is read in video work only."""
+    p = os.path.join(ROOT, "agents", ROUTES[agent][0].lower().replace(" ", "-") + ".md")
+    if not os.path.exists(p):
+        return ""
+    return (f"- **طريقة {ROUTES[agent][0]} في أي فيديو أو موشن أو تصميم:** بعد `VIDEO-SESSIONS.md` اقرا `{p}` قبل أول رد على الريل. "
+            "بيبدأ ببطاقة فيها معايير النجاح، والملف ده بيكسب على خطوات الكيتس في طريقة التنفيذ، مش على ملف العميل ولا ذوق عمر.\n")
+
+
 def entry(agent):
     host, route = ROUTES[agent]
-    return read(os.path.join(ROOT, "ALL-AGENTS.md")).replace("{ROOT}", ROOT).replace("{HOST}", host).replace("{ROUTE}", route).rstrip() + "\n"
+    text = read(os.path.join(ROOT, "ALL-AGENTS.md")).replace("{ROOT}", ROOT).replace("{HOST}", host).replace("{ROUTE}", route)
+    return text.rstrip() + "\n" + own_layer(agent)
 
 
 def global_files(log):

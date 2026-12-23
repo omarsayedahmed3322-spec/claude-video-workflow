@@ -79,6 +79,7 @@
 | **ريل جديد من غير ريفرنس، كلاس `A+`، اختيار اتجاه إبداعي أو ستايل من الـ 36 ستايل، قاموس جملة-لتكنيك، نقد بصري، محتوى طبي** | سكيل `creative-direction` (`Kit_01_General_Video_Rules\skills\creative-direction\SKILL.md`) ← بوابة `Creative_Library\INDEX.md` الكسولة |
 | **موشن `After Effects` متقدم (20+ وصفة 3D UI / جلاس / ورق / Apple / مورف) أو استخدام البلاجنز المرخّصة (`Deep Glow 2`، `Boris FX`، `Foldspace`، `Shadow Studio 3`، `Highlighter`، `Overlord`)** | سكيل `after-effects-recipes` (`Kit_01_General_Video_Rules\skills\after-effects-recipes\SKILL.md`) |
 | **ريل فيلم `AI` بفويس أوفر (`Magnific` / `Higgsfield` / `Flow` / `Firefly` / `MiniMax` / `Topaz` / تنزيل خامات `Dropbox` و`Drive`)** | سكيل `reel-ai-film-vo` (`Kit_01_General_Video_Rules\skills\reel-ai-film-vo\SKILL.md`)، أو مسار ورشة `Higgsfield` لو عمر اختاره (قسم 3 بند 6): سكيل `film-director` (`Kit_01_General_Video_Rules\skills\film-director\SKILL.md`) |
+| **تصميم ثابت مهم (بوست، كاروسيل، ستوري، ريل كفر)، أو تصميم العميل رفضه، أو طلب «ديبيت»** | سكيل `design-debate` (`Kit_01_General_Video_Rules\skills\design-debate\SKILL.md`) + سلّم الذوق في ملف تصميمات العميل |
 | ستايل وثائقي / تراثي / إعلان وطني (فريم بحواف، جرين، مونتاج سريع) | سكيل `style-documentary-heritage` (`Kit_01_General_Video_Rules\skills\style-documentary-heritage\SKILL.md`) |
 | لوجو على عربية أو منتج أو يافطة، أو شيل/نقل لوجو في كليب | سكيل `logo-on-object` (`Kit_01_General_Video_Rules\skills\logo-on-object\SKILL.md`) |
 | ريل لحد بيتكلم للكاميرا (متكلم قاعد، مقدم، دكتور، بودكاست): قص السكوت، الكادر، البي رول، الكابشن، صوت المتكلم | سكيل `reel-talking-head` (`Kit_01_General_Video_Rules\skills\reel-talking-head\SKILL.md`) |
@@ -104,6 +105,7 @@
 
 ملف المشروع نفسه (`PROJECT_STATE.md` أو بلان الريل) ← ملف العميل في `Kit_04_Clients` ← `MY-RULES.md` ← `Kit_01` (القواعد العامة) ← الملف ده.
 
+- **كلود بس:** `agents\claude-code.md` بيكسب على خطوات `Kit_01` والسكيلز في طريقة التنفيذ (بطاقة الريل بدل موافقة الـ `Beats Plan`)، مش على ملف العميل ولا `[ذوق عمر]` ولا `[تقني]`. `Codex` و`Antigravity` لو كمّلوا ريل بدأه كلود، معاييره في `PROJECT_STATE.md` تحت «الريل خلص لما» `[ذوق عمر]` (23 ديسمبر 2026).
 - **البلان أو البريف المكتوب بيكسب على ملف العميل من غير سؤال:** ملف العميل ذاكرة لماضي العميل بس `[ذوق عمر]` (CLI شهر 12 R3، 5 ديسمبر 2026).
 - لو لقيت قاعدتين بيناقضوا بعض، امشي على الأحدث، وصلّح القديمة في مكانها، وقولي.
 
@@ -184,7 +186,7 @@ Omar-Workflow-Unified\
     - حالة الريل في PROJECT_STATE.md ومسار التسليم الأصلي. راجع مؤقتات الريل والمساحة بعد التسليم وفق 01 قسم E. متحذفش ملفات من الهوك نفسه.
     - `THIS-PC`.
     - صف الريل في `METRICS.csv`.
-  - **الحفظ:** سطر واحد في `CHANGELOG` و`commit` واحد للجلسة كلها من غير سؤال؛ رفع النسخة العامة بس هو اللي بموافقة.
+  - **الحفظ:** سطر واحد في `CHANGELOG` و`commit` واحد للجلسة كلها من غير سؤال؛ النسخة العامة بترفعها مهمة الباك أب اليومي لوحدها الساعة 8 بالليل `[ذوق عمر]` (23 ديسمبر 2026).
   - **المراجعة بتنضّف كمان، مش بتزوّد بس:** قبل ما تضيف قاعدة دوّر على قاعدة شبهها وادمجهم في سطر واحد، وأي قاعدة اتلغت تتشال من مكانها (الحكاية بتفضل في `CHANGELOG`)، وأي ملف في `Kit_01` عدّى 150 سطر يتنقل منه الجزء الخاص بنوع ريل معيّن لسكيل النوع ده.
   - **ليه اتعدّلت:** عمر قال في CLA R1: «التحديث يكون آخر كل جلسة، مش ع الفاضي وع المليان». التعديل بيتعمل في `<Claude-Workflow>` نفسه على الجهاز (مش نسخة `worktree`)، والـ `commit` بينسخ السكيلز لفولدر الجهاز ويرفع على GitHub.
 - **ملف الأرقام `METRICS.csv` (خطة المرحلة 9، 20 نوفمبر 2026):** صف لكل ريل، وأعمدته: `date,client,reel,type,class,versions_to_approval,client_rejections,credits,sessions,status,source,notes`. الكريدت بالشكل `magnific:320;higgsfield:45`. أي رقم مش مكتوب أو مش متأكد منه يفضل فاضي، متخمّنش. مراجعة آخر الجلسة بتحدّثه.

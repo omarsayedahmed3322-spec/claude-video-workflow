@@ -41,6 +41,7 @@
 | Planning phases, state hygiene, Styleframe gate, deliverables | `01_workflow.md` (§A–E — slimmed under 15 KB) |
 | AI film + VO reels, Magnific / Higgsfield / Flow / Firefly / MiniMax / Topaz, Dropbox / Drive downloads | skill `reel-ai-film-vo` (open only the needed tool file in `references\`) |
 | New visual direction, no reference, class `A+` concept, 36 style cards, sentence-to-technique, medical guardrails, mobile critique | skill `creative-direction` (`Creative_Library\INDEX.md` on demand) |
+| An important static design (post, carousel, story, cover), one the client refused, or a design debate with Neon | skill `design-debate` |
 | Complex AE recipes (3D UI, glass, paper, Apple style, morphs) & licensed pro plugins (`Deep Glow 2`, `Boris FX`, `Foldspace`, `Shadow Studio 3`, `Highlighter`, `Overlord`) | skill `after-effects-recipes` |
 | Writing motion / camera / layout code | `02_motion_laws.md` (§0 = default per reel type) |
 | Logo on a van / product / sign, or removing / moving a logo in a clip | skill `logo-on-object` |
