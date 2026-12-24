@@ -28,6 +28,7 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 - Don't: photoreal human faces in business reels (`AG1` R8–R10, «متطلعش وشوش حقيقية»).
 
 ## Checks before sending to Omar
+0. Render to the scratchpad, never straight into `exports`: a version enters the delivery folder only after steps 1–4. CLO Prince (24 Dec 2026): Omar delivered `v1` from `exports` while its review was still running, with a cutout flaw in it `[تقني]`.
 1. Review the whole MP4 with audio per VIDEO-SESSIONS.md.
 2. Revisit each transition at high temporal resolution. Check for blanks and early elements.
 3. A table: word / spoken at / appears at (each appears 2–5 frames before).
@@ -35,5 +36,6 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 5. Mentor review in class `A+`: big mistakes only; ≤ 4 frames off the plan is accepted and written down (`TALK-TO-ME`).
 
 ## References
+- Shop reel from product photos (wall, shelves, hanging frames, one camera, QR end card): the template and its rules are in `Kit_04_Clients\CLO - تم.md`, «ريلز المتاجر».
 - The November folders (`CLU` R1, `CLJ` R12, `AG1` R8–R10) were deleted with `AG1\شهر 11` on 8 Dec 2026; the numbers above are what's left of them.
 - Closest live HyperFrames project in the same look: `CLU` R6 `<Clients>\AG1\شهر 12\CLU\reel-06\` (`PROJECT_STATE.md` + `hf\`).

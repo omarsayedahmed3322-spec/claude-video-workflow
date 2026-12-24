@@ -81,6 +81,7 @@ powershell -ExecutionPolicy Bypass -File "<Claude-Workflow>\Kit_01_General_Video
 7. Don't say "fixed" until the log, timing and actual values confirm it: several times the frames came out unchanged because of a cache, not the fix.
 8. **Check the MP4 has sound before sending it** (`volumedetect`, max must not be −91 dB). CLA R1 v12 came out of aerender silent although the comp had the MIX layer; Omar couldn't review it. Safe path: remux the mix onto the render (`-map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k`).
 9. Any texture or overlay the user supplies is meant to be seen: never a Guide layer (even if a brief says "Guide"), and check it shows in the render (AG1 R1 paper: Multiply 25%; 15% was invisible).
+10. **Held frames:** after any code-built render run `python -I -X utf8 tools\stutter_check.py VIDEO` (exit 2 = fault). In Python use `int(x*fps+.5)` for the source frame, never `round()`: it rounds halves to even, so every second frame repeats. A single high shake reading is a clue to look at, not "probably a cut" `[تقني]` (CLY film, 24 Dec 2026).
 
 ## 7. Scripting gotchas learned
 - **`child.parent = shape` from a script keeps the child's look at frame 0, so it divides by the parent's scale there:** parent keyed 70% at 0 → child 143% (CLC R7 badge text ran over its bars), keyed 0% → child gone (CLA R3 number in a pill). Set `child.transform.scale.setValue([100,100])` right after `parent =`; the child's position is in the parent's layer space (shape layer: origin = shape centre, not the anchor) `[تقني]` (CLC R7, 2026-11-22).

@@ -208,6 +208,7 @@ def main():
     ap.add_argument("--expect-dur", type=float)
     ap.add_argument("--max-dur", type=float)
     ap.add_argument("--sheet", action="store_true", help="opt in to a contact sheet")
+    ap.add_argument("--landscape", action="store_true", help="the job is 16:9, not a 9:16 reel")
     ap.add_argument("--out-dir")
     a = ap.parse_args()
     vid = os.path.abspath(a.video)
@@ -236,7 +237,10 @@ def main():
             rot = int(sd.get("rotation", 0) or 0)
         if abs(rot) in (90, 270):
             vw, vh = vh, vw
-        if (vw, vh) == (1080, 1920):
+        if a.landscape:
+            ok = vw * 9 == vh * 16
+            R.add("ملف", "size", PASS if ok and vw >= 1920 else WARN if ok else FAIL, "%dx%d%s" % (vw, vh, "" if ok else " مش 16:9"))
+        elif (vw, vh) == (1080, 1920):
             R.add("ملف", "size", PASS, "1080x1920")
         elif vw * 16 == vh * 9:
             R.add("ملف", "size", WARN, "%dx%d (9:16 بس مش 1080x1920، بريفيو؟)" % (vw, vh))
