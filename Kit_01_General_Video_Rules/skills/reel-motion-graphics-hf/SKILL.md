@@ -20,6 +20,8 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 - Each word or element enters 2–5 frames **before** it is spoken (measured VO, `05` §1).
 - The old caption leaves fully (0.12 s) before the new one enters; never two captions on screen.
 - An «icon opens into the next scene» transition: 12 frames with `sine.in` (`power3.in` sits still for its first 4 frames).
+- Back-to-back `<video>` / image clips: run each one 0.1 s under the next. Rounded starts left a one-frame hole that flashed the layer behind, and `qc_reel.py` passed it `[تقني]` (CLT R13, 2026-12-26).
+- Line drawings that draw themselves (`strokeDashoffset`): one `<path>` per stroke. A path with several `M` parts shows stray dots first `[تقني]` (CLT R13).
 
 ## Do / Don't
 - Do: dim or «not yet spoken» text = a **solid lighter colour**.
