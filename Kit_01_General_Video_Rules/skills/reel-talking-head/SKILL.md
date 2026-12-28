@@ -105,7 +105,7 @@ description: Edit a reel built on a real person talking to the camera (seated ta
 - **Translated captions (speech in Arabic, text in English) are timed on the Arabic words they translate** `[ذوق عمر]` (CLA R3 v2: «مش متزامنة»): each line 1 f before its words' onset (10 ms RMS). Word order differs → one line for the sentence, or split in the Arabic order with the client's same words. **No caption tap sound by default** (§الصوت).
 
 ## الصوت
-- **Levels: `05` §6, row «متكلم قاعد»** (phrase peaks −10…−6 dBFS, music ≈ 20 dB under, no LUFS target for the whole reel — CLA measured ≈ −19).
+- **Levels: `05` §6, row «متكلم قاعد»** (phrase peaks −8…−6 dBFS, music ≈ 20 dB under, no LUFS target for the whole reel — CLA measured ≈ −19).
 - **Adobe Podcast «Enhance Speech» before anything else** `[ذوق عمر]` (CLB R2; Omar, 11 Nov 2026). Join all the takes in one 48k WAV (note each offset) so it's one upload, then split it back.
   - How to send it (connector and built-in browser limits, Claude in Chrome steps, Omar doing it himself): `references/adobe_podcast.md`.
 - **Voice level** (Omar, CLA R1; 11 Nov 2026: any recorded voice of a person, all reels): light 2-stage compression, median 400 ms peak at −8.5, limiter at −6 (`mix_talking.py`). Say the reel measures ≈ −19 LUFS rather than pushing the voice past −6. Music ≈ 20 dB under the voice (he said it was louder than the man at ≈ −15 relative). Limiter 0.46 if pops sit on speech (0.5 → −5.5 dBTP after AAC) `[تقني]` (dentist).

@@ -27,6 +27,7 @@
 
 ## 2. Source order: the user's library first
 - **Library first:** `..\SFX_Library\` (12 bases + `more-sfx-added-by-omar\`: highlighter, gears, low drum hit, whooshes, UI…). The user said plainly not to generate from ElevenLabs when the library has it.
+- **`base_ambience_clean.mp3` مش صوت أوضة، دي نغمة سينث درامية** `[ذوق عمر + تقني]` (CLV R12–R16، 28 ديسمبر 2026: «ليه مهما سمعت بحس إن الميوزيك واحدة»): 12 ث بتتكرر، ولما اتحطت على −42 ديسيبل طلعت أعلى من المزيكا بـ 6، فخمس ريلز بتراكات مختلفة اتسمعوا تراك واحد ودرامي. عمر عاجباه جدًا **للفيديوهات الدرامية**، فتتستخدم هناك كاختيار مقصود يتقاله عليه، مش كـ«صوت أوضة» (ده موجود في الخام أصلًا). وممنوعة لCLV. وأي طبقة ثابتة عمر مطلبهاش تتقال له في سطر مع التسليم، وتتقاس ضد المزيكا ومتبقاش أعلى منها.
 - **`more-sfx-added-by-omar\Flex UI SFX\`: 235 files, all open** `[تقني]` (CLA R29, 22 Dec 2026). 63 corrupted ones (`back`, `bong-alert`, `click`, `close`, `confirm`, `drop`, `error`, `glass-tap`, `glitch`, `jingle-8bit`, `jingle-hit-01…06`) were removed; the course and archive copies are damaged too. For those sounds use the Epidemic files in `textures\clicks` / `textures\UI` (`soft-click-0x` بس) or the 12 bases.
   - `tick-01` طلع ضربة kick مش تكتكة ساعة؛ التكتكة والكليك والإشعار من بنك `earshot` (`sfx_list`: `fit/tick/domino`، `ui_pop`، `pro_click`، `pro_notify`) `[تقني]` (CLO R1، 12 ديسمبر 2026).
 - **القمة بتتقاس على الـ `mp4` بعد الـ `AAC` مش على الـ `wav`** `[تقني]` (CLA R20 v7، 11 ديسمبر 2026): قمة الهوك −6.6 في الـ wav طلعت −5.7 dBTP بعد الترميز فاتنزّلت الخبطات 1.5 dB. ملفات `Epidemic` للكليك packs متعددة الضربات: اسحب ضربة نضيفة بـ `earshot find`.
@@ -34,7 +35,7 @@
 - **`SFX_Library` has no fabric or curtain sounds, and on-set phone audio was unusable (hands, phone, steps):** download real recordings (Freesound CC0, no credit needed) and pick by earshot; the set is in `THIS-PC.md` `[تقني]` (CLE `reel-03`, 2026-12-05: «الصوت زفت خالص في الساوند افيكت. لازم ننزل طبعا»).
 - **شاتر الكاميرا الحقيقي مش في `SFX_Library`:** الموجود `D:\Montage-02\Clients\AG2\Hydrinq\master assets\Copied_Untitled\Camera Flash.mp3` (`earshot`: camera shutter click، z 3.0) `[تقني، CLA R15، 4 ديسمبر 2026]`.
 - **ضربة بيس لوحدها بتختفي على سماعة الموبايل** `[تقني]`: حط فوقها تأثير حاد قصير، واختبرها بمونو 300–4400 هرتز. (CLV R6، 21 ديسمبر 2026: عمر «مفيش تأثير قوي»، وأول 50 مللي ثانية بعد الإضافة +9.5 dB.)
-- **تراك المزيكا أقصر من الريل:** متسيبش سكوت في الآخر؛ كرر جملتين (~4 ث) على نفس الضربة في نص الريل تحت الفويس، والخفوت آخر 1.5 ث بس. لو AE قافل `mix.wav` احفظ الميكس الجديد باسم جديد (`mix_v3.wav`) `[تقني]` (CLE ديسمبر R07، 14 ديسمبر 2026).
+- **تراك المزيكا أقصر من الريل:** متسيبش سكوت في الآخر؛ كرر جملتين (~4 ث) على نفس الضربة في نص الريل تحت الفويس، والخفوت آخر 1.5 ث بس. لو AE قافل `mix.wav` احفظ الميكس الجديد باسم جديد (`mix_v3.wav`) `[تقني]` (CLE ديسمبر R07، 14 ديسمبر 2026). والعكس، تراك أطول من الريل: متنطّش لآخره عشان يقفل على ضربة؛ النطة بتتسمع كحتة مقصوصة حتى لو على البيت. سيبه متصل، وابدأه بحيث جملة طبيعية تخلص عند نهاية الريل، وسيب آخر نغمة ترن (CLZ، 27 ديسمبر 2026).
 
 
 ## 3. ElevenLabs (via MCP) — account limits (`Starter` from Dec 2026; free tier in Nov 2026)
@@ -69,7 +70,7 @@
 - **More than one new sentence → always a full new VO, never splicing onto the old one** `[تقني]` (CLU R9 v4, 2026-12-19: 6 spliced sentences rejected, «اديني السكريبت بالتاجز»).
 - Otherwise regenerate just that sentence with the same voice, settings and model. Splice at a natural pause, speed up by at most 5%, shift all later cards and SFX by the duration change (CLE R5 +0.33 s), match captions and remix without changing the picture. Listen across the seam before delivery per VIDEO-SESSIONS.md. If access is missing, flag the exact time.
 - **كلمة فشلت في 3 تيكات حتى بالتشكيل → اقترح كلمة بديلة بنفس المعنى** بدل تيكات زيادة `[تقني]` (CLR R6، 8 ديسمبر 2026: «قصّة» اتنطقت «قِصّة» story، وعمر اختار «حلاقة»).
-- **إعداد `speed` مالوش أثر على `eleven_v4`** `[تقني]` (CLF C1، 8 ديسمبر 2026): الطول يتظبط بعد التوليد بتقصير السكتات + `atempo` (`tighten_vo.py` في `<Clients>\AG1\شهر 12\CLF\campaign-24h\scripts\`). لحد 5% مبيبانش، وأكتر من كده (الـ 15 ث اتسرّعت 13%) يتسمع لوحده قبل التسليم.
+- **إعداد `speed` مالوش أثر على `eleven_v4`** `[تقني]` (CLF C1، 8 ديسمبر 2026): الطول يتظبط بعد التوليد بتقصير السكتات + `atempo` (`tighten_vo.py` في `<Clients>\AG1\شهر 1\CLF\campaign-24h\scripts\`). لحد 5% مبيبانش، وأكتر من كده (الـ 15 ث اتسرّعت 13%) يتسمع لوحده قبل التسليم.
 - **If the model keeps missing an MSA word, swap it for plain Saudi colloquial** («نافذتك» → «شبّاكك»، «تتفصّل» → «نفصّلها») instead of piling on tashkeel, which didn't work `[تقني]` (CLE R5, 2026-11-15).
 - **Free tier only (Nov 2026; the `Starter` account above doesn't have this limit): free ElevenLabs accounts can't use library voices through the API** (402 `paid_plan_required`), so the MCP gives only English premades. On the website the free account can use library voices with the yellow badge (Mansour, Fahad, Ali calm & Deep, Ziyad); black-badge voices (Raed Alotaibi, Saleh) ask for an upgrade. Claude can drive the site in Claude in Chrome on Omar's «omar (work)» Chrome profile (the personal-Gmail profile is a different browser in `list_connected_browsers`); each generation gives 2 takes `[تقني]` (CLJ R9, 2026-11-15).
 - **Magnific TTS (`audio_tts`, `eleven_v4`) when both free ElevenLabs accounts are empty** `[تقني]` (CLI R4, 2026-11-17): Magnific renames the library voices, so «Mansour» isn't there by name; pick the closest Saudi male by description (`Yusuf Haddad`, id 1407) and generate the whole script in one take so the voice doesn't change mid-reel. 40 s = 112 credits (`simulate_cost` first). The ElevenLabs API never returns an account's email.
@@ -99,21 +100,23 @@
 - **ملف `SFX` ناقص من الكيو يوقّف الميكس بخطأ، مش يرندر ساكت** `[تقني، CLA R15 v6A، 4 ديسمبر 2026]`: الهوك بيرفض `ElevenLabs` للمؤثرات حتى لو عمر سمح مرة، فقول ده في نفس الرسالة (v6A اتسلّمت بفلاش من غير شاتر).
 
 ## 5b. Speech recorded on set (presenter, interview)
-- **Any recorded voice of a real person: Omar cleans it in Adobe Podcast «Enhance Speech» before anything else, and its phrase peaks sit at −10…−6 dBFS (§6)** `[ذوق عمر]`. How to send it (and why the Adobe connector doesn't work), the compression chain, caption taps (none), transition SFX, brand moments, cutting inside a sentence and per-clip leveling of phone takes: skill `reel-talking-head` §الصوت (moved there 2026-11-12 from here and §1).
+- **Any recorded voice of a real person: Omar cleans it in Adobe Podcast «Enhance Speech» before anything else, and its phrase peaks sit at −8…−6 dBFS (§6)** `[ذوق عمر]`. How to send it (and why the Adobe connector doesn't work), the compression chain, caption taps (none), transition SFX, brand moments, cutting inside a sentence and per-clip leveling of phone takes: skill `reel-talking-head` §الصوت (moved there 2026-11-12 from here and §1).
 
 ## 6. Mix levels the user approved (AG1 R2, 2026-11-03)
 
+- **قمم الريل اللي فيه حد بيتكلم** `[ذوق عمر]` (AG1 dentist R5–R7، 27 ديسمبر 2026: «دايما مابين -8 و -6… مايقلش ولا يزيد»): الكلام −8 لـ −6، والساوند إفيكتس −10 لـ −15، والمزيكا −18 لـ −25. بيكسب على أي رقم أقدم للكلام والإفيكتس هنا.
+
 | نوع الريل | الكلام | المزيكا | الماستر | جاي منين |
 |---|---|---|---|---|
-| فويس مسجّل لوحده (VO) | −18 LUFS قبل الماستر؛ لو صوت شخص حقيقي: قمم −10…−6 dBFS | قمم −18…−22 dBFS (−20 تحت الكلام) | ≈ −14 LUFS، peak −1 dBFS | AG1 R2، CLG R1، CLF R2–R3، CLB R2 (المزيكا)، عمر 11 نوفمبر 2026 (القمم) |
-| متكلم قاعد (صوته من التصوير) | قمم −10…−6 dBFS، ويتنضف في Adobe Podcast الأول (§5b) | ≈ 20 dB تحت الكلام | مفيش رقم LUFS مستهدف. CLA اتقاس ≈ −19 LUFS، ومتعلّيش الكلام فوق −6 | CLA R1، عمر 11 نوفمبر 2026 |
-| كليب عميل بصوته (UGC، تليفون) | كل كليب `loudnorm=I=-20` قبل اللزق؛ قمم −10…−6 dBFS | 26 dB تحت الكلام (≈ −44 LUFS) | مفيش قرار | CLD R5، CLH R1، عمر 11 نوفمبر 2026 (القمم) |
+| فويس مسجّل لوحده (VO) | −18 LUFS قبل الماستر؛ لو صوت شخص حقيقي: قمم −8…−6 dBFS | قمم −18…−22 dBFS (−20 تحت الكلام) | ≈ −14 LUFS، peak −1 dBFS | AG1 R2، CLG R1، CLF R2–R3، CLB R2 (المزيكا)، عمر 11 نوفمبر 2026 (القمم) |
+| متكلم قاعد (صوته من التصوير) | قمم −8…−6 dBFS، ويتنضف في Adobe Podcast الأول (§5b) | ≈ 20 dB تحت الكلام | مفيش رقم LUFS مستهدف. CLA اتقاس ≈ −19 LUFS، ومتعلّيش الكلام فوق −6 | CLA R1، عمر 11 نوفمبر 2026 |
+| كليب عميل بصوته (UGC، تليفون) | كل كليب `loudnorm=I=-20` قبل اللزق؛ قمم −8…−6 dBFS | 26 dB تحت الكلام (≈ −44 LUFS) | مفيش قرار | CLD R5، CLH R1، عمر 11 نوفمبر 2026 (القمم) |
 | مزيكا بس | — | مفيش قرار | مفيش قرار | — |
 
 Details and the story behind each number are in the bullets below and in §5b.
 
 - **VO:** −18 LUFS before the master.
-- **`loudnorm` بمرة واحدة بيقف تحت الهدف لو القمة ماسكاه** (طلع −16.3 بدل −14 مع `TP=-1.5`): بعده `volume=+XdB,alimiter=limit=0.83:level=false` وقيس تاني بـ `qc_reel.py` `[تقني]` (CLC R7، 23 نوفمبر 2026).
+- **`loudnorm` بمرة واحدة بيقف تحت الهدف لو القمة ماسكاه** (طلع −16.3 بدل −14 مع `TP=-1.5`): بعده `volume=+XdB,alimiter=limit=0.83:level=false` وقيس تاني بـ `qc_reel.py` `[تقني]` (CLC R7، 23 نوفمبر 2026). وفي ريل مزيكا فيه هدوء قبل الدروب متستخدموش: بيفرد الهدوء ويضيّع الدروب؛ مكسب ثابت + `alimiter` (dentist R4، 26 ديسمبر 2026: الأول أهدى من الدروب بـ 9 dB على −14.2 LUFS) `[تقني]`.
 - **One VO file feeding two branches inside a single `ffmpeg` command hung it** `[تقني]`: build the audio in separate steps (CLX R0, 2026-12-21).
 - **Music (Omar, CLB R2 — latest, wins over the older numbers here): peaks between −18 and −22 dBFS in the final master** (−20 under speech, ≈ −18.5 on a silent ending). Make room for the voice with a parametric EQ on the music, not just level: HPF 40 Hz, a wide dip ≈ −4.5 dB around 2.5 kHz (1.6 oct) and −2 dB at 350 Hz; duck ≈ −7 dB from the voice envelope (60 ms attack / 450 ms release); voice HPF 80 Hz + light compression (2.5:1). Mix and measure in code (pyloudnorm), import one WAV into AE, and keep stems. Reference: `CLB\reel-02\scripts\edl_CLB_R2.py mix`. Older rule (AG1 R2): 15 LU under the VO, a further −6 dB while someone speaks, −10 dB more under the final whisper.
 - **SFX:** calibration levels above **+5 dB** (they were too quiet at first), ducked −5 dB inside speech. SFX at −26 and sparse read as «مفيش ساوند افيكتس»: after the mix measure the SFX layer and check a hit on every transition, number and big word, in sync with the picture `[ذوق عمر]` (AG1 R11 v2, 2026-11-26).
@@ -129,7 +132,7 @@ Details and the story behind each number are in the bullets below and in §5b.
 ## 7. User taste (so far)
 - Calm, soothing music beds; no beat-synced shake.
 - **Minor-key beds read as «موسيقى رعب»** (CLH R1 bed_A, C minor pads). Before using a generated bed, estimate its key (librosa chroma vs. Krumhansl profiles) and keep major-key, bright ones.
-- **Thematic SFX = a light touch:** the water drops/splashes were «اوفر شوية» at first; 5–8 dB lower and no riser was right. Price reveals get a cash-register «ka-ching» (Omar asked for it on CLH R2).
+- **Thematic SFX = a light touch:** the water drops/splashes were «اوفر شوية» at first; 5–8 dB lower and no riser was right. Price reveals get a cash-register «ka-ching» (Omar asked for it on CLH R2). Some recordings start quietly: put the ring itself on the frame where the price appears, not the start of the file (CLV R10: «متأخر»).
 - **الحشد والتهليل تسجيل حقيقي مرخّص** (`Mixkit` / `Pixabay` / `CC0` أو ملف عمر)، مش أصوات `TTS` متركّبة: 6 أصوات طلعوا «منظم روبوتي… كانهم في مدرسه» `[ذوق عمر]` (CLB ديسمبر R1، 8 ديسمبر 2026).
 - Slightly slower VO pace, few long silences.
 - **صوت حركة كاميرا `3D` بين الألواح** `[عميل، CLA R15 v5، 4 ديسمبر 2026]`: ووش حقيقي قمته على أعلى سرعة مقاسة وبيتحرك يمين وشمال مع الصورة، ونسمة هوا، و`low drum` متفلتر لما الكاميرا تقف، والفويس والمزيكا يوطوا (low-pass 65% بالكتير و‎-2 dB) وهي راجعة لورا.

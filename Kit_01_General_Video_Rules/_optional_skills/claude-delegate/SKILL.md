@@ -8,7 +8,7 @@ description: >-
   separate Claude session." Do not trigger merely because the current orchestrator is Claude, and do
   not use when the user asks the current Claude to implement directly without delegation.
 license: MIT
-compatibility: Requires the `claude` CLI (Claude Code) installed and authenticated, Node 18+, and git. The orchestrating agent must be able to run shell commands and read files. Claude's shell sandbox requires macOS, Linux, or WSL2; on native Windows the npm `claude.cmd` launch is verified and a direct `claude.exe` launch is pending verification. The optional --autocompact flag requires claude 2.1.221 or newer.
+compatibility: Requires the `claude` CLI (Claude Code) installed and authenticated, Node 18+, and git. The orchestrating agent must be able to run shell commands and read files. Claude's shell sandbox requires macOS, Linux, or CLZ2; on native Windows the npm `claude.cmd` launch is verified and a direct `claude.exe` launch is pending verification. The optional --autocompact flag requires claude 2.1.221 or newer.
 metadata:
   version: 0.5.0
 ---
@@ -39,7 +39,7 @@ explicitly asks for delegation to another Claude Code process or session.
    even though the login is valid. Re-run the check — and the dispatch itself — with that sandbox
    escalated or outside it before concluding the CLI is unauthenticated.
 3. The target repository is the directory passed with `--cd`.
-4. On Linux/WSL2, Claude's sandbox dependencies are installed. The normal relay profile is
+4. On Linux/CLZ2, Claude's sandbox dependencies are installed. The normal relay profile is
    configured to fail when the sandbox is unavailable instead of silently running shell commands
    unsandboxed. Existing merged settings can still affect the effective boundary.
 
@@ -120,7 +120,7 @@ The normal profile is deliberately explicit:
 
 - `acceptEdits` permission mode.
 - Built-in tools restricted to Read, Glob, Grep, Edit, Write, and the platform shell.
-- On macOS, Linux, and WSL2, Claude's shell sandbox is enabled with startup failure on missing
+- On macOS, Linux, and CLZ2, Claude's shell sandbox is enabled with startup failure on missing
   dependencies and no unsandboxed retry. Commands that stay sandboxed are auto-approved so ordinary
   gates can run headlessly. The sandbox governs shell processes and their children only; merged
   local or managed sandbox settings can add effective paths or exclusions.

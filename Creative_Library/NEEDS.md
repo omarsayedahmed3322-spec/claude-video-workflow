@@ -134,6 +134,7 @@
 | الفيديو يبان قطعة واحدة / ثيم للفيديو كله | [style-systems](Visual-Direction/style-systems.md) (الثيم الواحد) · [graphic-families](Visual-Direction/graphic-families.md) · [color-system](Visual-Direction/color-system.md) | ✓ |
 | الشغل شكله رخيص أو تمبليت / أرفع الجودة | [style-systems](Visual-Direction/style-systems.md) (مستوى الجودة) · [reference-analysis](Editorial/reference-analysis.md) (مطابقة العنصر) · [review-and-delivery-checklist](Templates-and-Checklists/review-and-delivery-checklist.md) (2b) | ✓ |
 | الجرافيك أو الكارت شكله رخيص ومش عارف ليه | [layout-principles](Visual-Direction/layout-principles.md) | ✓ |
+| أوصّل للـ `AI` مكان البطل والنص قبل ما أولّد صورة بوست | [layout_blockout](../Kit_01_General_Video_Rules/skills/design-debate/references/layout_blockout.md) | ✓ قالب `HTML` |
 | أرتب الكارت: محاذاة ومسافات ومين يتقري الأول | [layout-principles](Visual-Direction/layout-principles.md) · [arabic-typography](Visual-Direction/arabic-typography.md) | ✓ Align panel + Guides |
 | كلمة أو عنصر واحد يخطف العين / نقطة تركيز | [layout-principles](Visual-Direction/layout-principles.md) (التركيز) · [color-system](Visual-Direction/color-system.md) | ✓ |
 | أختار خطين يمشوا مع بعض / إعدادات الخط | [arabic-typography](Visual-Direction/arabic-typography.md) (الأساسي والخاص · إعدادات الخط) | خطوط مجانية مذكورة |

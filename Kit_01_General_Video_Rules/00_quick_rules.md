@@ -20,7 +20,7 @@
 - Review = **MP4 with VO**. Never say "done/fixed" before seeing it in the MP4.
 - Every render → `tools\qc_reel.py` (`ae_render.ps1 -Type` runs it). **No version goes to Omar with a «سقط»** (`01` §E).
 - Use the actual reel folder for all work and delivery. Link the original directly. Never mirror into an agent workspace, outputs, or C:\ae_jx\out. Use tools/reel_scratch.py for disposable intermediates. Follow 01 §E after verification. Never clear a generic work folder. Global cache cleanup is a separate scheduled job.
-- Anything reused across a client's reels (approved logo, raw music track, upscaled footage) lives in that client's `Master Assets` from the first reel, because old month folders get wiped except `Master Assets` `[تقني]` (CLT R5, 2026-12-08: `شهر 11` deleted with the R1 music and logo inside `reel-01`; Omar: «يمسح كله معادا ال MASTER ASSETS الي ينفع يعاد استخدامها»).
+- Anything reused across a client's reels (approved logo, raw music track, upscaled footage) lives in that client's `Master Assets` from the first reel, because old month folders get wiped except `Master Assets` `[تقني]` (CLT R5, 2026-12-08).
 - Omar's Desktop = `C:\Users\PC\OneDrive\Desktop\` (`[Environment]::GetFolderPath('Desktop')`), never `C:\Users\PC\Desktop`; check the copy is there before saying so `[تقني]` (CLH R8, CLE R6, 2026-11-22: «مش لاقياه عالدسكتوب»).
 
 ## Building in AE
@@ -30,15 +30,20 @@
 - Motion: never LINEAR; snappy in 85/15, S-curve 80/80, whip 15/85; overlap 2–4 frames; bounce only on icons/cards/logos. Default per reel type (talking head, music montage, UI motion, documentary): the table in `02` §0. "Nothing fully static" and "no plain opacity fades (motion + blur)" are the fast motion-graphics default, not every reel.
 - Safe zone 1080×1920: y 250–1420, x 60–950; captions centred y≈1330; max text width ~880.
 - No emoji in on-screen text, in any client video, unless Omar asks (`03`).
+- **AI B-roll = 70% the line, 30% ambiguous:** it hints at the meaning like a film shot and never spells the sentence out (no exact amounts, no written screens), and it is shot wide or medium with objects at natural size; a close-up only when the detail is the point. The picture follows what the phrase MEANS in its field, never the dictionary word (a frozen account is not ice, closing an account is not a door) `[ذوق عمر]` (28 Dec 2026). Rules and prompt template: `skills\reel-ai-film-vo\references\cinematic_broll.md`.
+- **Never `« »` on screen in any video:** it reads as AI. Use a designed quotation mark (bigger, brand colour, fitted to the line) `[ذوق عمر]` (CLV R12, 28 Dec 2026).
+- **Icon + caption = one alignment:** icon on the right means both lines start from the same right edge beside it; centred lines take the icon above or below. Mix the two in one reel `[ذوق عمر]` (CLV R12, 28 Dec 2026). An icon holds still for at least 1 full second between its entrance and its exit: let it stay while the line beside it changes, or drop it `[ذوق عمر]` (CLV R15, 28 Dec 2026).
 - Arabic in AE: PostScript font name, no stroke on Arabic, no RLM, kashida only between joined letters. Word-by-word captions can be a HyperFrames overlay (`03` last section).
 
 ## Sound
-- Library first (`SFX_Library`, `Epidemic Sound`/`Artlist Business`, earshot `sfx_render`). **ElevenLabs is for `text_to_speech` (VO) ONLY** — every other ElevenLabs tool that spends is denied by `credit_guard_hook.py` (Omar, 30 Nov 2026); read-only lookups (`search_voices`, `search_voice_library`, `get_voice`, `check_subscription`, `list_models`) are allowed (`05` line 3). Levels per reel type (VO, seated talking head, client clip, music only): the table in `05` §6. Any recorded voice of a person: peaks −10…−6 dBFS, cleaned in Adobe Podcast by Omar first (`05` §5b).
+- Library first (`SFX_Library`, `Epidemic Sound`/`Artlist Business`, earshot `sfx_render`). **ElevenLabs is for `text_to_speech` (VO) ONLY** — every other ElevenLabs tool that spends is denied by `credit_guard_hook.py` (Omar, 30 Nov 2026); read-only lookups (`search_voices`, `search_voice_library`, `get_voice`, `check_subscription`, `list_models`) are allowed (`05` line 3).
+- Levels per reel type (VO, seated talking head, client clip, music only): the table in `05` §6. Any recorded voice of a person: peaks −8…−6 dBFS, cleaned in Adobe Podcast by Omar first (`05` §5b).
 
 ## Open the full file only when
 | When | Open |
 |---|---|
-| Planning phases, state hygiene, Styleframe gate, deliverables | `01_workflow.md` (§A–E — slimmed under 15 KB) |
+| **Any class `A+` reel, before the first idea is pitched** (how we think: client line → one visual game → footage check → music → continuity → test the hard part) | `06_aplus_thinking.md` (all of it) |
+| Planning phases, state hygiene, Styleframe gate, deliverables | `01_workflow.md` (§A–E) |
 | AI film + VO reels, Magnific / Higgsfield / Flow / Firefly / MiniMax / Topaz, Dropbox / Drive downloads | skill `reel-ai-film-vo` (open only the needed tool file in `references\`) |
 | New visual direction, no reference, class `A+` concept, 36 style cards, sentence-to-technique, medical guardrails, mobile critique | skill `creative-direction` (`Creative_Library\INDEX.md` on demand) |
 | An important static design (post, carousel, story, cover), one the client refused, or a design debate with Neon | skill `design-debate` |

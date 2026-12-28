@@ -8,6 +8,7 @@
 | المصدر | راح فين |
 |---|---|
 | Blade Course (حلقات Reels Editing Principles و Handling The Script + Pacing) + باك BLADE | Editorial/structure-hook-safezone-pacing، Premiere/timeline-principles، Tools-and-Presets/editing-pack-sfx-elements |
+| [درس Layout Design، قناة Mo Salama Designer](https://www.youtube.com/watch?v=b09XPrh43xE)، اتذاكر 28 ديسمبر 2026 | سكيل design-debate: `references/layout_blockout.md` و`blockout.html` |
 | Reel Studio — Mohamed Abdou (MIT) | Editorial، Visual-Direction/style-systems، Premiere/sound-design، Specialized/medical ([LICENSES](LICENSES.md)) |
 | ريلز اتحللت (معلمة كيميا، إعلان أكل أحمر، شركة توصيل، موشن ديزاينر بعالمين، صانعة محتوى بست تيل، ريلز كابشن ملوّن، شوريل مونتير، شرح جلاس فوق دكتورة، إعلان وكالة للدكاترة، إعلان دكتورة أسنان) | Visual-Direction/* و After-Effects/recipe-studio-thread-pixel-cards و recipe-shape-world-hologram و recipe-offer-two-worlds |
 | مقالتين عن اتجاهات المونتاج والموشن في 2026 (OpusClip: Editing Aesthetics Dominating Short-Form، و AutoAE: Motion Graphics Trends)، اتقروا نوفمبر 2026 | Visual-Direction/direction-menu (القسم 6 وبعض أسماء الاتجاهات) |

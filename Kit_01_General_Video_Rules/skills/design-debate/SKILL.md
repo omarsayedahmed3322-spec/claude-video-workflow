@@ -51,7 +51,8 @@ description: Omar's method for an IMPORTANT static design (single post, carousel
 
 ### 5. شجرة التنفيذ
 - **الشكل:** هدف، فروع (صورة / ليآوت / فحص / تسليم)، وأوراق. الورقة فعل واحد + فحص بنعم أو لأ + «لو وقع اعمل كذا». القالب ومثال في `references\execution_tree.md`.
-- **الصورة الأول:** لو الصورة مش هتنفع، الليآوت كله بيتغيّر.
+- **خطة الكتل قبل أي توليد:** صورة كتل ملونة بأسماء العناصر ومكان النص الفاضي، من `references\layout_blockout.md`.
+- **بعدها الصورة:** لو الصورة مش هتنفع، الليآوت كله بيتغيّر.
 
 ### 6. التنفيذ ومراجعة كل خطوة
 - **بعد كل فرع ابعت لنيون** بـ `scripts\neon.sh` في الخلفية، وكمّل شغل مستقل لحد ما يرد.
@@ -95,5 +96,6 @@ description: Omar's method for an IMPORTANT static design (single post, carousel
 ## الملفات
 - `references\debate_prompts.md`: برومبتات الجولات الخمسة ومراجعة الخطوات.
 - `references\execution_tree.md`: قالب الشجرة ومثال حقيقي.
+- `references\layout_blockout.md` + `blockout.html`: خطة الكتل قبل التوليد، البرومبت، وعلاج كل عيب. بتتفتح لوحدها للبوست العادي من غير ديبيت.
 - `references\photo_craft.md`: دروس الصور و`Flow` والألوان.
 - `scripts\neon.sh` · `scripts\design_tool.py` · `scripts\photo_tools.py`: الاستخدام مكتوب أول كل ملف.

@@ -90,7 +90,7 @@ The generated `profile.json`:
 - uses string rules to deny common direct shell forms of `git commit`, `git push`, and nested
   `claude`, plus any command containing `claude-delegate`; aliases, scripts, and wrappers can bypass
   these speed bumps, so the brief's no-commit instruction and orchestrator review remain the boundary;
-- on macOS, Linux, and WSL2, enables Claude's Bash sandbox with `failIfUnavailable: true`,
+- on macOS, Linux, and CLZ2, enables Claude's Bash sandbox with `failIfUnavailable: true`,
   `autoAllowBashIfSandboxed: true`, `allowUnsandboxedCommands: false`, and filesystem isolation
   explicitly enabled;
 - on native Windows, leaves the unsupported sandbox unconfigured and enables Claude's PowerShell

@@ -22,7 +22,7 @@
  *
  * Normal runs use Claude's `acceptEdits` permission mode with an explicit tool
  * surface (Read, Glob, Grep, Edit, Write, and the platform shell). On macOS,
- * Linux, and WSL2, an inline settings file requires Claude's shell sandbox,
+ * Linux, and CLZ2, an inline settings file requires Claude's shell sandbox,
  * disables its unsandboxed escape hatch, and auto-approves commands that stay
  * sandboxed so non-interactive gates can run. That sandbox covers shell
  * processes and their children only; merged local or managed settings can

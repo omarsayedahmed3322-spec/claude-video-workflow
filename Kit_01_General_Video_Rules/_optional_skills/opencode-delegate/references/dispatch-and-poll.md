@@ -81,7 +81,7 @@ The helper blocks until OpenCode finishes. Back it with whatever your orchestrat
 - **Claude Code:** run the `Bash` call with `run_in_background: true`; you're notified on completion,
   then read `result.json`.
 - **Plain shell / other agents:** foreground for short tasks, or background and poll — `node relay.mjs
-  … &` in bash/zsh (including Git Bash/WSL), or your shell's equivalent (`Start-Job` in PowerShell,
+  … &` in bash/zsh (including Git Bash/CLZ), or your shell's equivalent (`Start-Job` in PowerShell,
   `start /b` in cmd). A run is done when `result.json` exists with a `status`. **But** a pre-run usage
   error (bad args, empty brief) exits with code 2 *before* writing any file — so check the exit code
   too, don't only watch for the file. (A missing `opencode` binary exits 127 but *does* write a

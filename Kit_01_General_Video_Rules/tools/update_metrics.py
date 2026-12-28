@@ -51,7 +51,7 @@ def method_report(rows):
             print(f"  ناقص عدد النسخ: {r['client']} {r['reel']} ({r['date']})")
     if len(counted) < METHOD_TARGET:
         return
-    print("وصلنا للعدد: اعرض المقارنة دي على عمر واسأله يكمّل بالطريقة ولا لأ (الوسيط لعدد النسخ لحد الاعتماد)")
+    print("المقارنة (الوسيط لعدد النسخ لحد الاعتماد). عمر قرر يكمّل بالطريقة يوم 28 ديسمبر 2026، متسألوش تاني")
     for name in sorted({family(r) for r in counted}):
         after = [versions(r) for r in counted if family(r) == name]
         before = [versions(r) for r in done if r not in new and family(r) == name and versions(r) is not None]

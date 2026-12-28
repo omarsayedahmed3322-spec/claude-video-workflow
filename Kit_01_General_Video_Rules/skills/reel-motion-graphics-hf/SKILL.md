@@ -40,4 +40,4 @@ description: Omar's current look and checks for a full motion-graphics reel buil
 ## References
 - Shop reel from product photos (wall, shelves, hanging frames, one camera, QR end card): the template and its rules are in `Kit_04_Clients\CLO - تم.md`, «ريلز المتاجر».
 - The November folders (`CLU` R1, `CLJ` R12, `AG1` R8–R10) were deleted with `AG1\شهر 11` on 8 Dec 2026; the numbers above are what's left of them.
-- Closest live HyperFrames project in the same look: `CLU` R6 `<Clients>\AG1\شهر 12\CLU\reel-06\` (`PROJECT_STATE.md` + `hf\`).
+- Closest live HyperFrames project in the same look: `CLU` R6 `<Clients>\AG1\شهر 1\CLU\reel-06\` (`PROJECT_STATE.md` + `hf\`).

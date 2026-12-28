@@ -18,6 +18,7 @@ description: Build and manage AI-generated video + voice-over reels end to end �
 | `Magnific` (الموقع، `Unlimited`، طابور الـ `Relax`، الـ `MCP`، `Kling 2.5 / 4.0`) | [references/magnific.md](references/magnific.md) |
 | `Higgsfield` (`Kling 2.5 / 3.0 / 4.0`، `Start→End`، رفع الصور، `get_cost`، `multi-shot`) | [references/higgsfield.md](references/higgsfield.md) |
 | `Google Flow` (`Omni 1.2 Flash` / `Veo` / `Nano Banana`)، `Firefly`، `MiniMax H3`، `ChatGPT/Codex`، `Topaz Video AI`، وجدول مصادر كل أسيت | [references/flow_and_others.md](references/flow_and_others.md) |
+| **أي بي رول AI في ريل متكلم أو فيلم: قاعدة 70/30 الرمزية، التعليمات العشرة، وقالب البرومبت** `[ذوق عمر]` | [references/cinematic_broll.md](references/cinematic_broll.md) |
 | تنزيل خامات `Dropbox` و`Google Drive`، فحص الفوتيج (`ffprobe`/`rotation`/`exposure`)، إزالة اللوجو أو الشوائب، استخراج النصوص من `PDF`/`DOCX`/`PPTX` | [references/footage_and_downloads.md](references/footage_and_downloads.md) |
 | قواعد البرومبت السينمائي، ترانزيشن `Start→End`، عائلات الترانزيشن الـ 12 خطوة، الأيقونات الجلاس الشفافة، والاستعارة البصرية (`جملة = صورة`) | `Creative_Library\Generation\` (`cinematic-style-block.md` · `start-end-transitions.md` · `transition-families-and-prompt-structure.md` · `icons-and-transparency.md` · `brand-motion-flow.md`) |
 

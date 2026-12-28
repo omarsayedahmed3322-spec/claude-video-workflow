@@ -20,7 +20,7 @@
 - **وزن الخط:** للعربي المقروء على الموبايل، الأساس **SemiBold وأتقل** (`Bold`/`Black` للكلمة الخاصة)، والفرق بين المستويين بالحجم واللون. استثناء واحد بس: لو هوية عميل صريحة (زي خطوط لاتيني `Raleway Light 300` أو `Gotham Light` في `Kit_04_Clients`) طلبت وزن خفيف، تلتزم بهوية العميل.
 - **الكابشن:** في الريلز الطولي جوه منطقة الأمان (`Kit_01\02_motion_laws.md` §6: `y 250–1420`، والكابشن عادةً عند `y≈1330` أو عند الصدر `52–61%` في المتكلم حسب نوع الريل).
 - **الخط العربي:** خط هوية العميل أولًا (`Kit_04_Clients`)، ولو مفيش هوية: `Thmanyah Sans` أو `Cairo` أو `IBM Plex Sans Arabic` للأساسي، و`Amira Typo` للكلمة الخاصة ([arabic-typography](arabic-typography.md)).
-- **المزيكا والمستويات:** مستويات الميكس المعتمدة وموثّقة بالأرقام في `Kit_01_General_Video_Rules\05_audio_sfx.md` §6 (فويس `−18 LUFS` وماستر `−14 LUFS`، متكلم قمم `−10…−6 dBFS` ومزيكا `−20 dB` تحته).
+- **المزيكا والمستويات:** مستويات الميكس المعتمدة وموثّقة بالأرقام في `Kit_01_General_Video_Rules\05_audio_sfx.md` §6 (فويس `−18 LUFS` وماستر `−14 LUFS`، متكلم قمم `−8…−6 dBFS` ومزيكا `−20 dB` تحته).
 - **الترانزيشن:** عيلة ترانزيشن واحدة في الفيديو ([transition-families-and-prompt-structure](../Generation/transition-families-and-prompt-structure.md)).
 - **التنفيذ والتسليم:** بناء `AE` عبر **`Claude Runner`** (`tools/ae_run.ps1` + `ctrl_rig.jsx`)، الرندر الخلفي عبر `tools/ae_render.ps1` (بيشغّل `qc_reel.py` تلقائيًا)، والمراجعة البصرية والسمعية بـ `tools/review_reel.py` (`Gemini Paid API` بـ `10 fps`)، وللمشاريع الهجينة `Dynamic Link` أو `XML` مع `Premiere` (`edl_to_premiere_xml.py`).
 - **الأمانة والامتثال (مهم للشركات المالتي ناشيونال):** مفيش أرقام أو نتايج أو شهادات متألفة، وموسيقى وستوك وبلاجنز بترخيص تجاري رسمي فقط. في الطبي: [medical](../Specialized/medical.md) تكسب.

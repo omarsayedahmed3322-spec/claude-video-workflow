@@ -54,7 +54,7 @@
 
 | الكلاس | المعنى |
 |---|---|
-| كلاس `A+` | زي `A`، ومعاه فكرة إبداعية واضحة للريل كله تتعرض في خطة البيتس (مش مجرد تجميع لقطات). لو فيه ريفرنس، الفكرة لازم تتبني عليه وتزوّد عليه (CLB ريل 2) |
+| كلاس `A+` | زي `A`، ومعاه فكرة إبداعية واضحة للريل كله تتعرض في خطة البيتس (مش مجرد تجميع لقطات). لو فيه ريفرنس، الفكرة لازم تتبني عليه وتزوّد عليه (CLB ريل 2). **قبل أول فكرة اقرا طريقة التفكير: `Kit_01_General_Video_Rules\06_aplus_thinking.md`** |
 | كلاس `A` | أهم حاجة الجودة: الشغل كامل، موافقة على خطة الـ Beats، كذا مراجعة على الـ MP4، والـ Computer Use مسموح لو هيفرق في الشكل |
 | كلاس `B` | جودة عالية من غير زيادات: مراجعة واحدة، والـ Computer Use بس لو مفيش طريقة تانية |
 | كلاس `C` | سريع ومحترم: سكريبتات وقوالب قديمة، بيلد واحد ومراجعة MP4 واحدة، من غير تلميع زيادة |
@@ -75,10 +75,12 @@
 | الشغل | اقرا |
 |---|---|
 | أي فيديو أو مونتاج | `VIDEO-SESSIONS.md` + `Kit_01_General_Video_Rules\00_quick_rules.md` بس. باقي ملفات `01`–`05` تتفتح في المرحلة اللي محتاجاها بس (الجدول في آخر `00`) |
+| **أي فيديو كلاس `A+` لأي عميل: نفكر في الفكرة والإخراج إزاي (بطريقة ريلات الصالون)** | `Kit_01_General_Video_Rules\06_aplus_thinking.md` كله، قبل أول فكرة تتعرض على عمر |
 | ريل لعميل | `Kit_04_Clients\README.md` (نظام الفولدرات والأكواد) + ملف العميل نفسه |
 | **ريل جديد من غير ريفرنس، كلاس `A+`، اختيار اتجاه إبداعي أو ستايل من الـ 36 ستايل، قاموس جملة-لتكنيك، نقد بصري، محتوى طبي** | سكيل `creative-direction` (`Kit_01_General_Video_Rules\skills\creative-direction\SKILL.md`) ← بوابة `Creative_Library\INDEX.md` الكسولة |
 | **موشن `After Effects` متقدم (20+ وصفة 3D UI / جلاس / ورق / Apple / مورف) أو استخدام البلاجنز المرخّصة (`Deep Glow 2`، `Boris FX`، `Foldspace`، `Shadow Studio 3`، `Highlighter`، `Overlord`)** | سكيل `after-effects-recipes` (`Kit_01_General_Video_Rules\skills\after-effects-recipes\SKILL.md`) |
 | **ريل فيلم `AI` بفويس أوفر (`Magnific` / `Higgsfield` / `Flow` / `Firefly` / `MiniMax` / `Topaz` / تنزيل خامات `Dropbox` و`Drive`)** | سكيل `reel-ai-film-vo` (`Kit_01_General_Video_Rules\skills\reel-ai-film-vo\SKILL.md`)، أو مسار ورشة `Higgsfield` لو عمر اختاره (قسم 3 بند 6): سكيل `film-director` (`Kit_01_General_Video_Rules\skills\film-director\SKILL.md`) |
+| **أي تصميم ثابت صورته هتتولّد أو تتعدّل بالـ `AI` (بوست، سلايد، ستوري، ريل كفر)، حتى العادي** | `Kit_01_General_Video_Rules\skills\design-debate\references\layout_blockout.md` قبل أول توليدة |
 | **تصميم ثابت مهم (بوست، كاروسيل، ستوري، ريل كفر)، أو تصميم العميل رفضه، أو طلب «ديبيت»** | سكيل `design-debate` (`Kit_01_General_Video_Rules\skills\design-debate\SKILL.md`) + سلّم الذوق في ملف تصميمات العميل |
 | ستايل وثائقي / تراثي / إعلان وطني (فريم بحواف، جرين، مونتاج سريع) | سكيل `style-documentary-heritage` (`Kit_01_General_Video_Rules\skills\style-documentary-heritage\SKILL.md`) |
 | لوجو على عربية أو منتج أو يافطة، أو شيل/نقل لوجو في كليب | سكيل `logo-on-object` (`Kit_01_General_Video_Rules\skills\logo-on-object\SKILL.md`) |
@@ -145,6 +147,7 @@ Omar-Workflow-Unified\
 | الكتابة العربي في AE | `Kit_01\03_arabic_typography.md` |
 | تشغيل AE والرندر والمراجعة | `Kit_01\04_ae_mcp_playbook.md` |
 | الفويس والساوند والميكس | `Kit_01\05_audio_sfx.md` |
+| طريقة التفكير في `A+` (الفكرة، الاستمرارية، التجربة، مين بيقرر) | `Kit_01\06_aplus_thinking.md` |
 | ستايل عميل أو قرار في ريل معين | ملف العميل في `Kit_04_Clients` |
 | نقطة البداية لأي جلسة في أي أداة (فين الورك فلو، تقرا إيه، الحالة فين) | `ALL-AGENTS.md` |
 | قواعد عميل لأي جلسة في فولدره (ملف العميل، اكونت التوليد، ملف الحالة) | `CLAUDE.md` في فولدر العميل |
