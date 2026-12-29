@@ -30,7 +30,7 @@ SETTINGS = {
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MONTHS = {"يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "مايو": 5, "يونيو": 6, "يوليو": 7,
+MONTHS = {"يCL1ر": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "مايو": 5, "يونيو": 6, "يوليو": 7,
           "أغسطس": 8, "اغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "اكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12}
 TEMP_WORDS = re.compile(r"(مؤقت|لحين|for now|temporar)", re.I)   # «لحد ما» is everyday wording: too many false hits
 NEG = re.compile(r"(^|\s)(مش|متـ|مت[ا-ي]+|ممنوع|ابدًا|أبدًا|never|don't|do not|no )", re.I)

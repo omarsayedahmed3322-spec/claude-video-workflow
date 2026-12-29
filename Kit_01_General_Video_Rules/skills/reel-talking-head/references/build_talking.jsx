@@ -270,7 +270,7 @@ try {
     var introCaps = [];   // v10: intro text removed (client)
     var introCapsV9 = [[0.20, 2.30, "نقضي وقتًا طويلًا في التفكير"], [2.55, 4.66, "في ما يجب أن نأكله\rوما يجب أن نتجنّبه"],
         [4.90, 7.02, "وما يفيدنا وما لا يفيدنا"], [7.26, 9.34, "لكن مع الوقت، بدأنا نشعر"],
-        [9.58, 11.66, "أن العناية بأنفسنا تعني\rالتخلّي عن أشياء نحبّها"]];
+        [9.58, 11.66, "أن العCL1ة بأنفسنا تعني\rالتخلّي عن أشياء نحبّها"]];
     for (i = 0; i < introCaps.length; i++) cap(introCaps[i][2], introCaps[i][0], introCaps[i][1], INTRO_CAP_SIZE, INTRO_CAP_Y, "CAP_INTRO_" + (i + 1));
     for (i = 0; i < EDL.caps.length; i++) cap(EDL.caps[i].txt, EDL.caps[i].t0, EDL.caps[i].t1, CAP_SIZE, CAP_Y, "CAP_" + (i + 1));
 

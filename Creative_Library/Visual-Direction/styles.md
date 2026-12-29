@@ -88,7 +88,7 @@ QC قبل التسليم: كونتاكت شيت بيت بيت، كل كلمة ق
 ### إعلان منتج أو خدمة
 | الستايل | الإحساس | يناسب | الكارت |
 |---|---|---|---|
-| **منتج فاخر هادي** | غالي وهادي ومحسوب | تجميل، عناية، منتج غالي | [styles/luxury-product.md](styles/luxury-product.md) |
+| **منتج فاخر هادي** | غالي وهادي ومحسوب | تجميل، عCL1ة، منتج غالي | [styles/luxury-product.md](styles/luxury-product.md) |
 | **كروت مربوطة بالمنتج** | معلوماتي ومنظم | منتج ليه مكونات أو مواصفات | [styles/product-linked-cards.md](styles/product-linked-cards.md) |
 | **عرض بعالمين** | واضح ومقنع | عرض، مقارنة، خدمة بتحل مشكلة | [styles/two-worlds.md](styles/two-worlds.md) |
 | **UGC طبيعي** | حقيقي وقريب | منتج يتباع بتجربة عميل | [styles/ugc.md](styles/ugc.md) |

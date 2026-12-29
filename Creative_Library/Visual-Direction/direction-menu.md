@@ -57,7 +57,7 @@
 ### إعلان منتج أو خدمة
 | الاتجاه | الإحساس واللي بيبان | يناسب | ما يناسبش | عندنا | يتدمج مع |
 |---|---|---|---|---|---|
-| **منتج فاخر هادي** | المنتج الحقيقي في النص، مساحة فاضية، نور محسوب، حركة كاميرا بطيئة | تجميل، عناية، منتج غالي | عرض سعر سريع | [motion-without-speaker](motion-without-speaker.md) · [recipe-clean-apple-style](../After-Effects/recipe-clean-apple-style.md) | كروت مربوطة بالمنتج |
+| **منتج فاخر هادي** | المنتج الحقيقي في النص، مساحة فاضية، نور محسوب، حركة كاميرا بطيئة | تجميل، عCL1ة، منتج غالي | عرض سعر سريع | [motion-without-speaker](motion-without-speaker.md) · [recipe-clean-apple-style](../After-Effects/recipe-clean-apple-style.md) | كروت مربوطة بالمنتج |
 | **كروت مربوطة بالمنتج** | خطوط وتاجات طالعة من المنتج بتشرح المكونات والمميزات | منتج ليه مكونات أو مواصفات | منتج فكرته إحساس مش معلومة | [recipe-product-linked-cards](../After-Effects/recipe-product-linked-cards.md) | منتج فاخر هادي |
 | **عرض بعالمين** | قبل/بعد أو مشكلة/حل بتقسيم ثابت ولونين | عرض، مقارنة، خدمة بتحل مشكلة | طبي من غير موافقة مكتوبة | [recipe-offer-two-worlds](../After-Effects/recipe-offer-two-worlds.md) | هوية براند بكادرات |
 | **UGC طبيعي** | تصوير موبايل، كابشن بسيط، كلوز على المنتج، من غير موشن تقيل | منتج يتباع بتجربة عميل | براند فاخر جدًا | [cutting-and-selects](../Editorial/cutting-and-selects.md) · [on-video-captions](../Premiere/on-video-captions.md) | — |

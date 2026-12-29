@@ -60,6 +60,7 @@
 | كلاس `C` | سريع ومحترم: سكريبتات وقوالب قديمة، بيلد واحد ومراجعة MP4 واحدة، من غير تلميع زيادة |
 | كلاس `D` | أرخص حاجة شغالة: حركة بسيطة، من غير Computer Use خالص لو ينفع، وإعادة استخدام الأسيتس والستيمز |
 
+
 2. العميل ورقم الريل لو مش واضحين.
 3. الفورمات والـ fps والمدة، والفويس جاهز ولا هيتعمل (لو هيتعمل، المساعد بيكتبه جاهز لـ ElevenLabs: `Kit_01\05` §3b).
 4. **الريفرنس وكل الأسيتس الموجودة**، ومتبدأش أي تحليل ولا بناء من غيرهم (`Kit_01\01` §A، ومصادر كل أسيت في §D).
@@ -83,6 +84,7 @@
 | **أي تصميم ثابت صورته هتتولّد أو تتعدّل بالـ `AI` (بوست، سلايد، ستوري، ريل كفر)، حتى العادي** | `Kit_01_General_Video_Rules\skills\design-debate\references\layout_blockout.md` قبل أول توليدة |
 | **تصميم ثابت مهم (بوست، كاروسيل، ستوري، ريل كفر)، أو تصميم العميل رفضه، أو طلب «ديبيت»** | سكيل `design-debate` (`Kit_01_General_Video_Rules\skills\design-debate\SKILL.md`) + سلّم الذوق في ملف تصميمات العميل |
 | ستايل وثائقي / تراثي / إعلان وطني (فريم بحواف، جرين، مونتاج سريع) | سكيل `style-documentary-heritage` (`Kit_01_General_Video_Rules\skills\style-documentary-heritage\SKILL.md`) |
+| **«خلي الموضوع يكمل كله من غيري»، «أوتوميشن»، أو دفعة ريلز تخلص من غير أسئلة** | سكيل `automation` (`Kit_01_General_Video_Rules\skills\automation\SKILL.md`) |
 | لوجو على عربية أو منتج أو يافطة، أو شيل/نقل لوجو في كليب | سكيل `logo-on-object` (`Kit_01_General_Video_Rules\skills\logo-on-object\SKILL.md`) |
 | ريل لحد بيتكلم للكاميرا (متكلم قاعد، مقدم، دكتور، بودكاست): قص السكوت، الكادر، البي رول، الكابشن، صوت المتكلم | سكيل `reel-talking-head` (`Kit_01_General_Video_Rules\skills\reel-talking-head\SKILL.md`) |
 | ريل مونتاج على مزيكا من غير فويس (استعراض محل أو منتج، قطع على البيت): شبكة الضربات، الراف كات، الاتجاه، الهوك السريع، اللون | سكيل `reel-music-montage` (`Kit_01_General_Video_Rules\skills\reel-music-montage\SKILL.md`) |

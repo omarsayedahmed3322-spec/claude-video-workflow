@@ -164,7 +164,7 @@ SOUND EFFECTS ONLY: soft whoosh, airy shimmer, gentle magnetic lock clicks, subt
 الجلو دايمًا `premium, technological, refined — not fantasy`: تريلات رفيعة، وجزيئات قليلة، و Bloom خفيف.
 
 ### الهوية البصرية لكل براند
-- **براند عناية بالبشرة:** Premium Cinematic Medical Beauty: واقعية عالية، تفاصيل نضيفة، حركة كاميرا أنيقة، إضاءة مدروسة، و Sage/Mint Green رفيع عند الحاجة بس، من غير أخضر مشبع أو نيون.
+- **براند عCL1ة بالبشرة:** Premium Cinematic Medical Beauty: واقعية عالية، تفاصيل نضيفة، حركة كاميرا أنيقة، إضاءة مدروسة، و Sage/Mint Green رفيع عند الحاجة بس، من غير أخضر مشبع أو نيون.
 - **أي براند تاني** (محل، قهوة، مؤتمر): نفس جودة الإخراج، بس بألوان وإضاءة وهوية البراند ده، مش ألوان البراند.
 - اللوجو في البرومبت: `Preserve the exact logo "[NAME]" letter by letter; do not retype, relight or animate the letters.` ولو اتغيّر حرف، يتصلّح في AE مش بتوليد تاني.
 

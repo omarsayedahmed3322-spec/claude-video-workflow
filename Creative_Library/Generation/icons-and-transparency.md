@@ -22,7 +22,7 @@
 | 07 | **Satin Metal Sculpture** | خاص | Brand Films، Logo Reveals، Product Hero |
 
 **مين يستخدم إيه:**
-- براند عناية بالبشرة: Crystal + Scientific.
+- براند عCL1ة بالبشرة: Crystal + Scientific.
 - VIONDA / GLOWTOX EXO: Scientific + Crystal.
 - دكتور طلال والمحتوى السينمائي: Crystal + Monoline.
 - براند أجهزة/أثاث طبي: Duotone + 2.5D.

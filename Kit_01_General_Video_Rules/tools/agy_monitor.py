@@ -295,7 +295,7 @@ HTML_PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مراقب وسجل Antigravity (agy) — شات كلود وجيميناي</title>
+<title>مراقب وسجل Antigravity (agy) — شات كلود وجيميCL1</title>
 <style>
   :root {
     --bg: #0E131B;

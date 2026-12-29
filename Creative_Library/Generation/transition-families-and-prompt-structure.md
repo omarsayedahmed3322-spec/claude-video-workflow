@@ -45,7 +45,7 @@
 
 ### قواعد اتعلمناها
 - **اختار عيلة واحدة** وما تخلطش: لو Real Camera اكتب صراحة `no particles, no portals, no light tunnels, no dissolves`. لو Glow اكتب `no morphing faces, no melting objects, no warped hands`.
-- **الجلو بيبقى "premium, technological, refined — not fantasy"**: تريلات رفيعة، وجزيئات قليلة، و Bloom خفيف، ونبضة ضوء لحظة القفل. ألوانه من البراند: نعناعي/أبيض لبراند العناية بالبشرة، ودهبي للمناسبات.
+- **الجلو بيبقى "premium, technological, refined — not fantasy"**: تريلات رفيعة، وجزيئات قليلة، و Bloom خفيف، ونبضة ضوء لحظة القفل. ألوانه من البراند: نعناعي/أبيض لبراند العCL1ة بالبشرة، ودهبي للمناسبات.
 - **الأشياء ما تظهرش فجأة ولا تكبر عادي:** `pieces fly, rotate, align and snap into place` أو `rises physically from the floor`.
 - **No hard cuts, no teleportation:** `one continuous physical camera move through the same space`.
 - **التقارب للآخر:** آخر ثانية دايمًا Deceleration هادي، وكل الـ VFX تختفي `naturally`، و `no floating pieces remaining at the end`.

@@ -30,9 +30,9 @@
 - Motion: never LINEAR; snappy in 85/15, S-curve 80/80, whip 15/85; overlap 2–4 frames; bounce only on icons/cards/logos. Default per reel type (talking head, music montage, UI motion, documentary): the table in `02` §0. "Nothing fully static" and "no plain opacity fades (motion + blur)" are the fast motion-graphics default, not every reel.
 - Safe zone 1080×1920: y 250–1420, x 60–950; captions centred y≈1330; max text width ~880.
 - No emoji in on-screen text, in any client video, unless Omar asks (`03`).
-- **AI B-roll = 70% the line, 30% ambiguous:** it hints at the meaning like a film shot and never spells the sentence out (no exact amounts, no written screens), and it is shot wide or medium with objects at natural size; a close-up only when the detail is the point. The picture follows what the phrase MEANS in its field, never the dictionary word (a frozen account is not ice, closing an account is not a door) `[ذوق عمر]` (28 Dec 2026). Rules and prompt template: `skills\reel-ai-film-vo\references\cinematic_broll.md`.
-- **Never `« »` on screen in any video:** it reads as AI. Use a designed quotation mark (bigger, brand colour, fitted to the line) `[ذوق عمر]` (CLV R12, 28 Dec 2026).
-- **Icon + caption = one alignment:** icon on the right means both lines start from the same right edge beside it; centred lines take the icon above or below. Mix the two in one reel `[ذوق عمر]` (CLV R12, 28 Dec 2026). An icon holds still for at least 1 full second between its entrance and its exit: let it stay while the line beside it changes, or drop it `[ذوق عمر]` (CLV R15, 28 Dec 2026).
+- **AI B-roll = 70% the line, 30% ambiguous:** it hints like a film shot and never spells the line out (no exact amounts, no written screens), wide or medium, objects at natural size, close-up only when the detail is the point. The picture follows what the phrase MEANS, never the dictionary word (a frozen account is not ice) `[ذوق عمر]` (28 Dec 2026). Details: `skills\reel-ai-film-vo\references\cinematic_broll.md`.
+- **Never `« »` on screen:** it reads as AI. Use a designed quotation mark (bigger, brand colour) `[ذوق عمر]` (CLV R12, 28 Dec 2026).
+- **Icon + caption = one alignment:** icon on the right means both lines start from the same right edge beside it; centred lines take the icon above or below. Mix the two in one reel `[ذوق عمر]` (CLV R12, 28 Dec 2026).
 - Arabic in AE: PostScript font name, no stroke on Arabic, no RLM, kashida only between joined letters. Word-by-word captions can be a HyperFrames overlay (`03` last section).
 
 ## Sound

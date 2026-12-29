@@ -146,7 +146,7 @@ def main():
         # Omar, 30 Nov 2026 (CLU R2): ElevenLabs is for text_to_speech ONLY. Deny the rest outright, no question
         # («اليفن لابس يستخدم تكست تو سبيتش فقط. ممنوع اي شئ غير ده. ولا تبعتلي ريكويست اصلا»).
         # Transcription = agy/Gemini (skill free-llm-delegate) + whisper for timing.
-        emit("deny", f"ممنوع: ElevenLabs لـ text_to_speech بس (عمر، 30 نوفمبر 2026). `{name}` مرفوضة. التفريغ بـ agy/جيميناي (free-llm-delegate) والتوقيت بـ whisper.", data, tool)
+        emit("deny", f"ممنوع: ElevenLabs لـ text_to_speech بس (عمر، 30 نوفمبر 2026). `{name}` مرفوضة. التفريغ بـ agy/جيميCL1 (free-llm-delegate) والتوقيت بـ whisper.", data, tool)
         return 0
     if server == "elevenlabs":
         spend = name in ELEVENLABS_SPEND

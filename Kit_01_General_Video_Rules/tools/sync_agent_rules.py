@@ -81,7 +81,7 @@ def write(path, text, log, force_foreign=True):
 
 ROUTES = {
     "claude": ("Claude Code", "استخدم قدرة الجلسة لو متاحة. عند غيابها مسار كلود المعتمد فقط حسب قواعد الميديا."),
-    "codex": ("Codex", "استخدم Video Understanding والصوت المباشر. ممنوع التفويض لجيميناي أو CLI أو جريد تلقائي."),
+    "codex": ("Codex", "استخدم Video Understanding والصوت المباشر. ممنوع التفويض لجيميCL1 أو CLI أو جريد تلقائي."),
     "agy": ("Antigravity", "راجع داخل جلسة Gemini نفسها. ممنوع استدعاء agy أو Gemini CLI أو API للمراجعة أو جريد تلقائي."),
 }
 
