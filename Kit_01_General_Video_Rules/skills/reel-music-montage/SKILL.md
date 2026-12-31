@@ -46,6 +46,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
 - Read the kick list `beat_grid.py` prints: on CLB R1's track the kicks shift against one constant grid after the break
   (≈ +0.09 s at reel beats 24–32). Aligned on the opening kicks, R1 was approved like that.
 - In the EDL: `B` = period, `S0` = song second at reel beat 0 (the music layer starts at −S0), `bf(beat)` = reel frame.
+- **الضربة = عدد فريمات صحيح** `[تقني]` (CLS R2، 31 ديسمبر 2026): غيّر سرعة التراك 1–2% (`resample`) لحد ما الضربة تبقى 14 أو 16 فريم بالظبط، فمفيش قطعة بتتقرّب نص فريم. اتقاس بعد الميكس: أقصى فرق 14 مللي ثانية. اللي بينشر بنفس الصوت من التطبيق ماينفعش معاه.
 
 ## الراف كات (`01` §D before 2026-11-13)
 - **Omar's rough cut = his shot selection, not the material.** Match every shot to the 4K original + source second (tiny-frame

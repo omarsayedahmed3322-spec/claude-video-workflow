@@ -23,7 +23,7 @@
 ## 1. أنا مين وشغلي إيه
 
 - شغلي مونتاج وموشن جرافيك لريلز سوشيال ميديا `9:16` لعملاء في السوق السعودي.
-- البرامج: `After Effects` للبناء بسكريبتات `JSX`، و`Premiere Pro` لتجميع الساوند أحيانًا.
+- البرامج: `After Effects` للبناء بسكريبتات `JSX`، و`Premiere Pro` لتجميع الساوند أحيانًا، و`Blender` للـ 3D من سطر الأوامر.
 - مفيش ديزاينر معايا. أي فوتيج واقعي أو ثري دي أو فيديو بعمله أنا بالـ AI في `Google Flow` (موديلات `Veo` و`Nano Banana` و`Omni Flash`).
 - شغلك إنت: التخطيط، وكتابة البرومبتات، والبناء في AE بالسكريبتات، والكابشن، والـ UI، والحركة، والساوند، والرندر.
 
@@ -89,6 +89,7 @@
 | ريل لحد بيتكلم للكاميرا (متكلم قاعد، مقدم، دكتور، بودكاست): قص السكوت، الكادر، البي رول، الكابشن، صوت المتكلم | سكيل `reel-talking-head` (`Kit_01_General_Video_Rules\skills\reel-talking-head\SKILL.md`) |
 | ريل مونتاج على مزيكا من غير فويس (استعراض محل أو منتج، قطع على البيت): شبكة الضربات، الراف كات، الاتجاه، الهوك السريع، اللون | سكيل `reel-music-montage` (`Kit_01_General_Video_Rules\skills\reel-music-montage\SKILL.md`) |
 | ريل موشن جرافيك فلات وفاتح في `HyperFrames` من غير فوتيج | سكيل `reel-motion-graphics-hf` (`Kit_01_General_Video_Rules\skills\reel-motion-graphics-hf\SKILL.md`) |
+| **الفكرة محتاجة 3D حقيقي: خامة ونور وضل، منتج أو علبة بتلف، حاجة بتقع أو بتتصب، حروف عربي مجسمة، جسم يتركّب في صورة أو لقطة موبايل متحركة (تقيل على كارت الشاشة: لو عمر ما طلبوش، اعرض الفكرة والبديل الأخف واستنى رده)** | سكيل `blender-3d` (`Kit_01_General_Video_Rules\skills\blender-3d\SKILL.md`): إمتى بلندر وإمتى غيره، وطريقة التشغيل |
 | **موشن جرافيك أو أوفرلاي شفاف أو عربي حرف-بحرف (`ZWJ`) أو قوالب حملات متعددة الفروع في `Remotion`** | سكيل `reel-motion-remotion` (`Kit_01_General_Video_Rules\skills\reel-motion-remotion\SKILL.md`) |
 | **بناء قالب `MOGRT` قابل للتعديل في `Premiere Pro`** | سكيل `mogrt-builder` (`Kit_01_General_Video_Rules\skills\mogrt-builder\SKILL.md`) |
 | **وصف منشور السوشيال ميديا والEDITORات (إنستجرام / تيك توك / يوتيوب شورتس)** | سكيل `social-captions-ar` (`Kit_01_General_Video_Rules\skills\social-captions-ar\SKILL.md`) |

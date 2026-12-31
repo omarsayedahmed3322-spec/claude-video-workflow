@@ -15,7 +15,7 @@
 | الصوت `05_audio_sfx.md` | الفويس، القطع على الصوت، SFX من المكتبة و ElevenLabs، مستويات الميكس |
 | طريقة التفكير في `A+` `06_aplus_thinking.md` | إزاي جملة العميل تبقى فكرة، والفلتر، والاستمرارية، وكارت الفكرة اللي بيتبعت لعمر |
 | السكيلز `skills/` | الأصل بتاع سكيلز الأدوات التلاتة (`reel-sound-design`، `logo-on-object`، `style-documentary-heritage`، `free-llm-delegate`) + قالب سكيل جديدة `_TEMPLATE`. بعد أي تعديل شغّل `tools/sync_all_agents.ps1` |
-| التولز `tools/` | تشغيل السكريبتات في AE `ae_run.ps1` + `ae_runner\` (البانل)، رندر الخلفية `ae_render.ps1`، طبقة التحكم `ctrl_rig.jsx`، كابشن HyperFrames `hf_captions\`، هيلبرز JSX، قياس الفويس، رندر MP4 بالصوت، Safe-Fit، كونتاكت شيت، مولّد ستيمز SFX، `sync_skills.ps1` |
+| التولز `tools/` | تشغيل السكريبتات في AE `ae_run.ps1` + `ae_runner\` (البانل)، رندر الخلفية `ae_render.ps1`، طبقة التحكم `ctrl_rig.jsx`، الـ 3D من سطر الأوامر `blender\`، كابشن HyperFrames `hf_captions\`، هيلبرز JSX، قياس الفويس، رندر MP4 بالصوت، Safe-Fit، كونتاكت شيت، مولّد ستيمز SFX، `sync_skills.ps1` |
 
 - مكتبة الساوند مش هنا: مكانها `..\SFX_Library\` (اتنقلت يوم 4 نوفمبر 2026).
 

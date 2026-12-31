@@ -37,7 +37,7 @@ Check: you can trace the path with a finger and say where the camera is at every
 moment.
 
 ### 2. Grey-block previz
-- Gray blocks only — no textures, no polish. Any 3D tool works (Blender, Three.js);
+- Gray blocks only — no textures, no polish. Any 3D tool works (Blender: how to run it is in the `blender-3d` skill; Three.js);
   the tool does not matter, blocking and camera do.
 - Describe in chat: who stands where (blocking) plus one continuous camera move from
   start to end — start position, tilts and sweeps, who passes the camera doing what,

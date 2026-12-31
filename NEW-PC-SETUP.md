@@ -33,9 +33,10 @@
 ## 3. البرامج والأدوات
 
 - **برنامج After Effects** (2026 لو ينفع)، ومعاه Premiere Pro وMedia Encoder لو موجودين.
-- **برنامج بايثون 3** ومعاه: `numpy scipy soundfile librosa pyloudnorm opencv-python matplotlib`.
+- **برنامج بايثون 3** ومعاه: `numpy scipy soundfile librosa pyloudnorm opencv-python matplotlib scikit-image playwright`.
 - **برنامج Node.js** عشان أفحص الـ JSX قبل ما أشغّله.
 - **برنامجين `ffmpeg` و`ffprobe`** على الـ `PATH`.
+- **برنامج `Blender`** (`5.3` أو أحدث) من الموقع الرسمي `blender.org/download`، ومحتاج كارت `NVIDIA`: «للـ 3D من سطر الأوامر (سكيل `blender-3d`). لو متسطب في مكان تاني، حط مساره في متغير البيئة `BLENDER`.»
 - **برنامج `git`** عشان كل تعديل في الورك فلو يبقى ليه نسخة.
 - **الخطوط:** `Palestine` و`Montserrat` (Black) و`Lalezar` و`Cairo` (Black) و`Lyon Arabic Display`. «اتأكد إنهم متركبين، وأنا هتأكد من أسمائهم الـ PostScript جوه AE.»
 

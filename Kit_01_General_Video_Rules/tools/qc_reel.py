@@ -250,6 +250,18 @@ def main():
         fps = float(num) / float(den or 1) if float(den or 1) else 0.0
         R.add("ملف", "fps", PASS, "%.3f" % fps)
     ftime = 1.0 / fps if fps else 0.04
+    if vs:      # the container length follows the audio, so a picture that stops early still "lasts" the full reel: read the frames themselves
+        pts = sorted(t for t in (fnum(x.strip().strip(",")) for x in run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                     "packet=pts_time", "-of", "csv=p=0", vid])[0].splitlines()) if t is not None)
+        if len(pts) > 2:
+            gaps = [y - x for x, y in zip(pts, pts[1:])]
+            med = sorted(gaps)[len(gaps) // 2]
+            short = dur - (pts[-1] - pts[0] + med)
+            R.add("ملف", "frames vs length", FAIL if short > 0.25 else WARN if short > 2 * med + 1e-3 else PASS,
+                  "%d فريم%s" % (len(pts), "" if short <= 2 * med + 1e-3 else "، الصورة بتخلص قبل الملف بـ %.2fs (فريمات ناقصة)" % short))
+            odd = sum(1 for g in gaps if g > 1.5 * med or g < 0.5 * med)
+            if odd:
+                R.add("ملف", "frame timing", WARN, "%d فريم توقيته مش منتظم (وصلة أو فريمات ناقصة)" % odd)
     if a.expect_dur is not None:
         d = abs(dur - a.expect_dur)
         R.add("ملف", "duration vs expected", PASS if d <= ftime + 1e-3 else WARN,

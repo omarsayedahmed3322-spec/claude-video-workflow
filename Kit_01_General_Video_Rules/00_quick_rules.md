@@ -4,10 +4,11 @@
 > لو قاعدة هنا عكس الملف الكامل، الملف الكامل هو الأصل — صلّح هنا.
 
 ## Every video
-- Kick-off: class `A/B/C/D` + client + reel + format/fps/length + VO + reference (`START-HERE` §3). Brief vs kit conflict → ask once.
+- Kick-off: class + client + reel + format/fps/length + VO + reference (`START-HERE` §3). Brief vs kit conflict → ask once.
 - Work goes in the client's reel folder (`Kit_04_Clients\README.md`). `PROJECT_STATE.md` there = handoff; read it instead of re-exploring.
 - One scene per session on long projects. Beats Plan second-by-second → **stop for approval** (A/B).
-- Cuts come from the **measured VO**, never from brief timecodes. Cut 1 frame inside the silence gap. Caption line leaves 0.12s after its last word; captions carry key words only and never repeat on-screen text (`03`).
+- Cuts come from the **measured VO**, never from brief timecodes. Cut 1 frame inside the silence gap. Text leaves 0.12s after the word.
+- **On-screen text: own art per reel, same identity; 70–80% of the VO words (not less), animated in and out:** `03` `[ذوق عمر]`.
 - Nothing is built before references + assets are in: kick-off asks for references + existing files; after the Beats Plan, one request for everything to be made, each with tool + prompt (code block) + settings + save path (`01` §A, sources table `01` §D). Check every AI clip end to end; never start at its first frame. Every AI image/clip is read for real-world logic in every detail (hands, contact, gravity, counts) before it is called OK (`01` §A). A gesture or payoff near a clip's end (thumbs up, handshake) stays in: trim the start, not the end (Omar, CLI R3 2026-11-12). **Before any paid generation (Higgsfield, Flow, Codex image) read the credits rules in `01` (Higgsfield MCP / Flow bullets) first:** cheap models at 720p, one shot at a time, `get_cost` first, ask above ~30 credits (CLA R1 burned ≈358 credits on Seedance because that section wasn't read).
 - Omar says «unlimited» or «ولّد على ماجنيفك» → the Magnific **site** only, never `images_generate` / `video_generate` from the MCP (real credits: 980 CLM R3, 260 CLA carousel, 274 CLC R5; `01` §D).
 - VO to be made → Claude writes it ready to paste in ElevenLabs v4 (never v3) with audio tags (`05` §3b).
@@ -17,19 +18,19 @@
 - Editing `PROJECT_STATE`/`STATUS` through python: write Windows paths as `r'...'` or with `/`; otherwise `\t`, `\a`, `\v`, `\r` become control characters inside paths. After writing, grep the file for `[\x00-\x08\x0b-\x1f]` `[تقني]` (CLO R3, 19 Dec 2026).
 - B-roll from event shoots / client sites: skip frames with crew, rigs or script notes in hand, and web banners with baked-in buttons («ORDER NOW») or callouts — agy flagged both as amateur (CLA R1). Use the clean product render or an AI shot made from it.
 - Any ffmpeg (prep, grade, sheets, final) runs on the GPU: `-hwaccel cuda` + `hevc_nvenc` / `h264_nvenc`, never `prores_ks` or numpy per frame (`04` §1).
-- Review = **MP4 with VO**. Never say "done/fixed" before seeing it in the MP4.
+- Review = **MP4 with VO**. Say "done/fixed" only after seeing it there.
 - Every render → `tools\qc_reel.py` (`ae_render.ps1 -Type` runs it). **No version goes to Omar with a «سقط»** (`01` §E).
 - Use the actual reel folder for all work and delivery. Link the original directly. Never mirror into an agent workspace, outputs, or C:\ae_jx\out. Use tools/reel_scratch.py for disposable intermediates. Follow 01 §E after verification. Never clear a generic work folder. Global cache cleanup is a separate scheduled job.
 - Anything reused across a client's reels (approved logo, raw music track, upscaled footage) lives in that client's `Master Assets` from the first reel, because old month folders get wiped except `Master Assets` `[تقني]` (CLT R5, 2026-12-08).
 - Omar's Desktop = `C:\Users\PC\OneDrive\Desktop\` (`[Environment]::GetFolderPath('Desktop')`), never `C:\Users\PC\Desktop`; check the copy is there before saying so `[تقني]` (CLH R8, CLE R6, 2026-11-22: «مش لاقياه عالدسكتوب»).
 
 ## Building in AE
-- Which engine (ffmpeg / HyperFrames / AE / Premiere XML) for which job: the table in `04` §0.
+- Engine per job: `04` §0. **Blender is heavy: only where needed. Pitch it, Omar decides** `[ذوق عمر]`: skill `blender-3d`.
 - Run scripts: `tools/ae_run.ps1 -Jsx <file>` (runner saves + versions first). Render: `tools/ae_render.ps1` (`-Preview` for timing). No `alert()`.
 - Every scene comp: `CTRL` null via `// claude-include: ...\tools\ctrl_rig.jsx`; user tweaks live there.
 - Motion: never LINEAR; snappy in 85/15, S-curve 80/80, whip 15/85; overlap 2–4 frames; bounce only on icons/cards/logos. Default per reel type (talking head, music montage, UI motion, documentary): the table in `02` §0. "Nothing fully static" and "no plain opacity fades (motion + blur)" are the fast motion-graphics default, not every reel.
-- Safe zone 1080×1920: y 250–1420, x 60–950; captions centred y≈1330; max text width ~880.
-- No emoji in on-screen text, in any client video, unless Omar asks (`03`).
+- Safe zone 1080×1920: y 250–1420, x 60–950; max text width ~880.
+- No emoji on screen unless Omar asks.
 - **AI B-roll = 70% the line, 30% ambiguous:** it hints like a film shot and never spells the line out (no exact amounts, no written screens), wide or medium, objects at natural size, close-up only when the detail is the point. The picture follows what the phrase MEANS, never the dictionary word (a frozen account is not ice) `[ذوق عمر]` (28 Dec 2026). Details: `skills\reel-ai-film-vo\references\cinematic_broll.md`.
 - **Never `« »` on screen:** it reads as AI. Use a designed quotation mark (bigger, brand colour) `[ذوق عمر]` (CLV R12, 28 Dec 2026).
 - **Icon + caption = one alignment:** icon on the right means both lines start from the same right edge beside it; centred lines take the icon above or below. Mix the two in one reel `[ذوق عمر]` (CLV R12, 28 Dec 2026).
