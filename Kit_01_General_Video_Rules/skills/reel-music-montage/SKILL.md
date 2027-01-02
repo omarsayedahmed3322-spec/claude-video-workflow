@@ -47,6 +47,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   (≈ +0.09 s at reel beats 24–32). Aligned on the opening kicks, R1 was approved like that.
 - In the EDL: `B` = period, `S0` = song second at reel beat 0 (the music layer starts at −S0), `bf(beat)` = reel frame.
 - **الضربة = عدد فريمات صحيح** `[تقني]` (CLS R2، 31 ديسمبر 2026): غيّر سرعة التراك 1–2% (`resample`) لحد ما الضربة تبقى 14 أو 16 فريم بالظبط، فمفيش قطعة بتتقرّب نص فريم. اتقاس بعد الميكس: أقصى فرق 14 مللي ثانية. اللي بينشر بنفس الصوت من التطبيق ماينفعش معاه.
+- **تراك معزوف (طبول، فرقة): الخبطات مش على الشبكة** `[تقني]` (CLS R3، 2 يCL1ر 2027): كانت بتسبق لحد 46 مللي. قيس فرق كل خبطة قوية (`librosa` onset) وشدّ المزيكا عليها بجدول `ANCH` (`references/music_grid_R3.py`)؛ بدايات المقاطع نزلت لـ8 مللي.
 
 ## الراف كات (`01` §D before 2026-11-13)
 - **Omar's rough cut = his shot selection, not the material.** Match every shot to the 4K original + source second (tiny-frame
@@ -60,6 +61,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   phrase read as shaking.
 - **No transitions that put several shots on screen at once** (split rows, stacked/pop-up frames) unless Omar asks: he rejected
   the 3-row split in CLB R1 («سئ جدا»). Clean cuts on the beat.
+- **مش كل القطع سريع** `[ذوق عمر]` (CLS R3، 2 يCL1ر 2027: «في حاجات بطئ الايقاع وحاجات سرع الايقاع»): لكل مشروع أو قسم لقطة 1.3–1.7 ث بسبيد رامب (تدخل سريعة، تهدى، تخرج سريعة)، وحواليها نص وربع ضربة.
 - Every shot carries a small scale move (`s0`→`s1`, R1 beats: 1.00→1.06 at speed 1.2); a second beat on the same clip = a static
   punch-in 1.22→1.25 (R1 C0390, C0401).
 - **الزوم لينير بسرعة واحدة من أول فريم في اللقطة لآخر فريم** `[ذوق عمر]` (CLR R1 v6، 7 ديسمبر 2026: «اول ما كل مشهد فيه زوم يبدأ الزوم يكون شغال من اول فريم»): الكيفريمات على in وout بالظبط من غير فريمات ثابتة قبله أو بعده، واللقطة اللي مش محتاجة زوم تفضل ثابتة (خاص بالمونتاج؛ `02_motion_laws` للتايبوجرافي).
@@ -89,6 +91,7 @@ description: Edit a reel cut to music from real footage with no voice-over (shop
   the same shelf from another angle is a repeat (CLB R1 v11–v13). Check the strip for look-alike neighbours.
 
 ## القفلة والصوت
+- **عرض المزيكا على عمر** `[ذوق عمر]` (CLS R3): 4 مقاطع 30 ث من الحتة اللي هتدخل الريل، كلهم من تيمة واحدة لايقة على الموضوع، وهو يختار قبل البناء.
 - Outro: the client's (CLB: the filmed L'UOMO sign pulling back, ivory veil 88 % + gold logo 700 px riding the sign, R1 v13–v14).
   Add 2 beats of logo hold so the music fades out instead of stopping (R1 v15).
 - Levels: `05` §6 row «مزيكا بس» (no decision yet) and the music rule in `05` §6 (CLB R2). SFX library first (`05` §2).
