@@ -35,6 +35,7 @@
 - **Music montage (rapid crash-zoom burst, directional clusters by measured camera motion, no split screens / several shots on screen, cuts on the beat):** skill `reel-music-montage` (`skills\reel-music-montage\SKILL.md`, moved there 2026-11-13).
 - **Real footage of a person talking (punch-ins, slow zoom per shot at ≈1.9 %/s, rare transitions, B-roll edges on the speaker's cuts, static → handheld):** skill `reel-talking-head` (moved there 2026-11-12 from §3 and §4).
 - When 3D gets fragile (envelopes, folding parts), a **clean 2D build with a `PAN_Null` parent** (whip X + scale zoom + sin drift) is more robust than a 3D rig.
+- **أي حاجة بتلف جوه صورة (مروحة، عجلة، عقرب) تلف في مستواها هي** `[تقني]` (CLF R11، 2 يCL1ر 2027: «تحس إن ده متصور من زاوية والتكييف متصور من زاوية تانية»): الإطار والشبكة والموتور طبقة ثابتة من الصورة، والجزء اللي بيلف بس يتحرك وراهم على القطع الناقص بتاع الصورة (متجه بطول الجسم ومتجه لتحت). ممنوع `rotate` لقصّة مسطّحة. السرعة أقل من نص المسافة بين ريشتين في الفريم. الفحص: 6 فريمات ورا بعض مكبّرة.
 
 ## 4. Entries / exits
 - **No pure opacity fade** (الافتراضي للموشن جرافيك السريع، شوف §0)**.** Entry = motion (Y-offset or scale 85→100) + Gaussian Blur 45→0 over 0.35s (Repeat Edge Pixels ON, 80/20).

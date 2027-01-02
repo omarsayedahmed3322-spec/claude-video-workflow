@@ -72,6 +72,7 @@ powershell -ExecutionPolicy Bypass -File "<Claude-Workflow>\Kit_01_General_Video
 - When only the audio changes, don't re-render the picture: remux the new mix onto the same video with ffmpeg (seconds instead of a full render). Do the same remux on every final: AE's AAC sat 29 ms late against the picture, the ffmpeg remux (`-c:v copy`, AAC from the mix WAV) 2 ms; measure the lag on the MP4 `[تقني]` (CLA R15, AE 2027).
 
 - **ffmpeg `concat -c copy` of segments with different colour tags drops whole shots:** the filter graph is rebuilt at each tag change and `N` / `t` restart (R1 lost 12 of 26 shots). End every segment with `scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709`, assert one tag set, and check the cut count in `qc_reel.py` `[تقني]` (CLX R1, 2026-12-22).
+- **JPG frames joined to an existing video come out about 2 levels darker** `[تقني]` (CLF R1-R4, 2 Jan 2027): plain `scale` rounds down. Use `zscale=min=470bg:rin=full:pin=709:tin=709:m=709:r=limited:p=709:t=709:d=error_diffusion`, then measure mean Y on both sides of the join and close the rest with `lutyuv=y=val+1`.
 - **ffmpeg `eq` on 8-bit `yuv420p` tints whites slightly green** (it rounds chroma down): use `lutyuv` with a `+0.5` offset instead `[تقني]` (CLO R4, 2026-12-23).
 
 ## 6. Verify (what actually catches bugs)
